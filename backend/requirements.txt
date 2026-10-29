@@ -1,0 +1,12 @@
+
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic-settings
+pytest
+httpx
+
+argon2-cffi==25.1.0
+pyjwt==2.15.1
+email-validator==2.3.0
+

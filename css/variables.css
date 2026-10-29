@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Clearing — Design Tokens
+   A calm, dark, reflective space. Deep charcoal-teal backgrounds, warm
+   off-white text, a single emerald accent for action, and a soft amber
+   used sparingly as a human counterweight to the cool palette.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: surfaces ---- */
+  --bg-app: #10161A;          /* page background */
+  --bg-surface: #171F23;      /* cards, panels */
+  --bg-surface-raised: #1E282D; /* modals, popovers, hovered cards */
+  --bg-sunken: #0C1114;       /* inputs, wells, code-like areas */
+  --border-subtle: #253034;
+  --border-strong: #354348;
+
+  /* ---- Color: text ---- */
+  --text-primary: #EAF1EE;
+  --text-secondary: #9FB0AC;
+  --text-tertiary: #6C7C79;
+  --text-on-accent: #0A1512;
+
+  /* ---- Color: accent (emerald) ---- */
+  --accent: #35D6A5;
+  --accent-hover: #4FE3B5;
+  --accent-muted: #1B3A32;    /* accent tint for backgrounds/badges */
+  --accent-border: #2B5C4E;
+
+  /* ---- Color: warmth (used sparingly — mood, encouragement) ---- */
+  --warm: #E7B583;
+  --warm-muted: #3A2F22;
+
+  /* ---- Color: semantic ---- */
+  --danger: #E28C87;
+  --danger-muted: #3A2422;
+  --success: var(--accent);
+
+  /* ---- Mood scale (five states, low-saturation) ---- */
+  --mood-great: #4FCB9B;
+  --mood-good: #8FCB8A;
+  --mood-okay: #D8C27E;
+  --mood-low: #D89B6E;
+  --mood-verylow: #C97D7D;
+
+  /* ---- Type families ---- */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* ---- Type scale (major third-ish, tuned by hand) ---- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-4xl: 3.75rem;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* ---- Shadows (soft, low-opacity, dark-aware) ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+  --shadow-focus: 0 0 0 3px var(--accent-border);
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+
+  /* ---- Layout ---- */
+  --sidebar-width: 240px;
+  --content-max: 1120px;
+  --header-height: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================
+   CLEARING — TALK PAGE VISUAL ALIGNMENT
+   Scoped to Talk so other pages remain unchanged.
+   ========================================================== */
+
+.app-shell:has(.chat-layout) {
+  background: #fbf8f2;
+  color: #23352e;
+}
+
+.app-shell:has(.chat-layout) .sidebar {
+  background: #f5f0e7;
+  border-right-color: rgba(23, 61, 50, 0.13);
+}
+
+.app-shell:has(.chat-layout) .sidebar-brand .brand,
+.app-shell:has(.chat-layout) .sidebar-user-name {
+  color: #173d32;
+}
+
+.app-shell:has(.chat-layout) .sidebar-link {
+  color: #718078;
+}
+
+.app-shell:has(.chat-layout) .sidebar-link:hover,
+.app-shell:has(.chat-layout) .sidebar-link.active {
+  background: #d8dfd2;
+  color: #173d32;
+}
+
+.app-shell:has(.chat-layout) .sidebar-user-email {
+  color: #718078;
+}
+
+.app-shell:has(.chat-layout) .sidebar-footer {
+  border-top-color: rgba(23, 61, 50, 0.13);
+}
+
+.app-shell:has(.chat-layout) .topbar,
+.app-shell:has(.chat-layout) .chat-main,
+.app-shell:has(.chat-layout) .chat-layout {
+  background: #fbf8f2;
+  color: #23352e;
+}
+
+.app-shell:has(.chat-layout) .chat-history {
+  background: #f5f0e7;
+  border-right-color: rgba(23, 61, 50, 0.13);
+}
+
+.app-shell:has(.chat-layout) .chat-history-header,
+.app-shell:has(.chat-layout) .chat-topbar,
+.app-shell:has(.chat-layout) .chat-composer {
+  border-color: rgba(23, 61, 50, 0.13);
+}
+
+.app-shell:has(.chat-layout) .chat-history-item {
+  color: #52645b;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-title,
+.app-shell:has(.chat-layout) .chat-topbar h1,
+.app-shell:has(.chat-layout) .chat-topbar h2,
+.app-shell:has(.chat-layout) .chat-empty h2 {
+  color: #173d32;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item:hover {
+  background: #e9e5db;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item.active {
+  background: #d8dfd2;
+  border-color: rgba(23, 61, 50, 0.16);
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-preview,
+.app-shell:has(.chat-layout) .chat-history-item-date,
+.app-shell:has(.chat-layout) .chat-timestamp,
+.app-shell:has(.chat-layout) .chat-disclaimer {
+  color: #718078;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble-row.ai .chat-bubble {
+  background: #f5f0e7;
+  color: #23352e;
+  border-color: rgba(23, 61, 50, 0.13);
+}
+
+.app-shell:has(.chat-layout) .chat-bubble-row.user .chat-bubble {
+  background: #d8dfd2;
+  color: #173d32;
+  border-color: rgba(23, 61, 50, 0.15);
+}
+
+.app-shell:has(.chat-layout) .typing-indicator {
+  background: #f5f0e7;
+  border-color: rgba(23, 61, 50, 0.13);
+}
+
+.app-shell:has(.chat-layout) .chat-input-row {
+  background: #fffdf9;
+  border-color: rgba(23, 61, 50, 0.18);
+  box-shadow: 0 3px 14px rgba(23, 61, 50, 0.04);
+}
+
+.app-shell:has(.chat-layout) .chat-input-row:focus-within {
+  border-color: #789582;
+  box-shadow: 0 0 0 3px rgba(120, 149, 130, 0.15);
+}
+
+.app-shell:has(.chat-layout) .chat-textarea,
+.app-shell:has(.chat-layout) .chat-textarea::placeholder {
+  color: #23352e;
+}
+
+.app-shell:has(.chat-layout) .chat-textarea::placeholder {
+  color: #718078;
+}
+
+.app-shell:has(.chat-layout) .chat-send-btn {
+  background: #173d32;
+  color: #fbf8f2;
+}
+
+.app-shell:has(.chat-layout) .chat-send-btn:hover:not(:disabled) {
+  background: #102d25;
+}
+
+.app-shell:has(.chat-layout) .chat-send-btn:disabled {
+  background: #d8dfd2;
+  color: #718078;
+}
+
+.app-shell:has(.chat-layout) .suggested-prompt {
+  background: #f5f0e7;
+  border-color: rgba(23, 61, 50, 0.13);
+  color: #52645b;
+}
+
+.app-shell:has(.chat-layout) .suggested-prompt:hover {
+  background: #e9e5db;
+  border-color: #a9b8a1;
+  color: #173d32;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+  .app-shell:has(.chat-layout) .topbar {
+    background: #fbf8f2;
+    border-bottom-color: rgba(23, 61, 50, 0.13);
+  }
+
+  .app-shell:has(.chat-layout) .bottom-nav {
+    background: #fbf8f2;
+    border-top-color: rgba(23, 61, 50, 0.13);
+  }
+
+  .app-shell:has(.chat-layout) .bottom-nav-link.active {
+    color: #173d32;
+  }
+
+  .app-shell:has(.chat-layout) .chat-history {
+    background: #fbf8f2;
+  }
+}
+

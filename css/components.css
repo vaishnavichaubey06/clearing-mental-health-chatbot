@@ -1,0 +1,1703 @@
+/* ==========================================================================
+   Clearing — Components
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.7rem 1.3rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  transition: background var(--duration-base) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) { border-color: var(--accent-border); background: var(--bg-surface-raised); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.btn-ghost:hover:not(:disabled) { color: var(--text-primary); background: var(--bg-surface); }
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger-muted);
+}
+.btn-danger:hover:not(:disabled) { background: var(--danger-muted); }
+
+.btn-block { width: 100%; }
+.btn-sm { padding: 0.45rem 0.9rem; font-size: var(--text-xs); }
+.btn-icon {
+  padding: 0.55rem;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+.btn-icon:hover { background: var(--bg-surface-raised); color: var(--text-primary); }
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.card-tight { padding: var(--space-4); border-radius: var(--radius-md); }
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: var(--space-5); }
+.field label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+.field-hint {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: var(--space-2);
+}
+.field-error {
+  font-size: var(--text-xs);
+  color: var(--danger);
+  margin-top: var(--space-2);
+  display: none;
+}
+.field.has-error .field-error { display: block; }
+.field.has-error input { border-color: var(--danger); }
+
+.input, textarea.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+.input::placeholder { color: var(--text-tertiary); }
+.input:focus-visible, textarea.input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+textarea.input { resize: vertical; min-height: 100px; font-family: inherit; }
+
+.input-group { position: relative; }
+.input-group .input { padding-right: 2.75rem; }
+.input-toggle {
+  position: absolute;
+  right: 0.5rem; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+  padding: 0.4rem 0.6rem;
+}
+.input-toggle:hover { color: var(--text-primary); }
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.checkbox-row input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* ---------- Navbar (public pages) ---------- */
+.navbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(16, 22, 26, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+.brand {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: var(--text-primary);
+}
+.brand-mark {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--accent-hover), var(--accent) 55%, var(--accent-border) 100%);
+  flex-shrink: 0;
+}
+.navbar-links {
+  display: flex; align-items: center; gap: var(--space-6);
+}
+.navbar-links a {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.navbar-links a:hover { color: var(--text-primary); }
+.navbar-actions { display: flex; align-items: center; gap: var(--space-3); }
+
+/* ---------- App shell: sidebar + topbar ---------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-4);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar-brand { padding: 0 var(--space-2) var(--space-6); }
+.sidebar-nav { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; }
+.sidebar-link {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 0.65rem var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+.sidebar-link:hover { background: var(--bg-surface-raised); color: var(--text-primary); }
+.sidebar-link.active {
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+.sidebar-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+.sidebar-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-4);
+}
+.sidebar-user {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.sidebar-user:hover { background: var(--bg-surface-raised); }
+.avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--accent-muted);
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+.sidebar-user-name { font-size: var(--text-sm); font-weight: 600; color: var(--text-primary); }
+.sidebar-user-email { font-size: var(--text-xs); color: var(--text-tertiary); }
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+.topbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-app);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.page-body { padding: var(--space-6) var(--space-6) var(--space-9); }
+
+/* Bottom nav (mobile) */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 40;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-2) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom));
+}
+.bottom-nav-inner { display: flex; justify-content: space-around; }
+.bottom-nav-link {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  color: var(--text-tertiary);
+  font-size: 0.65rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.bottom-nav-link svg { width: 20px; height: 20px; }
+.bottom-nav-link.active { color: var(--accent); }
+
+/* ---------- Toast notifications ---------- */
+.toast-stack {
+  position: fixed;
+  bottom: var(--space-5);
+  right: var(--space-5);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.toast {
+  display: flex; align-items: center; gap: var(--space-3);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  min-width: 240px;
+  animation: toast-in var(--duration-slow) var(--ease-standard);
+}
+.toast.error { border-left-color: var(--danger); }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(6, 9, 11, 0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 90;
+  padding: var(--space-4);
+  animation: fade-in var(--duration-base) var(--ease-standard);
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-lg);
+  animation: modal-in var(--duration-base) var(--ease-standard);
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+.modal-header h3 { margin: 0; }
+.modal-actions {
+  display: flex; justify-content: flex-end; gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* ---------- Mood selector ---------- */
+.mood-selector {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+}
+.mood-option {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  transition: transform var(--duration-fast) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+}
+.mood-option .mood-emoji { font-size: 1.6rem; line-height: 1; }
+.mood-option:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.mood-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+  color: var(--text-primary);
+}
+
+/* ---------- Calendar ---------- */
+.calendar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+.calendar-weekday {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  padding-bottom: var(--space-2);
+}
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+.calendar-day:hover { border-color: var(--border-strong); }
+.calendar-day.today { border-color: var(--accent-border); }
+.calendar-day.empty { background: transparent; border: none; }
+.calendar-day .mood-emoji { font-size: 1.1rem; }
+.calendar-day-num { font-size: 0.7rem; }
+
+/* ---------- Chat ---------- */
+.chat-layout {
+  display: flex;
+  height: calc(100vh - var(--header-height));
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-shell:has(.chat-layout) {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-shell:has(.chat-layout) .main-content {
+  min-height: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-shell:has(.chat-layout) .chat-main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-shell:has(.chat-layout) .chat-messages {
+  min-height: 0;
+}
+
+.app-shell:has(.chat-layout) .chat-history-list {
+  min-height: 0;
+}
+
+.app-shell:has(.chat-layout) .chat-composer {
+  flex-shrink: 0;
+}
+
+.chat-history {
+  width: 280px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+}
+.chat-history-header {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.chat-history-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+.chat-history-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-1);
+  border: 1px solid transparent;
+}
+.chat-history-item:hover { background: var(--bg-surface-raised); }
+.chat-history-item.active { background: var(--accent-muted); color: var(--text-primary); border-color: var(--accent-border); }
+.chat-history-item-title { font-weight: 500; color: var(--text-primary); display: block; margin-bottom: 2px; }
+.chat-history-item-preview {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.chat-history-item-date { font-size: 0.7rem; color: var(--text-tertiary); }
+
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.chat-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.chat-bubble-row { display: flex; }
+.chat-bubble-row.user { justify-content: flex-end; }
+
+.chat-bubble {
+  max-width: min(560px, 80%);
+  min-width: 0;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.chat-bubble-row.ai .chat-bubble {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 4px;
+}
+.chat-bubble-row.user .chat-bubble {
+  background: var(--accent-muted);
+  border: 1px solid var(--accent-border);
+  color: var(--text-primary);
+  border-bottom-right-radius: 4px;
+}
+.chat-timestamp {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
+}
+.chat-bubble-row.user .chat-timestamp { text-align: right; }
+
+.typing-indicator {
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.9rem 1.1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  border-bottom-left-radius: 4px;
+  width: fit-content;
+}
+.typing-indicator span {
+  width: 6px; height: 6px;
+  background: var(--text-tertiary);
+  border-radius: 50%;
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.chat-composer {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+.chat-input-row {
+  display: flex; align-items: flex-end; gap: var(--space-3);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+}
+.chat-input-row:focus-within { border-color: var(--accent); box-shadow: var(--shadow-focus); }
+.chat-textarea {
+  flex: 1;
+  background: none;
+  border: none;
+  resize: none;
+  max-height: 160px;
+  padding: 0.6rem 0;
+  color: var(--text-primary);
+}
+.chat-textarea:focus { outline: none; }
+.chat-send-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--duration-base) var(--ease-standard);
+}
+.chat-send-btn:disabled { background: var(--border-strong); color: var(--text-tertiary); cursor: not-allowed; }
+.chat-disclaimer {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-top: var(--space-3);
+}
+
+.chat-empty {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: var(--space-6);
+}
+.chat-empty h2 { margin-bottom: var(--space-2); }
+.suggested-prompts {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3);
+  margin-top: var(--space-5);
+  max-width: 560px;
+}
+.suggested-prompt {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 0.6rem 1.1rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.suggested-prompt:hover { border-color: var(--accent-border); color: var(--text-primary); }
+
+/* ---------- Chart container ---------- */
+.chart-container { position: relative; height: 240px; }
+.chart-container.chart-sm { height: 160px; }
+
+/* ---------- Empty / loading / error states ---------- */
+.state-block {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  color: var(--text-secondary);
+}
+.state-block .state-icon { margin-bottom: var(--space-4); color: var(--text-tertiary); }
+.state-block h4 { color: var(--text-primary); margin-bottom: var(--space-2); }
+.state-block p { font-size: var(--text-sm); margin-bottom: var(--space-4); }
+.state-block.state-error .state-icon { color: var(--danger); }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-surface-raised) 37%, var(--bg-surface) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------- Misc badges / pills ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+.badge-warm { background: var(--warm-muted); color: var(--warm); }
+
+.divider { height: 1px; background: var(--border-subtle); border: none; margin: var(--space-6) 0; }
+
+/* ---------- Activity / task rows ---------- */
+.task-row {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-2);
+  background: var(--bg-sunken);
+}
+.task-check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: transparent;
+  transition: all var(--duration-base) var(--ease-standard);
+}
+.task-row.completed .task-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+}
+.task-row.completed .task-label { color: var(--text-tertiary); text-decoration: line-through; }
+.task-label { flex: 1; font-size: var(--text-sm); }
+
+/* ---------- Journal entry cards ---------- */
+.journal-card { cursor: pointer; }
+.journal-card-meta {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); color: var(--text-tertiary);
+  margin-bottom: var(--space-2);
+}
+.journal-card-preview {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+/* Clearing Talk — refined conversation history */
+
+.app-shell:has(.chat-layout) .chat-history {
+  width: 290px;
+  min-width: 260px;
+}
+
+.app-shell:has(.chat-layout) .chat-history-list {
+  gap: 8px;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item {
+  border-radius: 12px;
+  padding: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item:hover {
+  background: #e8e9df;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item.active {
+  background: #dce2d5;
+  border: 1px solid rgba(23, 61, 50, 0.16);
+}
+
+.app-shell:has(.chat-layout) .chat-history-item * {
+  overflow-wrap: anywhere;
+}
+/* Clearing Talk — prevent narrow message bubbles */
+
+.app-shell:has(.chat-layout) .chat-bubble {
+  width: fit-content;
+  min-width: 48px;
+  max-width: min(560px, 80%);
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: pre-wrap;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble p {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.app-shell:has(.chat-layout) .chat-messages {
+  min-width: 0;
+}
+
+.app-shell:has(.chat-layout) .chat-messages > * {
+  min-width: 0;
+}
+/* Fix narrow user-message bubbles */
+.app-shell:has(.chat-layout) .chat-bubble-row > div {
+  min-width: 0;
+  max-width: 80%;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble-row.user > div {
+  width: fit-content;
+  min-width: 72px;
+  max-width: 80%;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 72px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+/* Clearing Talk — match the actual forest-green brand */
+.app-shell:has(.chat-layout) #new-conversation-btn {
+  background: #173d32 !important;
+  color: #fbf8f2 !important;
+  border-color: #173d32 !important;
+}
+
+.app-shell:has(.chat-layout) #new-conversation-btn:hover {
+  background: #102d25 !important;
+  border-color: #102d25 !important;
+}
+/* Clearing Talk — logo brand color */
+.app-shell:has(.chat-layout) .sidebar .brand-mark {
+  background: #173d32 !important;
+}
+/* Clearing Mood — cream and forest-green theme */
+.app-shell:has(#calendar-days) {
+  --mood-cream: #f5f0e7;
+  --mood-cream-light: #fbf8f2;
+  --mood-forest: #173d32;
+  --mood-sage: #d8dfd2;
+  --mood-text: #23352e;
+  --mood-muted: #718078;
+}
+
+.app-shell:has(#calendar-days) .page-body {
+  background: var(--mood-cream-light);
+  color: var(--mood-text);
+}
+
+.app-shell:has(#calendar-days) .page-header p {
+  color: var(--mood-muted);
+}
+
+.app-shell:has(#calendar-days) .card {
+  background: var(--mood-cream);
+  color: var(--mood-text);
+  border: 1px solid rgba(23, 61, 50, 0.13);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(23, 61, 50, 0.04);
+}
+
+.app-shell:has(#calendar-days) .calendar-day {
+  background: var(--mood-cream-light);
+  color: var(--mood-text);
+  border-color: transparent;
+  border-radius: 9px;
+}
+
+.app-shell:has(#calendar-days) .calendar-day:hover,
+.app-shell:has(#calendar-days) .calendar-day.today {
+  border-color: rgba(23, 61, 50, 0.35);
+}
+
+.app-shell:has(#calendar-days) .calendar-weekday {
+  color: var(--mood-muted);
+}
+
+.app-shell:has(#calendar-days) .calendar-header button {
+  color: var(--mood-forest);
+}
+
+.app-shell:has(#calendar-days) .stat-value {
+  color: var(--mood-forest);
+}
+/* Clearing Mood — matching sidebar theme */
+.app-shell:has(#calendar-days) .sidebar {
+  background: #f5f0e7;
+  border-right: 1px solid rgba(23, 61, 50, 0.13);
+  color: #23352e;
+}
+
+.app-shell:has(#calendar-days) .sidebar-brand,
+.app-shell:has(#calendar-days) .sidebar-brand .brand {
+  color: #173d32;
+}
+
+.app-shell:has(#calendar-days) .sidebar .brand-mark {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #35d6a5,
+    #20b991 55%,
+    #173d32 100%
+  ) !important;
+}
+
+.app-shell:has(#calendar-days) .sidebar-link {
+  color: #53675d;
+}
+
+.app-shell:has(#calendar-days) .sidebar-link:hover {
+  background: #e8e9df;
+  color: #173d32;
+}
+
+.app-shell:has(#calendar-days) .sidebar-link.active {
+  background: #d8dfd2;
+  color: #173d32;
+}
+
+.app-shell:has(#calendar-days) .sidebar-footer {
+  border-top-color: rgba(23, 61, 50, 0.13);
+}
+
+.app-shell:has(#calendar-days) .sidebar-user-name {
+  color: #173d32;
+}
+
+.app-shell:has(#calendar-days) .sidebar-user-email {
+  color: #718078;
+}
+
+.app-shell:has(#calendar-days) .sidebar-user:hover {
+  background: #e8e9df;
+}
+
+.app-shell:has(#calendar-days) .sidebar .avatar {
+  background: #173d32;
+  color: #fbf8f2;
+}
+
+.app-shell:has(#calendar-days) .sidebar a {
+  text-decoration: none;
+}
+/* Fix Clearing logo color on Mood page */
+.app-shell:has(#calendar-days) .sidebar .brand-mark,
+.app-shell:has(#calendar-days) .sidebar-brand .brand-mark {
+  background: #173d32 !important;
+  background-image: none !important;
+}
+
+/* =========================================================
+   CLEARING — JOURNAL PAGE THEME
+   Scoped to Journal only; preserves existing functionality.
+   ========================================================= */
+
+.app-shell:has(#journal-form) {
+  background: var(--cream, #f5f0e7);
+  color: var(--text, #23352e);
+}
+
+.app-shell:has(#journal-form) .page-header p {
+  color: var(--muted, #718078);
+}
+
+.app-shell:has(#journal-form) .card {
+  background: var(--cream-light, #fbf8f2);
+  border: 1px solid rgba(23, 61, 50, 0.13);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(23, 61, 50, 0.04);
+}
+
+.app-shell:has(#journal-form) textarea,
+.app-shell:has(#journal-form) input {
+  background: #fffdf9;
+  color: var(--text, #23352e);
+  border: 1px solid rgba(23, 61, 50, 0.18);
+  border-radius: 10px;
+}
+
+.app-shell:has(#journal-form) textarea {
+  min-height: 150px;
+  line-height: 1.75;
+  padding: 14px;
+  resize: vertical;
+}
+
+.app-shell:has(#journal-form) textarea:focus,
+.app-shell:has(#journal-form) input:focus {
+  outline: none;
+  border-color: #527b65;
+  box-shadow: 0 0 0 3px rgba(82, 123, 101, 0.12);
+}
+
+.app-shell:has(#journal-form) .btn-primary {
+  background: #173d32;
+  border-color: #173d32;
+  color: #fbf8f2;
+}
+
+.app-shell:has(#journal-form) .btn-primary:hover {
+  background: #245442;
+  border-color: #245442;
+}
+
+.app-shell:has(#journal-form) .journal-entry,
+.app-shell:has(#journal-form) .entry-card {
+  background: #fbf8f2;
+  border: 1px solid rgba(23, 61, 50, 0.13);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.app-shell:has(#journal-form) .journal-entry p,
+.app-shell:has(#journal-form) .entry-card p {
+  color: #53675d;
+  line-height: 1.7;
+}
+
+.app-shell:has(#journal-form) .mood-option {
+  background: #fbf8f2;
+  border: 1px solid rgba(23, 61, 50, 0.16);
+  color: #23352e;
+  border-radius: 10px;
+}
+
+.app-shell:has(#journal-form) .mood-option.selected {
+  background: #d8dfd2;
+  border-color: #527b65;
+  color: #173d32;
+}
+
+/* =========================================================
+   CLEARING — JOURNAL PAGE DESIGN
+   Scoped to Journal only; preserves existing functionality.
+   ========================================================= */
+
+body:has(#journal-body) {
+  background: #f5f0e7;
+  color: #23352e;
+}
+
+body:has(#journal-body) .main-content,
+body:has(#journal-body) .page-content {
+  background: #f5f0e7;
+  color: #23352e;
+}
+
+body:has(#journal-body) .page-header h1,
+body:has(#journal-body) .page-header h2,
+body:has(#journal-body) .page-header h3 {
+  color: #173d32;
+}
+
+body:has(#journal-body) .page-header p {
+  color: #718078;
+}
+
+/* Journal writing card */
+body:has(#journal-body) section.card {
+  background: #fbf8f2;
+  border: 1px solid rgba(23, 61, 50, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(23, 61, 50, 0.04);
+  padding: 24px;
+}
+
+body:has(#journal-body) section.card h3 {
+  color: #173d32;
+}
+
+/* Journal text area */
+body:has(#journal-body) #journal-body {
+  width: 100%;
+  min-height: 180px;
+  box-sizing: border-box;
+  background: #fffdf8;
+  color: #23352e;
+  border: 1px solid #d8dfd2;
+  border-radius: 12px;
+  padding: 16px;
+  line-height: 1.7;
+  font-family: inherit;
+  resize: vertical;
+}
+
+body:has(#journal-body) #journal-body::placeholder {
+  color: #8a958b;
+}
+
+body:has(#journal-body) #journal-body:focus {
+  outline: none;
+  border-color: #527b64;
+  box-shadow: 0 0 0 3px rgba(82, 123, 100, 0.12);
+}
+
+/* Mood selector */
+body:has(#journal-body) #journal-mood-selector .mood-option {
+  background: #f5f0e7;
+  color: #23352e;
+  border: 1px solid #d8dfd2;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option:hover,
+body:has(#journal-body) #journal-mood-selector .mood-option.selected {
+  background: #d8dfd2;
+  border-color: #527b64;
+}
+
+/* Save and cancel buttons */
+body:has(#journal-body) #save-entry-btn {
+  background: #173d32;
+  color: #fffdf8;
+  border: 1px solid #173d32;
+  border-radius: 999px;
+}
+
+body:has(#journal-body) #save-entry-btn:hover {
+  background: #245542;
+}
+
+body:has(#journal-body) #cancel-edit-btn {
+  color: #173d32;
+  border-color: #d8dfd2;
+}
+
+/* Previous entries */
+body:has(#journal-body) .divider {
+  border-color: rgba(23, 61, 50, 0.15);
+}
+
+body:has(#journal-body) #journal-entries {
+  color: #23352e;
+}
+
+body:has(#journal-body) #journal-entries .card {
+  background: #fbf8f2;
+  border-color: rgba(23, 61, 50, 0.14);
+}
+
+/* Search field */
+body:has(#journal-body) input[type="search"],
+body:has(#journal-body) #journal-search {
+  background: #fffdf8;
+  color: #23352e;
+  border-color: #d8dfd2;
+  border-radius: 10px;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  body:has(#journal-body) section.card {
+    padding: 16px;
+  }
+
+  body:has(#journal-body) #journal-body {
+    min-height: 150px;
+  }
+}
+
+/* Clearing — Journal sidebar and brand consistency */
+body:has(#journal-body) .sidebar,
+body:has(#journal-body) .app-sidebar {
+  background: #f5f0e7 !important;
+  border-right: 1px solid rgba(23, 61, 50, 0.13);
+  color: #23352e;
+}
+
+body:has(#journal-body) .sidebar a,
+body:has(#journal-body) .app-sidebar a {
+  color: #53675d;
+}
+
+body:has(#journal-body) .sidebar a.active,
+body:has(#journal-body) .app-sidebar a.active {
+  background: #d8dfd2 !important;
+  color: #173d32 !important;
+}
+
+body:has(#journal-body) .sidebar a:hover,
+body:has(#journal-body) .app-sidebar a:hover {
+  background: rgba(23, 61, 50, 0.07);
+  color: #173d32;
+}
+
+/* Brand icon — replace mint with Clearing forest green */
+body:has(#journal-body) .logo-icon,
+body:has(#journal-body) .brand-icon,
+body:has(#journal-body) .sidebar-logo .logo-mark {
+  background: #173d32 !important;
+  border-color: #173d32 !important;
+  color: #fbf8f2 !important;
+}
+
+/* Sidebar profile and footer */
+body:has(#journal-body) .sidebar-footer,
+body:has(#journal-body) .sidebar-user {
+  border-color: rgba(23, 61, 50, 0.13);
+  color: #53675d;
+}
+
+/* Journal: final sidebar, logo and layout fixes */
+body:has(#journal-body) .sidebar .logo-icon,
+body:has(#journal-body) .sidebar .brand-icon,
+body:has(#journal-body) .app-sidebar .logo-icon,
+body:has(#journal-body) .app-sidebar .brand-icon,
+body:has(#journal-body) .sidebar-logo .logo-mark {
+  background: #173d32 !important;
+  background-image: none !important;
+  border-color: #173d32 !important;
+  color: #fbf8f2 !important;
+}
+
+/* Keep the mood label readable */
+body:has(#journal-body) label[for="journal-mood-selector"],
+body:has(#journal-body) .field label {
+  color: #23352e !important;
+}
+
+/* Keep the journal card and controls within the page */
+body:has(#journal-body) main,
+body:has(#journal-body) .main-content,
+body:has(#journal-body) .page-content {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+body:has(#journal-body) section.card {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+body:has(#journal-body) #save-entry-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Avoid horizontal overflow on smaller screens */
+@media (max-width: 768px) {
+  body:has(#journal-body) section.card {
+    padding: 16px;
+  }
+
+  body:has(#journal-body) #save-entry-btn {
+    max-width: 100%;
+  }
+}
+
+/* Clearing logo — replace mint green with forest green */
+.logo-mark,
+.logo-icon,
+.brand-icon,
+.sidebar-logo .logo-mark,
+.sidebar .logo-icon,
+.sidebar .brand-icon,
+.app-sidebar .logo-icon,
+.app-sidebar .brand-icon {
+  background: #173D32 !important;
+  background-color: #173D32 !important;
+  background-image: none !important;
+}
+
+/* Clearing Journal — minimalist mood selector */
+body:has(#journal-body) #journal-mood-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option {
+  min-width: 90px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fbf8f2;
+  color: #23352e;
+  border: 1px solid #d8dfd2;
+  border-radius: 12px;
+  font-size: 13px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option .mood-emoji {
+  display: none;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #a9b8a1;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(1)::before {
+  background: #285d46;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(2)::before {
+  background: #6f987b;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(3)::before {
+  background: #b5b995;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(4)::before {
+  background: #c59a72;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(5)::before {
+  background: #b97873;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option.selected {
+  background: #d8dfd2;
+  border-color: #527b65;
+  box-shadow: 0 0 0 2px rgba(82, 123, 101, 0.08);
+}
+
+/* Journal mood choices: visible labels, no emojis */
+body:has(#journal-body) #journal-mood-selector .mood-option {
+  min-width: 100px;
+  gap: 8px;
+}
+
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(1)::after {
+  content: "Great";
+}
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(2)::after {
+  content: "Good";
+}
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(3)::after {
+  content: "Okay";
+}
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(4)::after {
+  content: "Low";
+}
+body:has(#journal-body) #journal-mood-selector .mood-option:nth-child(5)::after {
+  content: "Very low";
+}
+/* Clearing — replace mint logo with forest green */
+.brand-mark,
+.logo-mark,
+.sidebar-logo .logo-mark {
+  background: linear-gradient(135deg, #245746, #173D32) !important;
+}
+
+
+/* Small Steps — Clearing forest theme */
+body:has(#activity-input) .main-content {
+  background: #f5f0e7;
+  color: #173d32;
+}
+
+body:has(#activity-input) .card {
+  background: #fbf8f2;
+  border: 1px solid rgba(23, 61, 50, .13);
+  color: #173d32;
+}
+
+body:has(#activity-input) .btn-primary {
+  background: #173d32 !important;
+  color: #fbf8f2 !important;
+  border-color: #173d32 !important;
+}
+
+body:has(#activity-input) input {
+  background: #fffdf8;
+  color: #23352e;
+  border-color: #d8dfd2;
+}
+/* Clearing — Small Steps forest-green theme */
+.app-shell:has(#add-activity-btn) .btn-primary {
+  background: #173d32 !important;
+  border-color: #173d32 !important;
+  color: #fbf8f2 !important;
+}
+
+.app-shell:has(#add-activity-btn) .btn-primary:hover {
+  background: #102d25 !important;
+  border-color: #102d25 !important;
+}
+/* Small Steps — force Clearing forest green */
+#add-activity-btn,
+#add-activity-btn.btn-primary {
+  background: #173d32 !important;
+  background-color: #173d32 !important;
+  border-color: #173d32 !important;
+  color: #fbf8f2 !important;
+}
+
+#add-activity-btn:hover {
+  background: #102d25 !important;
+  background-color: #102d25 !important;
+}
+
+/* Replace mint accent on the Small Steps active navigation */
+.sidebar .nav-link.active,
+.sidebar .nav-item.active {
+  --accent: #173d32;
+  --accent-primary: #173d32;
+}
+/* Small Steps — Clearing forest green theme */
+.app-shell:has(#add-activity-btn) .brand-mark,
+.app-shell:has(#add-activity-btn) .logo-icon {
+  background: #173d32 !important;
+  background-color: #173d32 !important;
+}
+
+.app-shell:has(#add-activity-btn) #add-activity-btn {
+  background: #173d32 !important;
+  color: #fbf8f2 !important;
+  border-color: #173d32 !important;
+}
+
+/* =========================================
+   CLEARING — SMALL STEPS REDESIGN
+   ========================================= */
+
+.app-shell:has(#add-activity-btn) {
+  background: #f5f0e7 !important;
+  color: #23352e !important;
+}
+
+.app-shell:has(#add-activity-btn) .main-content,
+.app-shell:has(#add-activity-btn) .page-content {
+  background: #f5f0e7 !important;
+  color: #23352e !important;
+}
+
+.app-shell:has(#add-activity-btn) h1,
+.app-shell:has(#add-activity-btn) h2,
+.app-shell:has(#add-activity-btn) h3 {
+  color: #173d32 !important;
+}
+
+.app-shell:has(#add-activity-btn) .card {
+  background: #fbf8f2 !important;
+  border: 1px solid rgba(23, 61, 50, 0.14) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 20px rgba(23, 61, 50, 0.04) !important;
+  color: #23352e !important;
+}
+
+.app-shell:has(#add-activity-btn) .input,
+.app-shell:has(#add-activity-btn) input[type="text"] {
+  background: #fffdf8 !important;
+  color: #23352e !important;
+  border: 1px solid #d8dfd2 !important;
+  border-radius: 10px !important;
+}
+
+.app-shell:has(#add-activity-btn) #add-activity-btn,
+.app-shell:has(#add-activity-btn) .btn-primary {
+  background: #173d32 !important;
+  color: #fbf8f2 !important;
+  border: 1px solid #173d32 !important;
+  border-radius: 999px !important;
+}
+
+.app-shell:has(#add-activity-btn) #add-activity-btn:hover,
+.app-shell:has(#add-activity-btn) .btn-primary:hover {
+  background: #102d25 !important;
+}
+
+.app-shell:has(#add-activity-btn) .sidebar {
+  background: #f5f0e7 !important;
+  border-right: 1px solid #dedbd0 !important;
+}
+
+.app-shell:has(#add-activity-btn) .sidebar a,
+.app-shell:has(#add-activity-btn) .sidebar button {
+  color: #476257 !important;
+}
+
+.app-shell:has(#add-activity-btn) .sidebar .active {
+  background: #d8dfd2 !important;
+  color: #173d32 !important;
+}
+
+.app-shell:has(#add-activity-btn) .page-body {
+  color: #718078 !important;
+}
+
+@media (max-width: 768px) {
+  .app-shell:has(#add-activity-btn) .split-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* Small Steps — readable activity cards */
+.activity-item,
+.activity-card,
+.activity-row {
+  background: #fffdf8 !important;
+  color: #173d32 !important;
+  border: 1px solid #d8dfd2 !important;
+}
+
+.activity-item *,
+.activity-card *,
+.activity-row * {
+  color: #173d32;
+}
+
+.activity-item button,
+.activity-card button,
+.activity-row button {
+  color: #173d32 !important;
+}
+
+.activity-item.completed,
+.activity-card.completed,
+.activity-row.completed {
+  background: #e8eee5 !important;
+  opacity: 0.8;
+}
+/* Small Steps — fix activity card readability */
+.task-row {
+  background: #fffdf8 !important;
+  color: #173d32 !important;
+  border: 1px solid #d8dfd2 !important;
+}
+
+.task-row .task-label {
+  color: #173d32 !important;
+  opacity: 1 !important;
+}
+
+.task-row .task-check {
+  color: #fffdf8 !important;
+}
+
+.task-row.completed {
+  background: #e8eee5 !important;
+}
+
+.task-row.completed .task-label {
+  color: #718078 !important;
+}
+
+/* ==========================================
+   CLEARING — INSIGHTS PAGE REDESIGN
+   Cream • Forest Green • Sage
+   ========================================== */
+
+.app-shell:has(#pattern-chart) {
+  --insight-cream: #f5f0e7;
+  --insight-card: #fbf8f2;
+  --insight-forest: #173d32;
+  --insight-sage: #d8dfd2;
+  --insight-text: #23352e;
+  --insight-muted: #718078;
+  --insight-border: rgba(23, 61, 50, 0.14);
+}
+
+.app-shell:has(#pattern-chart) .main-content {
+  background: var(--insight-cream) !important;
+  color: var(--insight-text) !important;
+}
+
+.app-shell:has(#pattern-chart) .page-body {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.app-shell:has(#pattern-chart) h1,
+.app-shell:has(#pattern-chart) h2,
+.app-shell:has(#pattern-chart) h3 {
+  color: var(--insight-forest) !important;
+}
+
+.app-shell:has(#pattern-chart) .page-body > p {
+  color: var(--insight-muted) !important;
+}
+
+/* Insight cards */
+.app-shell:has(#pattern-chart) .card {
+  background: var(--insight-card) !important;
+  border: 1px solid var(--insight-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 18px rgba(23, 61, 50, 0.035);
+  color: var(--insight-text) !important;
+  padding: 24px !important;
+}
+
+/* Weekly statistics */
+.app-shell:has(#pattern-chart) #stat-checkins,
+.app-shell:has(#pattern-chart) #stat-journal,
+.app-shell:has(#pattern-chart) #stat-steps {
+  color: var(--insight-forest) !important;
+  font-family: Georgia, serif;
+  font-size: 36px !important;
+  font-weight: 500;
+}
+
+/* Charts */
+.app-shell:has(#pattern-chart) #pattern-chart,
+.app-shell:has(#pattern-chart) #distribution-chart {
+  max-width: 100%;
+}
+
+.app-shell:has(#pattern-chart) .card canvas {
+  max-height: 290px;
+}
+
+.app-shell:has(#pattern-chart) .card p,
+.app-shell:has(#pattern-chart) .card span {
+  color: var(--insight-muted);
+}
+
+/* Recent check-ins */
+.app-shell:has(#pattern-chart) #recent-checkins > * {
+  background: #fffdf8 !important;
+  color: var(--insight-text) !important;
+  border: 1px solid var(--insight-border) !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  margin-top: 8px;
+}
+
+/* Sidebar: keep it consistent with the rest of Clearing */
+.app-shell:has(#pattern-chart) .sidebar {
+  background: var(--insight-cream) !important;
+  border-right: 1px solid var(--insight-border) !important;
+}
+
+.app-shell:has(#pattern-chart) .sidebar a.active,
+.app-shell:has(#pattern-chart) .sidebar .active {
+  background: var(--insight-sage) !important;
+  color: var(--insight-forest) !important;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .app-shell:has(#pattern-chart) .page-body {
+    padding: 16px;
+  }
+
+  .app-shell:has(#pattern-chart) .card {
+    padding: 18px !important;
+  }
+
+  .app-shell:has(#pattern-chart) .card canvas {
+    max-height: 240px;
+  }
+}
+
+/* ==========================================
+   CLEARING — PROFILE PAGE REDESIGN
+   ========================================== */
+
+.app-shell:has(#profile-form) .main-content {
+  background: #f5f0e7 !important;
+  color: #23352e !important;
+}
+
+.app-shell:has(#profile-form) .page-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.app-shell:has(#profile-form) h1,
+.app-shell:has(#profile-form) h2,
+.app-shell:has(#profile-form) h3 {
+  color: #173d32 !important;
+}
+
+.app-shell:has(#profile-form) .page-body > p {
+  color: #718078 !important;
+}
+
+/* Profile cards */
+.app-shell:has(#profile-form) .card {
+  background: #fbf8f2 !important;
+  color: #23352e !important;
+  border: 1px solid rgba(23, 61, 50, 0.14) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 18px rgba(23, 61, 50, 0.04);
+  padding: 24px !important;
+  margin-bottom: 18px;
+}
+
+/* Form fields */
+.app-shell:has(#profile-form) input:not([type="checkbox"]),
+.app-shell:has(#profile-form) select {
+  background: #fffdf8 !important;
+  color: #23352e !important;
+  border: 1px solid #d8dfd2 !important;
+  border-radius: 10px !important;
+  padding: 11px 13px !important;
+}
+
+.app-shell:has(#profile-form) input:focus {
+  border-color: #173d32 !important;
+  outline: 2px solid rgba(23, 61, 50, 0.10);
+}
+
+/* Buttons */
+.app-shell:has(#profile-form) .btn-primary,
+.app-shell:has(#profile-form) button[type="submit"] {
+  background: #173d32 !important;
+  color: #fffdf8 !important;
+  border: 1px solid #173d32 !important;
+  border-radius: 999px !important;
+  padding: 11px 22px !important;
+}
+
+.app-shell:has(#profile-form) .btn-primary:hover,
+.app-shell:has(#profile-form) button[type="submit"]:hover {
+  background: #245542 !important;
+}
+
+/* Labels and descriptions */
+.app-shell:has(#profile-form) label {
+  color: #23352e !important;
+}
+
+.app-shell:has(#profile-form) .card p,
+.app-shell:has(#profile-form) .card small {
+  color: #718078 !important;
+}
+
+/* Sidebar */
+.app-shell:has(#profile-form) .sidebar {
+  background: #f5f0e7 !important;
+  border-right: 1px solid rgba(23, 61, 50, 0.14) !important;
+}
+
+.app-shell:has(#profile-form) .sidebar a.active,
+.app-shell:has(#profile-form) .sidebar .active {
+  background: #d8dfd2 !important;
+  color: #173d32 !important;
+}
+
+/* Keep the delete-data action visibly distinct */
+.app-shell:has(#profile-form) button.danger,
+.app-shell:has(#profile-form) .btn-danger {
+  color: #a33d35 !important;
+  border-color: rgba(163, 61, 53, 0.35) !important;
+}
+
+@media (max-width: 768px) {
+  .app-shell:has(#profile-form) .page-body {
+    padding: 16px;
+  }
+
+  .app-shell:has(#profile-form) .card {
+    padding: 18px !important;
+  }
+}

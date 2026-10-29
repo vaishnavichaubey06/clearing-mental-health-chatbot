@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign up — Clearing</title>
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-visual" aria-hidden="true">
+    <span class="brand"><span class="brand-mark"></span>Clearing</span>
+    <blockquote>"You don't need to have the right words yet. You just need somewhere to start."</blockquote>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-form-wrap">
+      <a href="index.html" class="brand" style="margin-bottom: var(--space-6); display: inline-flex;"><span class="brand-mark"></span>Clearing</a>
+      <h1>Create your space</h1>
+      <p style="margin-bottom: var(--space-6);">It takes less than a minute to get started.</p>
+
+      <form id="signup-form" novalidate>
+        <div class="field" id="field-name">
+          <label for="name">Name</label>
+          <input class="input" type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required />
+          <p class="field-error">Enter your name.</p>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+          <p class="field-error">Enter a valid email address.</p>
+        </div>
+
+        <div class="field" id="field-password">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <input class="input" type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 6 characters" required />
+            <button type="button" class="input-toggle" data-toggle-password="password">Show</button>
+          </div>
+          <p class="field-error">Password must be at least 6 characters.</p>
+        </div>
+
+        <div class="field" id="field-confirm">
+          <label for="confirm">Confirm password</label>
+          <div class="input-group">
+            <input class="input" type="password" id="confirm" name="confirm" autocomplete="new-password" placeholder="Re-enter your password" required />
+            <button type="button" class="input-toggle" data-toggle-password="confirm">Show</button>
+          </div>
+          <p class="field-error">Passwords don't match.</p>
+        </div>
+
+        <div class="field" id="field-terms" style="margin-bottom: var(--space-5);">
+          <label class="checkbox-row">
+            <input type="checkbox" id="terms" name="terms" required />
+            I agree this is a reflection tool, not a substitute for professional care.
+          </label>
+          <p class="field-error">Please acknowledge this to continue.</p>
+        </div>
+
+        <div id="form-error" class="field-error" style="display:none; margin-bottom: var(--space-4);"></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="signup-submit">
+          <span class="btn-label">Create account</span>
+        </button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

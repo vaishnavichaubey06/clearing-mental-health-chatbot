@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Log in — Clearing</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+
+<body>
+
+  <main class="login-page">
+
+    <!-- LEFT VISUAL -->
+    <section class="login-visual">
+
+      <a href="index.html" class="login-brand">
+        <span class="brand-mark"></span>
+        <span>Clearing</span>
+      </a>
+
+      <div class="visual-content">
+        <p class="eyebrow">Welcome back</p>
+
+        <h1>
+          Come back<br>
+          <em>to yourself.</em>
+        </h1>
+
+        <p>
+          Take a moment. Your space is still here,
+          whenever you're ready.
+        </p>
+      </div>
+
+      <div class="login-landscape" aria-hidden="true">
+        <div class="login-moon"></div>
+        <div class="login-mountain login-mountain-one"></div>
+        <div class="login-mountain login-mountain-two"></div>
+        <div class="login-water"></div>
+        <div class="login-path"></div>
+      </div>
+
+      <p class="visual-quote">
+        “Some days you just need somewhere<br>
+        to put your thoughts down for a while.”
+      </p>
+
+    </section>
+
+
+    <!-- RIGHT FORM -->
+    <section class="login-form-side">
+
+      <div class="login-form-wrap">
+
+        <a href="index.html" class="mobile-brand login-brand">
+          <span class="brand-mark"></span>
+          <span>Clearing</span>
+        </a>
+
+        <div class="form-heading">
+          <p class="eyebrow">Your space is waiting</p>
+
+          <h2>Welcome back</h2>
+
+          <p>
+            Log in to continue your journey.
+          </p>
+        </div>
+
+
+        <form id="login-form" novalidate>
+
+          <!-- EMAIL -->
+          <div class="field" id="field-email">
+
+            <label for="email">Email</label>
+
+            <input
+              class="input"
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+
+            <p class="field-error">
+              Enter a valid email address.
+            </p>
+
+          </div>
+
+
+          <!-- PASSWORD -->
+          <div class="field" id="field-password">
+
+            <label for="password">Password</label>
+
+            <div class="input-group">
+
+              <input
+                class="input"
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="At least 6 characters"
+                required
+              />
+
+              <button
+                type="button"
+                class="input-toggle"
+                data-toggle-password="password"
+              >
+                Show
+              </button>
+
+            </div>
+
+            <p class="field-error">
+              Enter your password.
+            </p>
+
+          </div>
+
+
+          <!-- OPTIONS -->
+          <div class="auth-links-row">
+
+            <label class="checkbox-row">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+
+            <a href="#" id="forgot-link">
+              Forgot password?
+            </a>
+
+          </div>
+
+
+          <!-- FORM ERROR -->
+          <div
+            id="form-error"
+            class="field-error form-error-message"
+            style="display: none;"
+          ></div>
+
+
+          <!-- SUBMIT -->
+          <button
+            type="submit"
+            class="login-submit"
+            id="login-submit"
+          >
+            <span class="btn-label">Log in</span>
+            <span class="submit-arrow">→</span>
+          </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+          Don't have an account?
+          <a href="signup.html">Create an account</a>
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- EXISTING PROJECT SCRIPTS — DO NOT REMOVE -->
+  <script src="js/utils.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+
+  <!-- NEW UI ONLY -->
+  <script src="js/login-ui.js"></script>
+
+</body>
+</html>

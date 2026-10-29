@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Small Steps — Clearing</title>
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main-content">
+    <header class="topbar" id="topbar"></header>
+
+    <div class="page-body">
+      <div class="page-header">
+        <h1>Small Steps</h1>
+        <p>Gentle, low-pressure actions to support yourself today — not a task list to conquer.</p>
+      </div>
+
+      <section class="card" style="margin-bottom: var(--space-5);">
+        <div class="card-header"><h3>Add a Small Step</h3></div>
+        <div style="display:flex; gap: var(--space-3); flex-wrap:wrap;">
+          <input class="input" id="new-activity-input" placeholder="e.g. Take a short walk" style="flex:1; min-width:200px;" list="activity-suggestions" />
+          <datalist id="activity-suggestions"></datalist>
+          <label class="checkbox-row" style="white-space:nowrap;">
+            <input type="checkbox" id="new-activity-recurring" /> Repeat daily
+          </label>
+          <button class="btn btn-primary" id="add-activity-btn">+ Add activity</button>
+        </div>
+      </section>
+
+      <div class="split-layout">
+        <section class="card">
+          <div class="card-header"><h3>Today</h3></div>
+          <div id="today-activities"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><h3>Completed</h3></div>
+          <div id="completed-activities"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav" id="bottom-nav"></nav>
+
+<script src="js/utils.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/activities.js"></script>
+</body>
+</html>

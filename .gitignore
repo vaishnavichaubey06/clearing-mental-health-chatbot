@@ -1,0 +1,55 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+**/.venv/
+**/venv/
+
+# Python cache and test files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+**/__pycache__/
+**/.pytest_cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Logs and temporary files
+*.log
+audit.txt
+inspect.txt
+*.tmp
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+build/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local emotion model files
+backend/db/emotion_model_*/
+
+
+# Actual local emotion model directory
+backend/models/emotion_model_*/
+
+# Backup files
+*.bak
+*_backup.html
