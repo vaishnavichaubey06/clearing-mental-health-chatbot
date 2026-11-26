@@ -1,5 +1,6 @@
+
 /* ==========================================================================
-   Clearing — journal.js
+   Clearing — Journal
    ========================================================================== */
 
 let journalEntriesCache = [];
@@ -7,52 +8,105 @@ let editingEntryId = null;
 let activeEntryId = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
-  const user = await App.initShell("Journal");
-  if (!user) return;
+  try {
+    const user = await App.initShell("Journal");
+    if (!user) return;
 
-  buildMoodSelector();
-  await loadEntries();
-  renderEntries(journalEntriesCache);
-  bindEditor();
-  bindModal();
+    buildMoodSelector();
+    bindEditor();
+    bindModal();
+    bindSearch();
 
-  Utils.qs("#journal-search").addEventListener(
-    "input",
-    Utils.debounce((event) => {
-      const term = event.target.value.trim().toLowerCase();
-      const filtered = term
-        ? journalEntriesCache.filter((e) => e.body.toLowerCase().includes(term))
-        : journalEntriesCache;
-      renderEntries(filtered, term);
-    }, 200)
-  );
+    await loadEntries();
+    renderEntries(journalEntriesCache);
+  } catch (error) {
+    console.error("Journal initialization failed:", error);
+    Utils.toast("Unable to load your journal. Please refresh the page.", "error");
+  }
 });
 
+/* ---------- Data ---------- */
+
 async function loadEntries() {
-  journalEntriesCache = await Api.getJournalEntries();
+  const entries = await Api.getJournalEntries();
+  journalEntriesCache = Array.isArray(entries) ? entries : [];
 }
+
+/* ---------- Mood selector ---------- */
 
 function buildMoodSelector() {
   const wrap = Utils.qs("#journal-mood-selector");
+  wrap.innerHTML = "";
+
   Utils.MOODS.forEach((mood) => {
-    const option = Utils.el("button", { type: "button", class: "mood-option", "data-mood-id": mood.id, title: mood.label }, Utils.el("span", { class: "mood-emoji" }, mood.emoji));
+    const option = Utils.el(
+      "button",
+      {
+        type: "button",
+        class: "mood-option",
+        "data-mood-id": mood.id,
+        title: mood.label,
+        "aria-label": mood.label
+      },
+      [
+        Utils.el("span", { class: "mood-emoji" }, mood.emoji),
+        Utils.el("span", { class: "mood-label" }, mood.label)
+      ]
+    );
+
     option.addEventListener("click", () => {
-      Utils.qsa(".mood-option", wrap).forEach((o) => o.classList.toggle("selected", o === option));
+      Utils.qsa(".mood-option", wrap).forEach((item) => {
+        item.classList.toggle("selected", item === option);
+        item.setAttribute("aria-pressed", item === option ? "true" : "false");
+      });
     });
+
+    option.setAttribute("aria-pressed", "false");
     wrap.appendChild(option);
   });
 }
 
-/* ---------- List rendering ---------- */
-function renderEntries(entries, searchTerm) {
+/* ---------- Search ---------- */
+
+function bindSearch() {
+  const search = Utils.qs("#journal-search");
+
+  search.addEventListener(
+    "input",
+    Utils.debounce(() => {
+      const term = search.value.trim().toLowerCase();
+
+      const filtered = term
+        ? journalEntriesCache.filter((entry) => {
+            const body = (entry.body || "").toLowerCase();
+            const mood = Utils.moodById(entry.moodId);
+            const moodLabel = mood ? mood.label.toLowerCase() : "";
+
+            return body.includes(term) || moodLabel.includes(term);
+          })
+        : journalEntriesCache;
+
+      renderEntries(filtered, term);
+    }, 200)
+  );
+}
+
+/* ---------- Entry cards ---------- */
+
+function renderEntries(entries, searchTerm = "") {
   const wrap = Utils.qs("#journal-entries-wrap");
   wrap.innerHTML = "";
 
   if (!journalEntriesCache.length) {
     wrap.appendChild(
-      Utils.el("div", { class: "state-block" }, [
-        Utils.el("h4", {}, "No journal entries yet"),
-        Utils.el("p", {}, "Whenever you're ready, write a few lines above — even a short entry counts."),
+      Utils.el("div", { class: "journal-empty-state" }, [
+        Utils.el("div", { class: "journal-empty-icon" }, "✎"),
+        Utils.el("h3", {}, "Your journal starts here"),
+        Utils.el(
+          "p",
+          {},
+          "Whenever you're ready, write a few lines above. Even a small reflection matters."
+        )
       ])
     );
     return;
@@ -60,28 +114,67 @@ function renderEntries(entries, searchTerm) {
 
   if (!entries.length) {
     wrap.appendChild(
-      Utils.el("div", { class: "state-block" }, [
-        Utils.el("h4", {}, "No entries match your search"),
-        Utils.el("p", {}, searchTerm ? `Nothing found for "${searchTerm}".` : "Try a different search term."),
+      Utils.el("div", { class: "journal-empty-state" }, [
+        Utils.el("div", { class: "journal-empty-icon" }, "⌕"),
+        Utils.el("h3", {}, "No entries found"),
+        Utils.el(
+          "p",
+          {},
+          searchTerm
+            ? `We couldn't find an entry matching "${searchTerm}".`
+            : "Try a different search."
+        )
       ])
     );
     return;
   }
 
+  const sortedEntries = [...entries].sort((a, b) =>
+    (b.date || "").localeCompare(a.date || "")
+  );
+
   const grid = Utils.el("div", { class: "journal-entries-grid" });
-  entries.forEach((entry) => {
+
+  sortedEntries.forEach((entry) => {
     const mood = Utils.moodById(entry.moodId);
-    const card = Utils.el("div", { class: "card card-tight journal-card" }, [
-      Utils.el("div", { class: "journal-card-meta" }, `${Utils.relativeDay(entry.date)}${mood ? " · " + mood.emoji + " " + mood.label : ""}`),
-      Utils.el("p", { class: "journal-card-preview" }, entry.body),
+
+    const metaItems = [
+      Utils.el("span", { class: "journal-entry-date" }, Utils.relativeDay(entry.date))
+    ];
+
+    if (mood) {
+      metaItems.push(
+        Utils.el("span", { class: "journal-entry-mood" }, [
+          Utils.el("span", {}, mood.emoji),
+          Utils.el("span", {}, mood.label)
+        ])
+      );
+    }
+
+    const preview = (entry.body || "").trim();
+
+    const card = Utils.el("button", {
+      type: "button",
+      class: "journal-entry-card",
+      "aria-label": `Read journal entry from ${Utils.friendlyDate(entry.date)}`
+    }, [
+      Utils.el("div", { class: "journal-entry-card-top" }, [
+        Utils.el("div", { class: "journal-entry-meta" }, metaItems),
+        Utils.el("span", { class: "journal-entry-arrow", "aria-hidden": "true" }, "↗")
+      ]),
+      Utils.el("p", { class: "journal-entry-preview" }, preview),
+      Utils.el("span", { class: "journal-entry-read" }, "Read reflection")
     ]);
+
     card.addEventListener("click", () => openEntryModal(entry.id));
     grid.appendChild(card);
   });
+
   wrap.appendChild(grid);
 }
 
-/* ---------- Editor (create / edit) ---------- */
+/* ---------- Editor ---------- */
+
 function bindEditor() {
   Utils.qs("#save-entry-btn").addEventListener("click", handleSaveEntry);
   Utils.qs("#cancel-edit-btn").addEventListener("click", resetEditor);
@@ -89,80 +182,220 @@ function bindEditor() {
 
 function resetEditor() {
   editingEntryId = null;
+
   Utils.qs("#journal-body").value = "";
-  Utils.qsa(".mood-option", Utils.qs("#journal-mood-selector")).forEach((o) => o.classList.remove("selected"));
-  Utils.qs("#save-entry-btn").textContent = "Save Entry";
+
+  Utils.qsa(
+    ".mood-option",
+    Utils.qs("#journal-mood-selector")
+  ).forEach((option) => {
+    option.classList.remove("selected");
+    option.setAttribute("aria-pressed", "false");
+  });
+
+  Utils.qs("#save-entry-btn").innerHTML = 'Save entry <span aria-hidden="true">→</span>';
   Utils.qs("#cancel-edit-btn").style.display = "none";
 }
 
 async function handleSaveEntry() {
   const body = Utils.qs("#journal-body").value.trim();
+
   if (!body) {
     Utils.toast("Write something before saving.", "error");
+    Utils.qs("#journal-body").focus();
     return;
   }
-  const selected = Utils.qs(".mood-option.selected", Utils.qs("#journal-mood-selector"));
+
+  const selected = Utils.qs(
+    ".mood-option.selected",
+    Utils.qs("#journal-mood-selector")
+  );
+
   const moodId = selected ? selected.dataset.moodId : null;
 
-  await Api.saveJournalEntry({
-    id: editingEntryId,
-    date: editingEntryId ? journalEntriesCache.find((e) => e.id === editingEntryId).date : Utils.isoDate(),
-    moodId,
-    body,
-  });
-  Utils.toast(editingEntryId ? "Entry updated." : "Entry saved.");
-  resetEditor();
-  await loadEntries();
-  renderEntries(journalEntriesCache);
+  const existingEntry = editingEntryId
+    ? journalEntriesCache.find((entry) => entry.id === editingEntryId)
+    : null;
+
+  if (editingEntryId && !existingEntry) {
+    Utils.toast("This entry could not be found. Please refresh and try again.", "error");
+    resetEditor();
+    return;
+  }
+
+  const saveButton = Utils.qs("#save-entry-btn");
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving...";
+
+  try {
+    await Api.saveJournalEntry({
+      id: editingEntryId,
+      date: existingEntry ? existingEntry.date : Utils.isoDate(),
+      moodId,
+      body
+    });
+
+    Utils.toast(editingEntryId ? "Entry updated." : "Entry saved.");
+
+    resetEditor();
+    await loadEntries();
+
+    const term = Utils.qs("#journal-search").value.trim().toLowerCase();
+    const filtered = term
+      ? journalEntriesCache.filter((entry) =>
+          (entry.body || "").toLowerCase().includes(term)
+        )
+      : journalEntriesCache;
+
+    renderEntries(filtered, term);
+  } catch (error) {
+    console.error("Journal save failed:", error);
+    Utils.toast(error.message || "Unable to save your entry.", "error");
+  } finally {
+    saveButton.disabled = false;
+
+    if (!editingEntryId) {
+      saveButton.innerHTML = 'Save entry <span aria-hidden="true">→</span>';
+    } else {
+      saveButton.textContent = "Update Entry";
+    }
+  }
 }
 
 function loadEntryIntoEditor(entry) {
+  if (!entry) return;
+
   editingEntryId = entry.id;
-  Utils.qs("#journal-body").value = entry.body;
-  Utils.qsa(".mood-option", Utils.qs("#journal-mood-selector")).forEach((o) => o.classList.toggle("selected", o.dataset.moodId === entry.moodId));
+  Utils.qs("#journal-body").value = entry.body || "";
+
+  Utils.qsa(
+    ".mood-option",
+    Utils.qs("#journal-mood-selector")
+  ).forEach((option) => {
+    const selected = option.dataset.moodId === entry.moodId;
+
+    option.classList.toggle("selected", selected);
+    option.setAttribute("aria-pressed", selected ? "true" : "false");
+  });
+
   Utils.qs("#save-entry-btn").textContent = "Update Entry";
   Utils.qs("#cancel-edit-btn").style.display = "inline-flex";
-  Utils.qs("#editor-card").scrollIntoView({ behavior: "smooth", block: "start" });
+
+  Utils.qs("#editor-card").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  Utils.qs("#journal-body").focus();
 }
 
-/* ---------- Read / expand modal ---------- */
+/* ---------- Reading modal ---------- */
+
 function bindModal() {
   const overlay = Utils.qs("#entry-modal-overlay");
+
   Utils.qs("#close-entry-modal").addEventListener("click", closeEntryModal);
+
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) closeEntryModal();
   });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && overlay.style.display === "flex") {
+      closeEntryModal();
+    }
+  });
+
   Utils.qs("#edit-entry-btn").addEventListener("click", () => {
-    const entry = journalEntriesCache.find((e) => e.id === activeEntryId);
+    const entry = journalEntriesCache.find(
+      (item) => item.id === activeEntryId
+    );
+
+    if (!entry) {
+      closeEntryModal();
+      return;
+    }
+
     closeEntryModal();
     loadEntryIntoEditor(entry);
   });
+
   Utils.qs("#delete-entry-btn").addEventListener("click", handleDeleteEntry);
 }
 
 function openEntryModal(entryId) {
+  const entry = journalEntriesCache.find(
+    (item) => item.id === entryId
+  );
+
+  if (!entry) return;
+
   activeEntryId = entryId;
-  const entry = journalEntriesCache.find((e) => e.id === entryId);
+
   const mood = Utils.moodById(entry.moodId);
 
-  Utils.qs("#entry-modal-date").textContent = Utils.friendlyDate(entry.date);
+  Utils.qs("#entry-modal-date").textContent =
+    Utils.friendlyDate(entry.date);
+
   const moodBadge = Utils.qs("#entry-modal-mood");
-  moodBadge.textContent = mood ? `${mood.emoji} ${mood.label}` : "";
+
+  moodBadge.textContent = mood
+    ? `${mood.emoji} ${mood.label}`
+    : "";
+
   moodBadge.style.display = mood ? "inline-flex" : "none";
-  Utils.qs("#entry-modal-body").textContent = entry.body;
-  Utils.qs("#entry-modal-overlay").style.display = "flex";
+
+  Utils.qs("#entry-modal-body").textContent = entry.body || "";
+
+  const overlay = Utils.qs("#entry-modal-overlay");
+  overlay.style.display = "flex";
+
+  document.body.classList.add("journal-modal-open");
+  Utils.qs("#close-entry-modal").focus();
 }
 
 function closeEntryModal() {
   Utils.qs("#entry-modal-overlay").style.display = "none";
+  document.body.classList.remove("journal-modal-open");
   activeEntryId = null;
 }
 
+/* ---------- Delete ---------- */
+
 async function handleDeleteEntry() {
-  if (!window.confirm("Delete this journal entry? This can't be undone.")) return;
-  await Api.deleteJournalEntry(activeEntryId);
-  Utils.toast("Entry deleted.");
-  closeEntryModal();
-  await loadEntries();
-  renderEntries(journalEntriesCache);
+  if (!activeEntryId) return;
+
+  const confirmed = window.confirm(
+    "Delete this journal entry? This action cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  const deleteButton = Utils.qs("#delete-entry-btn");
+  deleteButton.disabled = true;
+  deleteButton.textContent = "Deleting...";
+
+  try {
+    await Api.deleteJournalEntry(activeEntryId);
+
+    Utils.toast("Entry deleted.");
+
+    closeEntryModal();
+    await loadEntries();
+
+    const term = Utils.qs("#journal-search").value.trim().toLowerCase();
+    const filtered = term
+      ? journalEntriesCache.filter((entry) =>
+          (entry.body || "").toLowerCase().includes(term)
+        )
+      : journalEntriesCache;
+
+    renderEntries(filtered, term);
+  } catch (error) {
+    console.error("Journal delete failed:", error);
+    Utils.toast(error.message || "Unable to delete this entry.", "error");
+  } finally {
+    deleteButton.disabled = false;
+    deleteButton.textContent = "Delete entry";
+  }
 }

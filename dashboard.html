@@ -1,25 +1,36 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta
+    name="description"
+    content="Your personal mental wellness space. Check in, reflect, and take small steps with Clearing."
+  >
+
   <title>Dashboard — Clearing</title>
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
     rel="stylesheet"
   >
 
+  <!-- Dashboard styling -->
   <link rel="stylesheet" href="css/dashboard.css">
 </head>
 
 <body>
 
-  <!-- TOP NAVIGATION -->
+  <!-- ==========================================
+       TOP NAVIGATION
+  =========================================== -->
+
   <header class="dashboard-nav">
 
     <a href="dashboard.html" class="brand">
@@ -27,7 +38,7 @@
       <span>Clearing</span>
     </a>
 
-    <nav class="desktop-nav">
+    <nav class="desktop-nav" aria-label="Main navigation">
       <a href="dashboard.html" class="active">Home</a>
       <a href="chat.html">Talk</a>
       <a href="mood.html">Mood</a>
@@ -36,77 +47,129 @@
       <a href="insights.html">Insights</a>
     </nav>
 
-    <a href="profile.html" class="profile-button">
-      <span id="nav-user-initial">V</span>
+    <a
+      href="profile.html"
+      class="profile-button"
+      aria-label="Open profile"
+    >
+      <span id="nav-user-initial">U</span>
     </a>
 
   </header>
 
 
-  <!-- MAIN --> 
+  <!-- ==========================================
+       MAIN DASHBOARD
+  =========================================== -->
+
   <main class="dashboard-main">
 
-    <!-- GREETING -->
+
+    <!-- ========================================
+         1. WELCOME / GREETING
+    ========================================= -->
+
     <section class="welcome-section">
 
       <div>
-        <p class="eyebrow">Your space</p>
+
+        <p class="eyebrow">Your personal space</p>
 
         <h1>
-          Good morning,
-          <em id="greeting">there.</em>
+          <span id="greeting-time">Good morning,</span>
+          <em id="greeting">there</em>.
         </h1>
 
         <p class="welcome-text">
           Take a moment to check in with yourself.
           There's no right or wrong answer.
         </p>
+
       </div>
 
       <div class="date-card">
+
         <span class="date-label">TODAY</span>
+
         <span id="current-date">—</span>
+
       </div>
 
     </section>
 
 
-    <!-- MOOD CHECK-IN -->
+    <!-- ========================================
+         2. DAILY MOOD CHECK-IN
+    ========================================= -->
+
     <section class="mood-card">
 
       <div class="card-heading">
+
         <div>
+
           <span class="section-number">01</span>
-          <h2>How are you feeling?</h2>
+
+          <h2>How are you feeling today?</h2>
+
+          <p class="welcome-text">
+            Choose the option that best describes how you feel.
+          </p>
+
         </div>
 
-        <span class="soft-label">Quick check-in</span>
+        <span class="soft-label">Daily check-in</span>
+
       </div>
 
 
-      <div class="mood-selector" id="mood-selector">
+      <div
+        class="mood-selector"
+        id="mood-selector"
+        aria-label="Select your mood"
+      >
 
-        <button type="button" class="mood-option" data-mood="great">
+        <button
+          type="button"
+          class="mood-option"
+          data-mood="great"
+        >
           <span class="mood-emoji">😊</span>
           <span>Great</span>
         </button>
 
-        <button type="button" class="mood-option" data-mood="good">
+        <button
+          type="button"
+          class="mood-option"
+          data-mood="good"
+        >
           <span class="mood-emoji">🙂</span>
           <span>Good</span>
         </button>
 
-        <button type="button" class="mood-option" data-mood="okay">
+        <button
+          type="button"
+          class="mood-option"
+          data-mood="okay"
+        >
           <span class="mood-emoji">😐</span>
           <span>Okay</span>
         </button>
 
-        <button type="button" class="mood-option" data-mood="low">
+        <button
+          type="button"
+          class="mood-option"
+          data-mood="low"
+        >
           <span class="mood-emoji">😔</span>
           <span>Low</span>
         </button>
 
-        <button type="button" class="mood-option" data-mood="very-low">
+        <button
+          type="button"
+          class="mood-option"
+          data-mood="very-low"
+        >
           <span class="mood-emoji">😞</span>
           <span>Very low</span>
         </button>
@@ -114,10 +177,14 @@
       </div>
 
 
-      <div id="mood-note-wrap" class="mood-note-wrap">
+      <div
+        id="mood-note-wrap"
+        class="mood-note-wrap"
+        style="display:none;"
+      >
 
         <label for="mood-note">
-          Want to add a little context?
+          Would you like to share a little more?
         </label>
 
         <textarea
@@ -137,42 +204,56 @@
       </div>
 
 
-      <div id="mood-saved-note" class="mood-saved-note"></div>
+      <div
+        id="mood-saved-note"
+        class="mood-saved-note"
+        role="status"
+        aria-live="polite"
+      ></div>
 
     </section>
 
 
-    <!-- MAIN GRID -->
+    <!-- ========================================
+         3. PERSONAL DASHBOARD CARDS
+    ========================================= -->
+
     <section class="dashboard-grid">
 
 
       <!-- CONTINUE CHAT -->
+
       <article
         class="dashboard-card chat-card"
         id="continue-chat-wrap"
       >
 
         <div class="card-top">
+
           <span class="section-number">02</span>
+
           <span class="card-symbol">◌</span>
+
         </div>
 
         <div class="card-body">
 
-          <p class="card-kicker">Conversation</p>
+          <p class="card-kicker">Your conversations</p>
 
           <h2>
-            Keep talking,<br>
-            <em>if you'd like.</em>
+            A space to talk,<br>
+            <em>whenever you need.</em>
           </h2>
 
           <p>
-            Continue where you left off or start
-            a new conversation whenever you're ready.
+            Share what's on your mind, explore your feelings
+            and continue your conversations at your own pace.
           </p>
 
+          <div id="continue-chat-content"></div>
+
           <a href="chat.html" class="card-link">
-            Continue conversation
+            Open conversations
             <span>→</span>
           </a>
 
@@ -182,32 +263,38 @@
 
 
       <!-- SMALL STEPS -->
+
       <article
         class="dashboard-card steps-card"
         id="dashboard-activities"
       >
 
         <div class="card-top">
+
           <span class="section-number">03</span>
+
           <span class="card-symbol">✦</span>
+
         </div>
 
         <div class="card-body">
 
-          <p class="card-kicker">For today</p>
+          <p class="card-kicker">Your daily progress</p>
 
           <h2>
-            One small<br>
-            <em>step.</em>
+            Small steps,<br>
+            <em>gentle progress.</em>
           </h2>
 
           <p>
-            You don't have to do everything.
-            Just choose something that feels manageable.
+            Focus on manageable activities.
+            Every little effort counts.
           </p>
 
+          <div id="dashboard-activities-content"></div>
+
           <a href="activities.html" class="card-link">
-            See small steps
+            View all activities
             <span>→</span>
           </a>
 
@@ -217,32 +304,40 @@
 
 
       <!-- QUICK ADD ACTIVITY -->
+
       <article
         class="dashboard-card quick-card"
         id="quick-add-activity"
       >
 
         <div class="card-top">
+
           <span class="section-number">04</span>
+
           <span class="card-symbol">+</span>
+
         </div>
 
         <div class="card-body">
 
-          <p class="card-kicker">Personal space</p>
+          <p class="card-kicker">A little something for you</p>
 
           <h2>
-            Add something<br>
+            Make time<br>
             <em>for yourself.</em>
           </h2>
 
           <p>
-            Create a small activity or reminder
-            you'd like to keep track of.
+            Add a small activity, personal goal
+            or reminder for today.
           </p>
 
-          <button type="button" class="card-link button-link">
-            Add activity
+          <button
+            type="button"
+            id="quick-add-activity-button"
+            class="card-link button-link"
+          >
+            Add an activity
             <span>+</span>
           </button>
 
@@ -250,25 +345,35 @@
 
       </article>
 
+
     </section>
 
 
-    <!-- INSIGHTS -->
+    <!-- ========================================
+         4. WELLNESS INSIGHTS
+    ========================================= -->
+
     <section class="insights-section">
 
       <div class="section-heading">
 
         <div>
+
           <span class="section-number">05</span>
 
           <h2>
-            A little look<br>
-            <em>back.</em>
+            Your wellness<br>
+            <em>at a glance.</em>
           </h2>
+
+          <p class="welcome-text">
+            A gentle overview of your recent check-ins.
+          </p>
+
         </div>
 
         <a href="insights.html" class="text-link">
-          View insights →
+          Explore insights →
         </a>
 
       </div>
@@ -276,62 +381,96 @@
 
       <div class="stats-grid">
 
+
+        <!-- CHECK-INS -->
+
         <div class="stat-card">
 
-          <span class="stat-label">CHECK-INS</span>
+          <span class="stat-label">
+            CHECK-INS
+          </span>
 
           <strong id="stat-checkins">0</strong>
 
           <span class="stat-description">
-            moments you've checked in
+            Check-ins in the last 7 days
           </span>
 
         </div>
 
 
+        <!-- TOTAL MOOD ENTRIES -->
+
         <div class="stat-card">
 
-          <span class="stat-label">TOTAL ENTRIES</span>
+          <span class="stat-label">
+            TOTAL ENTRIES
+          </span>
 
           <strong id="stat-total">0</strong>
 
           <span class="stat-description">
-            moments recorded
+            Mood entries recorded
           </span>
 
         </div>
 
 
+        <!-- MOOD CHART -->
+
         <div class="chart-card">
 
           <div class="chart-heading">
-            <span>Recent mood</span>
+
+            <span>How your mood has changed</span>
+
             <span>Last 7 days</span>
+
           </div>
 
           <div class="chart-container">
-            <canvas id="mood-mini-chart"></canvas>
+
+            <canvas
+              id="mood-mini-chart"
+              aria-label="Mood history for the last seven days"
+              role="img"
+            ></canvas>
+
           </div>
 
+          <p class="chart-description">
+            Your mood history will help you notice patterns over time.
+          </p>
+
         </div>
+
 
       </div>
 
     </section>
 
 
-    <!-- JOURNAL -->
+    <!-- ========================================
+         5. RECENT JOURNAL ENTRIES
+    ========================================= -->
+
     <section class="journal-section">
 
       <div class="section-heading">
 
         <div>
+
           <span class="section-number">06</span>
 
           <h2>
-            Your latest<br>
-            <em>thoughts.</em>
+            Your recent<br>
+            <em>journal entries.</em>
           </h2>
+
+          <p class="welcome-text">
+            Revisit thoughts and moments you've recorded.
+          </p>
+
         </div>
 
         <a href="journal.html" class="text-link">
@@ -347,24 +486,26 @@
       >
 
         <div class="empty-journal">
+
           <span class="journal-icon">⌁</span>
 
           <div>
-            <p class="card-kicker">Journal</p>
 
-            <h3>
-              Nothing here yet.
-            </h3>
+            <p class="card-kicker">Your journal</p>
+
+            <h3>Nothing here yet.</h3>
 
             <p>
-              When you're ready, write down
+              Whenever you're ready, write down
               whatever is on your mind.
             </p>
+
           </div>
 
           <a href="journal.html" class="small-button">
-            Write something →
+            Write your first entry →
           </a>
+
         </div>
 
       </div>
@@ -372,15 +513,19 @@
     </section>
 
 
-    <!-- DISCOVER -->
+    <!-- ========================================
+         6. DISCOVER ACTIVITIES
+    ========================================= -->
+
     <section class="discover-section">
 
       <div class="discover-inner">
 
         <div>
+
           <span class="section-number">07</span>
 
-          <p class="card-kicker">Coming together</p>
+          <p class="card-kicker">Explore at your own pace</p>
 
           <h2>
             Find something<br>
@@ -388,24 +533,32 @@
           </h2>
 
           <p>
-            Discover activities, places, communities and
-            opportunities that match your interests.
+            Discover activities and small experiences
+            that can bring a little balance to your day.
           </p>
+
         </div>
 
-        <a href="activities.html" class="discover-button">
-          Explore →
+        <a
+          href="activities.html"
+          class="discover-button"
+        >
+          Explore activities →
         </a>
 
       </div>
 
     </section>
 
+
   </main>
 
 
-  <!-- MOBILE NAV -->
-  <nav class="mobile-nav">
+  <!-- ==========================================
+       MOBILE NAVIGATION
+  =========================================== -->
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
 
     <a href="dashboard.html" class="active">
       <span>⌂</span>
@@ -435,14 +588,23 @@
   </nav>
 
 
-  <!-- EXISTING PROJECT SCRIPTS — KEEP THESE -->
+  <!-- ==========================================
+       JAVASCRIPT
+  =========================================== -->
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Existing project scripts -->
   <script src="js/utils.js"></script>
   <script src="js/mock-data.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- Dashboard functionality -->
   <script src="js/dashboard.js"></script>
 
-  <!-- UI ONLY -->
+  <!-- Dashboard presentation helpers -->
   <script src="js/dashboard-ui.js"></script>
 
 </body>

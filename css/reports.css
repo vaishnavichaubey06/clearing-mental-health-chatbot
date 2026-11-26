@@ -1,0 +1,1090 @@
+
+/* =====================================================
+   CLEARING — WELLBEING REPORTS
+   ===================================================== */
+
+.report-card {
+  overflow: hidden;
+  padding: 28px;
+}
+
+.report-heading h2 {
+  color: var(--text-primary, #173F35);
+  font-family: Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin: 8px 0;
+}
+
+.report-eyebrow {
+  color: #63847A;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0 0 8px;
+}
+
+.report-description {
+  color: #71827B;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.report-icon {
+  color: #35BFA0;
+  font-size: 2rem;
+}
+
+.report-controls {
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid #E1E6DC;
+  border-radius: 15px;
+  background: #F8F7F1;
+}
+
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.report-field label {
+  color: #234A40;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.report-field input,
+.report-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #D8DED4;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #183F35;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color-scheme: light;
+}
+
+.report-field input:focus,
+.report-field select:focus {
+  outline: 2px solid #35BFA0;
+  outline-offset: 2px;
+}
+
+.report-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.report-button {
+  min-height: 45px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.report-button-primary {
+  background: #35CBA4;
+  color: #123B31;
+  border: 1px solid #35CBA4;
+}
+
+.report-button-primary:hover {
+  background: #27B991;
+}
+
+.report-button-secondary {
+  background: transparent;
+  color: #234A40;
+  border: 1px solid #C8D3C9;
+}
+
+.report-button-secondary:hover:not(:disabled) {
+  background: #EAF3EC;
+}
+
+.report-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.report-status {
+  color: #71827B;
+  font-size: 0.85rem;
+  margin-top: 15px;
+}
+
+.report-status.success {
+  color: #20866B;
+}
+
+.report-status.error {
+  color: #B64D4D;
+}
+
+.report-preview {
+  margin-top: 26px;
+  padding-top: 25px;
+  border-top: 1px solid #E1E6DC;
+}
+
+.report-preview-header h3 {
+  color: #173F35;
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  margin: 5px 0;
+}
+
+.report-preview-header p:last-child {
+  color: #71827B;
+  font-size: 0.85rem;
+}
+
+.report-preview-symbol {
+  color: #35BFA0;
+  font-size: 2rem;
+}
+
+.report-overview,
+.report-preview-panel,
+.report-observations {
+  padding: 18px;
+  border: 1px solid #E1E6DC;
+  border-radius: 12px;
+  background: #FAF9F4;
+  margin-top: 14px;
+}
+
+.report-overview h4,
+.report-preview-panel h4,
+.report-observations h4 {
+  color: #234A40;
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+
+.report-overview p {
+  color: #687B73;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.report-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.report-metric {
+  padding: 17px;
+  background: #F4F5ED;
+  border: 1px solid #E1E6DC;
+  border-radius: 11px;
+}
+
+.report-metric strong {
+  display: block;
+  color: #1C5142;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.report-metric span {
+  color: #71827B;
+  font-size: 0.8rem;
+}
+
+.report-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.report-data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #E6E9E0;
+  color: #687B73;
+  font-size: 0.85rem;
+}
+
+.report-data-row strong {
+  color: #234A40;
+  text-align: right;
+}
+
+.report-observations ul {
+  padding-left: 20px;
+}
+
+.report-observations li {
+  color: #687B73;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin: 7px 0;
+}
+
+.report-disclaimer {
+  padding: 14px;
+  margin-top: 15px;
+  background: #F4F5ED;
+  border-radius: 9px;
+  color: #71827B;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .report-card {
+    padding: 18px;
+  }
+
+  .report-date-grid,
+  .report-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-actions {
+    flex-direction: column;
+  }
+
+  .report-button {
+    width: 100%;
+  }
+}
+
+/* =====================================================
+   CLEARING — AI WELLBEING ASSESSMENT
+   ===================================================== */
+
+#risk-assessment {
+  padding: 26px;
+  overflow: hidden;
+}
+
+#risk-assessment > .card-header h3 {
+  color: #173F35;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+#risk-assessment > .card-header p {
+  color: #71827B;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.risk-assessment-controls {
+  margin-top: 20px;
+  padding: 20px;
+  background: #F8F7F1;
+  border: 1px solid #E1E6DC;
+  border-radius: 13px;
+}
+
+.risk-assessment-controls > p:first-child {
+  color: #687B73;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+#assessment-status {
+  color: #71827B;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-top: 13px;
+}
+
+#assessment-result {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #E1E6DC;
+}
+
+#assessment-result[hidden] {
+  display: none;
+}
+
+.risk-result-header {
+  padding: 20px;
+  background: #F4F5ED;
+  border: 1px solid #E1E6DC;
+  border-radius: 13px;
+  margin-bottom: 16px;
+}
+
+.risk-result-header h3 {
+  color: #173F35;
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  margin: 6px 0;
+}
+
+#assessment-date {
+  color: #71827B;
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+.risk-result-panel {
+  padding: 19px;
+  margin-top: 14px;
+  background: #FAF9F4;
+  border: 1px solid #E1E6DC;
+  border-radius: 12px;
+}
+
+.risk-result-panel h4 {
+  color: #234A40;
+  font-size: 0.98rem;
+  margin: 0 0 12px;
+}
+
+.risk-result-panel p {
+  color: #687B73;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+#assessment-factors,
+#assessment-recommendations {
+  padding-left: 20px;
+  margin: 0;
+}
+
+#assessment-factors li,
+#assessment-recommendations li {
+  color: #687B73;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin: 9px 0;
+}
+
+#assessment-data-coverage {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#assessment-data-coverage p,
+#assessment-data-coverage li {
+  color: #687B73;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+#assessment-data-coverage ul {
+  padding-left: 20px;
+}
+
+#risk-assessment > .report-disclaimer {
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  #risk-assessment {
+    padding: 18px;
+  }
+
+  .risk-assessment-controls {
+    padding: 16px;
+  }
+
+  .risk-result-header,
+  .risk-result-panel {
+    padding: 15px;
+  }
+
+  .risk-result-header h3 {
+    font-size: 1.2rem;
+  }
+}
+
+.assessment-coverage-group {
+  padding: 10px 0;
+  border-bottom: 1px solid #E6E9E0;
+}
+
+.assessment-coverage-group > p {
+  color: #234A40;
+  margin-bottom: 5px;
+}
+
+/* =====================================================
+   WELLBEING SIGNAL METER
+   ===================================================== */
+
+.wellbeing-meter-panel {
+  margin-top: 16px;
+}
+
+#wellbeing-meter-label {
+  color: #234A40;
+  font-weight: 650;
+  margin-bottom: 16px;
+}
+
+.wellbeing-meter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.meter-segment {
+  height: 13px;
+  border-radius: 20px;
+  background: #E5E8DF;
+  transition: background 0.3s ease;
+}
+
+.meter-level-1 .meter-segment.active {
+  background: #75B99A;
+}
+
+.meter-level-2 .meter-segment.active:nth-child(-n+2) {
+  background: #D8C66D;
+}
+
+.meter-level-4 .meter-segment.active:nth-child(-n+2) {
+  background: #E9A45F;
+}
+
+.meter-level-4 .meter-segment.active:nth-child(n+3) {
+  background: #D97757;
+}
+
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #71827B;
+  font-size: 0.75rem;
+  margin-top: 8px;
+}
+
+.meter-description {
+  color: #71827B;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+
+.meter-insufficient .meter-segment {
+  background: #E5E8DF;
+}
+
+/* =====================================================
+   CLEARING — INSIGHTS DASHBOARD REDESIGN
+   ===================================================== */
+
+.insights-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 30px;
+  padding-bottom: 56px;
+  color: #234A40;
+}
+
+.insights-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 34px;
+  margin-bottom: 26px;
+  border: 1px solid #E2E7DC;
+  border-radius: 20px;
+  background: linear-gradient(118deg, #FDFCF7 0%, #EEF4E9 100%);
+  box-shadow: 0 8px 28px rgba(39, 67, 55, 0.045);
+}
+
+.insights-kicker,
+.section-kicker {
+  margin: 0 0 8px;
+  color: #789187;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.insights-hero h1 {
+  margin: 0;
+  color: #173F35;
+  font-family: Georgia, serif;
+  font-size: clamp(2.15rem, 4vw, 3rem);
+  line-height: 1.08;
+}
+
+.insights-intro,
+.section-subtitle {
+  margin: 9px 0 0;
+  color: #74857D;
+  font-size: .91rem;
+  line-height: 1.65;
+}
+
+.insights-hero-mark {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  border-radius: 24px;
+  background: rgba(53, 191, 160, .13);
+  color: #269B7F;
+  font-size: 2.4rem;
+}
+
+.insights-section {
+  margin: 25px 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2,
+.reflection-panel h2 {
+  margin: 0;
+  color: #173F35;
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+}
+
+.section-period,
+.panel-caption,
+.meter-note {
+  color: #82948B;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+/* Summary cards */
+
+.insight-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.insight-stat-card {
+  min-width: 0;
+  padding: 21px 23px;
+  border: 1px solid #E3E7DE;
+  border-radius: 16px;
+  background: #FCFBF6;
+  box-shadow: 0 6px 20px rgba(39, 67, 55, .035);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.insight-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(39, 67, 55, .07);
+}
+
+.stat-mood {
+  background: linear-gradient(145deg, #F8FCF7, #EAF4EA);
+}
+
+.stat-journal {
+  background: linear-gradient(145deg, #FDFBF6, #F5EFE2);
+}
+
+.stat-steps {
+  background: linear-gradient(145deg, #F8FAFC, #EAF0F5);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.72);
+  color: #34745E;
+  font-size: 1.2rem;
+}
+
+.stat-context {
+  color: #819188;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.insight-stat-card .stat-value {
+  margin: 14px 0 2px;
+  color: #173F35;
+  font-family: Georgia, serif;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.insight-stat-card .stat-label {
+  color: #355B4E;
+  font-size: .87rem;
+  font-weight: 700;
+}
+
+.stat-footnote {
+  margin: 8px 0 0;
+  color: #819087;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+/* Charts */
+
+.insights-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.insight-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #E1E6DC;
+  border-radius: 18px;
+  background: #FCFBF7;
+  box-shadow: 0 7px 24px rgba(39,67,55,.035);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-heading h3 {
+  margin: 0;
+  color: #234A40;
+  font-family: Georgia, serif;
+  font-size: 1.12rem;
+}
+
+.panel-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: #EAF3EB;
+  color: #36866B;
+  font-size: 1.3rem;
+}
+
+.panel-description {
+  margin: 10px 0 15px;
+  color: #819087;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.chart-panel .chart-container {
+  position: relative;
+  height: 250px;
+  min-height: 220px;
+}
+
+.chart-panel canvas {
+  max-width: 100%;
+}
+
+/* Reflection */
+
+.reflection-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 18px;
+  background: linear-gradient(110deg,#F7FAF3,#F1F5EB);
+}
+
+.reflection-symbol {
+  flex: 0 0 45px;
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  background: #E3EFE4;
+  color: #6B9B7D;
+  font-family: Georgia, serif;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.reflection-panel h2 {
+  font-size: 1.3rem;
+}
+
+.reflection-copy {
+  margin: 9px 0 0;
+  color: #687B73;
+  font-size: .91rem;
+  line-height: 1.75;
+}
+
+/* Recent check-ins */
+
+.recent-panel {
+  margin-top: 18px;
+}
+
+.compact-heading {
+  margin-bottom: 15px;
+}
+
+.recent-checkins-list {
+  display: grid;
+  gap: 9px;
+}
+
+.recent-checkins-list .task-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 56px;
+  padding: 12px 15px;
+  border: 1px solid #E7E9E1;
+  border-radius: 12px;
+  background: #FFFDF8;
+}
+
+.recent-checkins-list .task-label {
+  color: #355B4E;
+  font-size: .86rem;
+}
+
+.recent-checkins-list .mood-emoji {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #F0F4E9;
+}
+
+/* Assessment */
+
+.assessment-section {
+  margin-top: 18px;
+}
+
+.assessment-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #EAF4ED;
+  color: #3BA889;
+  font-size: 1.8rem;
+}
+
+.assessment-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 18px 0 0;
+  padding: 20px;
+  border: 1px solid #E2E8DE;
+  border-radius: 15px;
+  background: #F7F8F1;
+}
+
+.assessment-controls h3 {
+  margin: 0;
+  color: #234A40;
+  font-size: 1rem;
+}
+
+.assessment-controls p {
+  margin: 5px 0 0;
+  color: #7B8B82;
+  font-size: .83rem;
+  line-height: 1.5;
+}
+
+#assessment-status {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.assessment-result-heading {
+  margin-top: 22px;
+  padding: 20px 22px;
+  border: 1px solid #E0E8DD;
+  border-radius: 15px;
+  background: linear-gradient(110deg,#F1F7EF,#F9F7EF);
+}
+
+.assessment-result-heading h3 {
+  margin: 4px 0;
+  color: #173F35;
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+}
+
+#assessment-date {
+  margin: 8px 0 0;
+  color: #819087;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.assessment-section .risk-result-panel {
+  background: #FFFDF8;
+}
+
+/* Meter and pointer */
+
+.meter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.meter-heading h4 {
+  margin: 0;
+  color: #234A40;
+  font-size: 1rem;
+}
+
+.meter-current-label {
+  margin: 13px 0 0;
+  color: #355B4E !important;
+  font-weight: 750;
+}
+
+.meter-bar-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 40px;
+  margin-top: 2px;
+}
+
+.meter-pointer-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+}
+
+.meter-pointer {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.pointer-arrow {
+  color: #D97757;
+  font-size: 19px;
+  line-height: 18px;
+}
+
+.pointer-text {
+  color: #355B4E;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .06em;
+}
+
+#wellbeing-meter {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+
+#wellbeing-meter .meter-segment {
+  display: block;
+  width: 100%;
+  height: 13px;
+  min-height: 13px;
+  border-radius: 20px;
+  background: #E7EAE2;
+}
+
+.meter-labels {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+  margin-top: 9px;
+  text-align: center;
+  color: #819087;
+  font-size: .72rem;
+}
+
+.meter-description {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: #89958D;
+  font-size: .76rem;
+  line-height: 1.6;
+}
+
+/* Assessment detail cards */
+
+.assessment-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.assessment-detail-grid .risk-result-panel {
+  margin-top: 14px;
+}
+
+.recommendations-panel {
+  margin-top: 14px;
+}
+
+#assessment-factors li,
+#assessment-recommendations li {
+  padding-left: 2px;
+  line-height: 1.75;
+}
+
+.report-card {
+  margin-top: 18px;
+}
+
+/* Responsive design */
+
+@media (max-width: 850px) {
+  .insights-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-panel .chart-container {
+    height: 235px;
+  }
+}
+
+@media (max-width: 650px) {
+  .insights-page {
+    padding-top: 18px;
+  }
+
+  .insights-hero {
+    padding: 23px 20px;
+    border-radius: 16px;
+  }
+
+  .insights-hero-mark {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+    border-radius: 17px;
+    font-size: 1.8rem;
+  }
+
+  .insight-stat-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .insight-stat-card {
+    padding: 17px 19px;
+  }
+
+  .insight-stat-card .stat-value {
+    font-size: 2rem;
+  }
+
+  .insight-panel {
+    padding: 19px;
+    border-radius: 15px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .section-period {
+    padding-top: 5px;
+  }
+
+  .panel-caption {
+    display: none;
+  }
+
+  .assessment-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .assessment-controls .report-button {
+    width: 100%;
+  }
+
+  .assessment-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .meter-note {
+    display: none;
+  }
+
+  .recent-checkins-list .task-row {
+    align-items: flex-start;
+  }
+}

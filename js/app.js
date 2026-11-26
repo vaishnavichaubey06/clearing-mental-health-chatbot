@@ -17,6 +17,7 @@ const App = (() => {
     { page: "journal.html", label: "Journal", icon: "M4 5.5A2.5 2.5 0 0 1 6.5 3H19a1 1 0 0 1 1 1v14.5a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 17V5.5ZM4 17a2.5 2.5 0 0 1 2.5-2.5H20" },
     { page: "activities.html", label: "Small Steps", icon: "M9 12.5 11 15l4.5-5.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" },
     { page: "insights.html", label: "Insights", icon: "M4 20V10M11 20V4M18 20v-7" },
+    { page: "support.html", label: "Support", icon: "M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z M9 12l2 2 4-4" },
     { page: "profile.html", label: "Profile", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0" },
   ];
 
@@ -89,14 +90,19 @@ const App = (() => {
     return true;
   }
 
-  function bindLogout() {
-    document.body.addEventListener("click", (event) => {
-      const btn = event.target.closest("[data-logout]");
-      if (!btn) return;
-      Api.logout();
-      window.location.href = "index.html";
-    });
-  }
+
+function bindLogout() {
+  document.body.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-logout]");
+    if (!btn) return;
+
+    Utils.storageRemove("session");
+    Utils.storageRemove("user");
+
+    window.location.replace("login.html");
+  });
+}
+
 
   function bindMobileNav() {
     document.body.addEventListener("click", (event) => {
@@ -106,16 +112,31 @@ const App = (() => {
     });
   }
 
-  async function initShell(pageTitle) {
-    if (!requireAuth()) return null;
+
+async function initShell(pageTitle) {
+  if (!requireAuth()) return null;
+
+  try {
     const user = await Api.getCurrentUser();
+
     renderSidebar(user);
     renderTopbar(user, pageTitle);
     renderBottomNav();
     bindLogout();
     bindMobileNav();
+
     return user;
+  } catch (error) {
+    console.error("Session validation failed:", error);
+
+    Utils.storageRemove("session");
+    Utils.storageRemove("user");
+
+    window.location.replace("login.html");
+    return null;
   }
+}
+
 
   return { requireAuth, initShell };
 })();

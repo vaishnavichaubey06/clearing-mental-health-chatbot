@@ -1,69 +1,964 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Insights — Clearing</title>
-<link rel="stylesheet" href="css/variables.css" />
-<link rel="stylesheet" href="css/base.css" />
-<link rel="stylesheet" href="css/components.css" />
-<link rel="stylesheet" href="css/layout.css" />
-<link rel="stylesheet" href="css/responsive.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F5F4EC" />
+  <title>Insights — Clearing</title>
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/reports.css" />
 </head>
+
 <body>
+  <div class="app-shell">
 
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar"></aside>
+    <aside class="sidebar" id="sidebar"></aside>
 
-  <div class="main-content">
-    <header class="topbar" id="topbar"></header>
+    <div class="main-content">
 
-    <div class="page-body">
-      <div class="page-header">
-        <h1>Insights</h1>
-        <p>A descriptive look back at your week — not a diagnosis, just a record.</p>
-      </div>
+      <header class="topbar" id="topbar"></header>
 
-      <section class="card" style="margin-bottom: var(--space-5);">
-        <div class="card-header"><h3>Your week</h3></div>
-        <div class="stat-row">
-          <div class="stat"><div class="stat-value" id="stat-checkins">–</div><div class="stat-label">Mood check-ins (7 days)</div></div>
-          <div class="stat"><div class="stat-value" id="stat-journal">–</div><div class="stat-label">Journal entries (7 days)</div></div>
-          <div class="stat"><div class="stat-value" id="stat-steps">–</div><div class="stat-label">Small Steps completed (7 days)</div></div>
-        </div>
-      </section>
+      <main class="page-body insights-page">
 
-      <div class="insights-grid">
-        <section class="card">
-          <div class="card-header"><h3>Your mood pattern</h3></div>
-          <div class="chart-container"><canvas id="pattern-chart"></canvas></div>
+        <!-- =====================================================
+             INSIGHTS HERO
+        ====================================================== -->
+
+        <section class="insights-hero">
+          <div>
+            <p class="insights-kicker">YOUR PERSONAL WELLBEING SPACE</p>
+            <h1>Insights</h1>
+            <p class="insights-intro">
+              A gentle look at your recent patterns, progress and reflections.
+            </p>
+          </div>
+
+          <div class="insights-hero-mark" aria-hidden="true">✦</div>
         </section>
-        <section class="card">
-          <div class="card-header"><h3>Mood distribution</h3></div>
-          <div class="chart-container"><canvas id="distribution-chart"></canvas></div>
+
+
+        <!-- =====================================================
+             WEEKLY OVERVIEW
+        ====================================================== -->
+
+        <section class="insights-section" aria-labelledby="week-title">
+
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">A QUICK OVERVIEW</p>
+              <h2 id="week-title">Your week</h2>
+              <p class="section-subtitle">
+                Small check-ins add up to a clearer picture over time.
+              </p>
+            </div>
+
+            <span class="section-period">LAST 7 DAYS</span>
+          </div>
+
+          <div class="insight-stat-grid">
+
+            <article class="insight-stat-card stat-mood">
+              <div class="stat-card-top">
+                <span class="stat-icon">☼</span>
+                <span class="stat-context">Mood</span>
+              </div>
+
+              <div class="stat-value" id="stat-checkins">–</div>
+              <div class="stat-label">Mood check-ins</div>
+
+              <p class="stat-footnote">
+                Moments you checked in with yourself
+              </p>
+            </article>
+
+            <article class="insight-stat-card stat-journal">
+              <div class="stat-card-top">
+                <span class="stat-icon">✎</span>
+                <span class="stat-context">Reflection</span>
+              </div>
+
+              <div class="stat-value" id="stat-journal">–</div>
+              <div class="stat-label">Journal entries</div>
+
+              <p class="stat-footnote">
+                Thoughts and reflections recorded
+              </p>
+            </article>
+
+            <article class="insight-stat-card stat-steps">
+              <div class="stat-card-top">
+                <span class="stat-icon">↗</span>
+                <span class="stat-context">Progress</span>
+              </div>
+
+              <div class="stat-value" id="stat-steps">–</div>
+              <div class="stat-label">Small Steps completed</div>
+
+              <p class="stat-footnote">
+                Actions you took for yourself
+              </p>
+            </article>
+
+          </div>
         </section>
-      </div>
 
-      <section class="card" style="margin-top: var(--space-5);">
-        <div class="card-header"><h3>Reflection</h3></div>
-        <p id="reflection-text" style="margin:0;">Loading…</p>
-      </section>
 
-      <section class="card" style="margin-top: var(--space-5);">
-        <div class="card-header"><h3>Recent check-ins</h3></div>
-        <div id="recent-checkins"></div>
-      </section>
+        <!-- =====================================================
+             MOOD ANALYTICS
+        ====================================================== -->
+
+        <section class="insights-section" aria-label="Mood analytics">
+
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">NOTICE YOUR PATTERNS</p>
+              <h2>Mood analytics</h2>
+              <p class="section-subtitle">
+                Your check-ins, shown over time and by mood category.
+              </p>
+            </div>
+          </div>
+
+          <div class="insights-chart-grid">
+
+            <article class="insight-panel chart-panel">
+
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-icon">⌁</span>
+                  <h3>Your mood pattern</h3>
+                </div>
+
+                <span class="panel-caption">RECENT CHECK-INS</span>
+              </div>
+
+              <p class="panel-description">
+                A higher point represents a more positive mood selection.
+              </p>
+
+              <div class="chart-container">
+                <canvas id="pattern-chart"></canvas>
+              </div>
+
+            </article>
+
+
+            <article class="insight-panel chart-panel">
+
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-icon">◌</span>
+                  <h3>Mood distribution</h3>
+                </div>
+
+                <span class="panel-caption">ALL LOADED RECORDS</span>
+              </div>
+
+              <p class="panel-description">
+                See how your recorded moods are distributed.
+              </p>
+
+              <div class="chart-container">
+                <canvas id="distribution-chart"></canvas>
+              </div>
+
+            </article>
+
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PERSONAL REFLECTION
+        ====================================================== -->
+
+        <section class="insight-panel reflection-panel">
+
+          <div class="reflection-symbol" aria-hidden="true">“</div>
+
+          <div>
+            <p class="section-kicker">A MOMENT TO REFLECT</p>
+            <h2>Your reflection</h2>
+
+            <p id="reflection-text" class="reflection-copy">
+              Loading your recent activity…
+            </p>
+          </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             RECENT CHECK-INS
+        ====================================================== -->
+
+        <section class="insight-panel recent-panel">
+
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="section-kicker">YOUR RECENT ACTIVITY</p>
+              <h2>Recent check-ins</h2>
+
+              <p class="section-subtitle">
+                Your latest recorded mood moments.
+              </p>
+            </div>
+          </div>
+
+          <div id="recent-checkins" class="recent-checkins-list"></div>
+
+        </section>
+
+
+        <!-- =====================================================
+             AI WELLBEING ASSESSMENT
+        ====================================================== -->
+
+        <section
+          class="insight-panel assessment-section"
+          id="risk-assessment"
+        >
+
+          <div class="section-heading">
+
+            <div>
+              <p class="section-kicker">PATTERNS, NOT LABELS</p>
+              <h2>AI Wellbeing Assessment</h2>
+
+              <p class="section-subtitle">
+                Explore patterns in your recorded mood, emotions
+                and journal reflections.
+              </p>
+            </div>
+
+            <span class="assessment-icon" aria-hidden="true">✧</span>
+
+          </div>
+
+
+          <!-- ASSESSMENT GENERATION -->
+
+          <div class="assessment-controls">
+
+            <div>
+              <h3>Ready for a closer look?</h3>
+
+              <p>
+                Generate an assessment using your available wellbeing records.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="report-button report-button-primary"
+              id="generate-assessment-btn"
+            >
+              Generate assessment
+            </button>
+
+            <p
+              id="assessment-status"
+              role="status"
+              aria-live="polite"
+            >
+              Your assessment has not been generated yet.
+            </p>
+
+          </div>
+
+
+          <!-- ASSESSMENT RESULT -->
+
+          <div id="assessment-result" hidden>
+
+            <div class="assessment-result-heading">
+
+              <div>
+                <p class="report-eyebrow">YOUR ASSESSMENT</p>
+
+                <h3 id="assessment-risk-level">
+                  Assessment status
+                </h3>
+
+                <p id="assessment-date"></p>
+              </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 WELLBEING METER
+            ================================================== -->
+
+            <div class="risk-result-panel wellbeing-meter-panel">
+
+              <div class="meter-heading">
+
+                <div>
+                  <p class="section-kicker">YOUR CURRENT INDICATOR</p>
+                  <h4>Wellbeing signal level</h4>
+                </div>
+
+                <span class="meter-note">Not a clinical score</span>
+
+              </div>
+
+              <p
+                id="wellbeing-meter-label"
+                class="meter-current-label"
+              >
+                Waiting for assessment…
+              </p>
+
+
+              <div class="meter-bar-wrapper">
+
+                <div class="meter-pointer-track">
+
+                  <div
+                    id="wellbeing-meter-pointer"
+                    class="meter-pointer"
+                    style="display:none"
+                    aria-hidden="true"
+                  >
+                    <span class="pointer-arrow">▼</span>
+                    <span class="pointer-text">YOU ARE HERE</span>
+                  </div>
+
+                </div>
+
+
+                <div
+                  class="wellbeing-meter"
+                  id="wellbeing-meter"
+                  role="img"
+                  aria-label="Wellbeing signal level"
+                >
+
+                  <div class="meter-segment" data-level="1"></div>
+                  <div class="meter-segment" data-level="2"></div>
+                  <div class="meter-segment" data-level="3"></div>
+                  <div class="meter-segment" data-level="4"></div>
+
+                </div>
+
+              </div>
+
+
+              <div class="meter-labels">
+                <span>Low</span>
+                <span>Moderate</span>
+                <span>High</span>
+                <span>Elevated</span>
+              </div>
+
+
+              <p class="meter-description">
+                This indicator summarizes patterns in the records
+                available for this assessment. It is not a diagnosis,
+                probability or measure of personal worth.
+              </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 WELLBEING VISUAL BREAKDOWN
+            ================================================== -->
+
+            <section
+              class="assessment-breakdown"
+              id="assessment-breakdown"
+            >
+
+              <div class="breakdown-heading">
+
+                <p class="section-kicker">
+                  UNDERSTANDING YOUR PATTERNS
+                </p>
+
+                <h3>Your Wellbeing Breakdown</h3>
+
+                <p>
+                  A visual summary of the information recorded during
+                  your assessment period. Each chart represents a
+                  separate area of your wellbeing.
+                </p>
+
+              </div>
+
+
+              <!-- MOOD DISTRIBUTION -->
+
+              <article class="risk-result-panel breakdown-panel">
+
+                <div class="breakdown-panel-heading">
+
+                  <div>
+                    <h4>Mood Distribution</h4>
+                    <p>
+                      How your recorded mood check-ins are distributed.
+                    </p>
+                  </div>
+
+                  <span
+                    class="breakdown-record-count"
+                    id="breakdown-mood-count"
+                  >
+                    0 records
+                  </span>
+
+                </div>
+
+                <div class="breakdown-chart-container">
+                  <canvas id="assessment-mood-chart"></canvas>
+                </div>
+
+                <p
+                  class="breakdown-empty"
+                  id="assessment-mood-empty"
+                  hidden
+                >
+                  Not enough mood records to display this chart.
+                </p>
+
+              </article>
+
+
+              <!-- STRESS AND ANXIETY -->
+
+              <article class="risk-result-panel breakdown-panel">
+
+                <div class="breakdown-panel-heading">
+
+                  <div>
+                    <h4>Stress and Anxiety</h4>
+                    <p>
+                      Average scores and the number of higher-score check-ins.
+                    </p>
+                  </div>
+
+                </div>
+
+
+                <div class="breakdown-score-grid">
+
+                  <div class="breakdown-score-card">
+
+                    <h5>Stress</h5>
+
+                    <div
+                      class="breakdown-score-value"
+                      id="breakdown-stress-average"
+                    >
+                      –
+                    </div>
+
+                    <p>Average score</p>
+
+                    <span id="breakdown-stress-high">
+                      0 high-score records
+                    </span>
+
+                  </div>
+
+
+                  <div class="breakdown-score-card">
+
+                    <h5>Anxiety</h5>
+
+                    <div
+                      class="breakdown-score-value"
+                      id="breakdown-anxiety-average"
+                    >
+                      –
+                    </div>
+
+                    <p>Average score</p>
+
+                    <span id="breakdown-anxiety-high">
+                      0 high-score records
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <p
+                  class="breakdown-empty"
+                  id="assessment-stress-empty"
+                  hidden
+                >
+                  Not enough records to display these scores.
+                </p>
+
+              </article>
+
+
+              <!-- SLEEP, ENERGY AND MOTIVATION -->
+
+              <article class="risk-result-panel breakdown-panel">
+
+                <div class="breakdown-panel-heading">
+
+                  <div>
+                    <h4>Sleep, Energy and Motivation</h4>
+
+                    <p>
+                      Average scores and the number of lower-score check-ins.
+                    </p>
+                  </div>
+
+                </div>
+
+
+                <div class="breakdown-score-grid breakdown-score-grid-three">
+
+                  <div class="breakdown-score-card">
+
+                    <h5>Sleep</h5>
+
+                    <div
+                      class="breakdown-score-value"
+                      id="breakdown-sleep-average"
+                    >
+                      –
+                    </div>
+
+                    <p>Average score</p>
+
+                    <span id="breakdown-sleep-low">
+                      0 low-score records
+                    </span>
+
+                  </div>
+
+
+                  <div class="breakdown-score-card">
+
+                    <h5>Energy</h5>
+
+                    <div
+                      class="breakdown-score-value"
+                      id="breakdown-energy-average"
+                    >
+                      –
+                    </div>
+
+                    <p>Average score</p>
+
+                    <span id="breakdown-energy-low">
+                      0 low-score records
+                    </span>
+
+                  </div>
+
+
+                  <div class="breakdown-score-card">
+
+                    <h5>Motivation</h5>
+
+                    <div
+                      class="breakdown-score-value"
+                      id="breakdown-motivation-average"
+                    >
+                      –
+                    </div>
+
+                    <p>Average score</p>
+
+                    <span id="breakdown-motivation-low">
+                      0 low-score records
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <p
+                  class="breakdown-empty"
+                  id="assessment-daily-empty"
+                  hidden
+                >
+                  Not enough records to display these scores.
+                </p>
+
+              </article>
+
+
+              <!-- EMOTION DISTRIBUTION -->
+
+              <article class="risk-result-panel breakdown-panel">
+
+                <div class="breakdown-panel-heading">
+
+                  <div>
+                    <h4>Emotion Distribution</h4>
+
+                    <p>
+                      Emotions identified in your available records.
+                    </p>
+                  </div>
+
+                  <span
+                    class="breakdown-record-count"
+                    id="breakdown-emotion-count"
+                  >
+                    0 records
+                  </span>
+
+                </div>
+
+
+                <div class="breakdown-chart-container">
+                  <canvas id="assessment-emotion-chart"></canvas>
+                </div>
+
+
+                <p
+                  class="breakdown-empty"
+                  id="assessment-emotion-empty"
+                  hidden
+                >
+                  Emotion analysis is unavailable or there are not enough records.
+                </p>
+
+              </article>
+
+
+              <!-- JOURNAL SENTIMENT -->
+
+              <article class="risk-result-panel breakdown-panel">
+
+                <div class="breakdown-panel-heading">
+
+                  <div>
+                    <h4>Journal Reflections</h4>
+
+                    <p>
+                      Sentiment distribution across analysed journal entries.
+                    </p>
+                  </div>
+
+                  <span
+                    class="breakdown-record-count"
+                    id="breakdown-journal-count"
+                  >
+                    0 analysed
+                  </span>
+
+                </div>
+
+
+                <div class="breakdown-chart-container sentiment-chart-container">
+                  <canvas id="assessment-journal-chart"></canvas>
+                </div>
+
+
+                <p
+                  class="breakdown-empty"
+                  id="assessment-journal-empty"
+                  hidden
+                >
+                  Journal sentiment analysis is unavailable or no entries were analysed.
+                </p>
+
+              </article>
+
+
+              <!-- CHAT SENTIMENT -->
+
+              <article class="risk-result-panel breakdown-panel">
+
+                <div class="breakdown-panel-heading">
+
+                  <div>
+                    <h4>Chat Reflections</h4>
+
+                    <p>
+                      Sentiment distribution across analysed user messages.
+                    </p>
+                  </div>
+
+                  <span
+                    class="breakdown-record-count"
+                    id="breakdown-chat-count"
+                  >
+                    0 analysed
+                  </span>
+
+                </div>
+
+
+                <div class="breakdown-chart-container sentiment-chart-container">
+                  <canvas id="assessment-chat-chart"></canvas>
+                </div>
+
+
+                <p
+                  class="breakdown-empty"
+                  id="assessment-chat-empty"
+                  hidden
+                >
+                  Chat sentiment analysis is unavailable or no messages were analysed.
+                </p>
+
+              </article>
+
+
+              <p class="breakdown-disclaimer">
+                These charts describe recorded information, not a
+                clinical diagnosis. Higher or lower scores are not
+                conclusions about your mental health. Missing
+                information is not interpreted as an absence of concern.
+              </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 ASSESSMENT EXPLANATION AND FINDINGS
+            ================================================== -->
+
+            <div class="assessment-detail-grid">
+
+              <article class="risk-result-panel">
+                <h4>What this means</h4>
+                <p id="assessment-explanation"></p>
+              </article>
+
+
+              <article class="risk-result-panel">
+                <h4>Observed patterns</h4>
+                <ul id="assessment-factors"></ul>
+              </article>
+
+            </div>
+
+
+            <!-- RECOMMENDATIONS -->
+
+            <div class="risk-result-panel recommendations-panel">
+
+              <h4>Suggested next steps</h4>
+
+              <ul id="assessment-recommendations"></ul>
+
+            </div>
+
+          </div>
+
+
+          <!-- ASSESSMENT DISCLAIMER -->
+
+          <p class="report-disclaimer">
+            This assessment identifies patterns in recorded wellbeing
+            information. It is not a medical diagnosis or a substitute
+            for professional mental health support. An absence of
+            detected concerns does not guarantee safety.
+          </p>
+
+        </section>
+
+
+        <!-- =====================================================
+             WELLBEING REPORTS
+        ====================================================== -->
+
+        <section
+          class="insight-panel report-card"
+          id="wellbeing-report"
+        >
+
+          <div class="report-heading">
+
+            <div>
+              <p class="report-eyebrow">
+                YOUR PERSONAL WELLBEING RECORD
+              </p>
+
+              <h2>Wellbeing Reports</h2>
+
+              <p class="report-description">
+                Create a report of your recorded wellbeing activity
+                over a period you choose.
+              </p>
+            </div>
+
+            <span class="report-icon">✦</span>
+
+          </div>
+
+
+          <!-- REPORT CONTROLS -->
+
+          <div class="report-controls">
+
+            <div class="report-field">
+
+              <label for="report-preset">Report period</label>
+
+              <select id="report-preset">
+
+                <option value="daily">Daily</option>
+                <option value="weekly" selected>Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="custom">Custom date range</option>
+
+              </select>
+
+            </div>
+
+
+            <div class="report-date-grid">
+
+              <div class="report-field">
+                <label for="report-start-date">Start date</label>
+                <input type="date" id="report-start-date" />
+              </div>
+
+              <div class="report-field">
+                <label for="report-end-date">End date</label>
+                <input type="date" id="report-end-date" />
+              </div>
+
+            </div>
+
+
+            <div class="report-actions">
+
+              <button
+                type="button"
+                class="report-button report-button-primary"
+                id="generate-report-btn"
+              >
+                Generate report
+              </button>
+
+              <button
+                type="button"
+                class="report-button report-button-secondary"
+                id="download-report-btn"
+                disabled
+              >
+                ↓ Download PDF
+              </button>
+
+            </div>
+
+
+            <p
+              id="report-status"
+              class="report-status"
+              role="status"
+              aria-live="polite"
+            >
+              Select a period to generate your report.
+            </p>
+
+          </div>
+
+
+          <!-- REPORT PREVIEW -->
+
+          <div id="report-preview" class="report-preview" hidden>
+
+            <div class="report-preview-header">
+
+              <div>
+                <p class="report-eyebrow">CLEARING REPORT</p>
+
+                <h3 id="preview-name">Wellbeing overview</h3>
+
+                <p id="preview-period"></p>
+              </div>
+
+              <span class="report-preview-symbol">✧</span>
+
+            </div>
+
+
+            <div class="report-overview">
+
+              <h4>Wellbeing overview</h4>
+
+              <p id="preview-overview"></p>
+
+            </div>
+
+
+            <div class="report-metrics" id="preview-metrics"></div>
+
+
+            <div class="report-preview-grid">
+
+              <div class="report-preview-panel">
+                <h4>Mood distribution</h4>
+                <div id="preview-moods"></div>
+              </div>
+
+              <div class="report-preview-panel">
+                <h4>Emotion analysis</h4>
+                <div id="preview-emotions"></div>
+              </div>
+
+            </div>
+
+
+            <div class="report-observations">
+
+              <h4>Key observations</h4>
+
+              <ul id="preview-observations"></ul>
+
+            </div>
+
+
+            <p
+              class="report-disclaimer"
+              id="preview-disclaimer"
+            ></p>
+
+          </div>
+
+        </section>
+
+      </main>
+
     </div>
+
   </div>
-</div>
 
-<nav class="bottom-nav" id="bottom-nav"></nav>
 
-<script src="js/utils.js"></script>
-<script src="js/mock-data.js"></script>
-<script src="js/api.js"></script>
-<script src="js/app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<script src="js/insights.js"></script>
+  <!-- =========================================================
+       BOTTOM NAVIGATION
+  ========================================================== -->
+
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+
+
+  <!-- =========================================================
+       JAVASCRIPT FILES
+  ========================================================== -->
+
+  <script src="js/utils.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Insights functionality -->
+  <script src="js/insights.js"></script>
+
 </body>
 </html>

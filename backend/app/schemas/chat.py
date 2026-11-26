@@ -53,9 +53,15 @@ class ChatRequest(BaseModel):
         return v
 
 
+class EmotionDisplay(BaseModel):
+    label: str
+    confidence: float
+
+
 class ChatResponse(BaseModel):
     response: str
     conversation_id: str
+    emotion: EmotionDisplay | None = None
 
 
 def message_to_out(m: Message) -> MessageOut:

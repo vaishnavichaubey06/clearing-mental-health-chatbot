@@ -1,3 +1,9 @@
+
+/* ==========================================================================
+   CLEARING — DASHBOARD STYLES
+   Updated typography, spacing and responsive layout
+========================================================================== */
+
 :root {
   --cream: #f5f0e7;
   --cream-light: #fbf8f2;
@@ -7,7 +13,7 @@
   --sage-light: #d8dfd2;
   --brown: #806b59;
   --text: #23352e;
-  --muted: #718078;
+  --muted: #64736b;
   --white: #ffffff;
   --line: rgba(23, 61, 50, 0.13);
   --soft: #e9e5db;
@@ -29,6 +35,8 @@ body {
   background: var(--cream-light);
   color: var(--text);
   font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
   overflow-x: hidden;
 }
 
@@ -43,13 +51,17 @@ textarea {
   font: inherit;
 }
 
+button {
+  cursor: pointer;
+}
 
-/* ================================
+
+/* ==========================================================================
    NAVIGATION
-================================ */
+========================================================================== */
 
 .dashboard-nav {
-  height: 78px;
+  min-height: 78px;
   padding: 0 5vw;
 
   display: flex;
@@ -57,7 +69,7 @@ textarea {
   justify-content: space-between;
 
   border-bottom: 1px solid var(--line);
-  background: rgba(251, 248, 242, 0.94);
+  background: rgba(251, 248, 242, 0.96);
 
   position: sticky;
   top: 0;
@@ -72,8 +84,8 @@ textarea {
   gap: 10px;
 
   color: var(--forest);
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
@@ -82,7 +94,7 @@ textarea {
   height: 22px;
   position: relative;
 
-  border-radius: 50% 50% 45% 45%;
+  border-radius: 50%;
   background: var(--forest);
 }
 
@@ -92,7 +104,7 @@ textarea {
 
   width: 8px;
   height: 8px;
-  top: 5px;
+  top: 7px;
   left: 7px;
 
   border-radius: 50%;
@@ -102,12 +114,12 @@ textarea {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 27px;
 }
 
 .desktop-nav a {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 
   transition: color 0.2s ease;
@@ -119,8 +131,8 @@ textarea {
 }
 
 .profile-button {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
 
   display: flex;
   align-items: center;
@@ -132,14 +144,14 @@ textarea {
   background: var(--sage-light);
   color: var(--forest);
 
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 
-/* ================================
-   MAIN
-================================ */
+/* ==========================================================================
+   MAIN LAYOUT
+========================================================================== */
 
 .dashboard-main {
   width: min(1280px, 90%);
@@ -148,9 +160,9 @@ textarea {
 }
 
 
-/* ================================
-   COMMON
-================================ */
+/* ==========================================================================
+   COMMON TYPOGRAPHY
+========================================================================== */
 
 .eyebrow,
 .card-kicker,
@@ -159,47 +171,56 @@ textarea {
 .soft-label,
 .date-label {
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
 }
 
 .eyebrow {
-  margin: 0 0 17px;
+  margin: 0 0 20px;
 
   color: var(--brown);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .section-number {
   display: inline-block;
 
   color: var(--brown);
-  font-size: 9px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .card-kicker {
   margin: 0 0 13px;
 
   color: var(--brown);
-  font-size: 9px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .text-link {
   color: var(--forest);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .text-link:hover {
   text-decoration: underline;
 }
 
+.welcome-text {
+  max-width: 540px;
+  margin: 22px 0 0;
 
-/* ================================
-   WELCOME
-================================ */
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+
+/* ==========================================================================
+   WELCOME SECTION
+========================================================================== */
 
 .welcome-section {
   margin-bottom: 65px;
@@ -211,12 +232,12 @@ textarea {
 }
 
 .welcome-section h1 {
-  max-width: 750px;
+  max-width: 850px;
   margin: 0;
 
   color: var(--forest);
-  font-size: clamp(52px, 7vw, 88px);
-  line-height: 0.94;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.04;
   letter-spacing: -0.065em;
   font-weight: 500;
 }
@@ -226,22 +247,12 @@ textarea {
   font-weight: 500;
 }
 
-.welcome-text {
-  max-width: 460px;
-  margin: 25px 0 0;
-
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.75;
-}
-
 .date-card {
-  min-width: 120px;
-
-  padding: 17px 20px;
+  min-width: 135px;
+  padding: 18px 20px;
 
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 4px;
 
   background: var(--cream);
 
@@ -252,27 +263,27 @@ textarea {
 
 .date-label {
   color: var(--brown);
-  font-size: 8px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 #current-date {
   color: var(--forest);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 
-/* ================================
-   MOOD CARD
-================================ */
+/* ==========================================================================
+   MOOD CHECK-IN
+========================================================================== */
 
 .mood-card {
-  margin-bottom: 20px;
-  padding: 35px;
+  margin-bottom: 22px;
+  padding: 38px;
 
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 6px;
 
   background: var(--forest);
   color: var(--cream);
@@ -286,26 +297,34 @@ textarea {
 }
 
 .card-heading h2 {
-  margin: 9px 0 0;
+  margin: 10px 0 0;
 
-  font-size: 30px;
-  line-height: 1;
+  font-size: 28px;
+  line-height: 1.25;
   letter-spacing: -0.04em;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.card-heading .welcome-text {
+  margin-top: 12px;
+  color: rgba(245, 240, 231, 0.75);
+  font-size: 15px;
 }
 
 .soft-label {
-  padding: 7px 10px;
+  padding: 8px 12px;
 
-  border: 1px solid rgba(245, 240, 231, 0.2);
+  border: 1px solid rgba(245, 240, 231, 0.25);
   border-radius: 100px;
 
-  color: rgba(245, 240, 231, 0.65);
-  font-size: 8px;
+  color: rgba(245, 240, 231, 0.8);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .mood-selector {
-  margin-top: 35px;
+  margin-top: 32px;
 
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -313,21 +332,21 @@ textarea {
 }
 
 .mood-option {
-  min-height: 105px;
+  min-height: 82px;
+  padding: 16px 10px;
 
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 
-  border: 1px solid rgba(245, 240, 231, 0.13);
-  border-radius: 4px;
+  border: 1px solid rgba(245, 240, 231, 0.2);
+  border-radius: 5px;
 
   background: rgba(255, 255, 255, 0.045);
   color: var(--cream);
 
-  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
 
   transition:
     background 0.2s ease,
@@ -336,61 +355,62 @@ textarea {
 }
 
 .mood-option:hover {
-  transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.09);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--sage-light);
 }
 
+/* Support both existing selected and active class names */
+.mood-option.selected,
 .mood-option.active {
   border-color: var(--sage-light);
-  background: rgba(216, 223, 210, 0.15);
+  background: rgba(216, 223, 210, 0.2);
 }
 
 .mood-emoji {
-  font-size: 26px;
-}
-
-.mood-option span:last-child {
-  font-size: 10px;
-  opacity: 0.75;
+  display: none !important;
 }
 
 .mood-note-wrap {
   display: none;
-
-  margin-top: 25px;
+  margin-top: 26px;
   padding-top: 25px;
 
-  border-top: 1px solid rgba(245, 240, 231, 0.12);
+  border-top: 1px solid rgba(245, 240, 231, 0.2);
 }
 
 .mood-note-wrap label {
   display: block;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
 
-  color: rgba(245, 240, 231, 0.7);
-  font-size: 11px;
+  color: rgba(245, 240, 231, 0.9);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 #mood-note {
   width: 100%;
-  min-height: 85px;
+  min-height: 95px;
+  padding: 14px;
 
-  padding: 13px;
-
-  border: 1px solid rgba(245, 240, 231, 0.15);
-  border-radius: 3px;
+  border: 1px solid rgba(245, 240, 231, 0.25);
+  border-radius: 5px;
   outline: none;
 
   resize: vertical;
 
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--cream);
 
-  font-size: 12px;
+  font-size: 15px;
 }
 
 #mood-note::placeholder {
-  color: rgba(245, 240, 231, 0.4);
+  color: rgba(245, 240, 231, 0.6);
+}
+
+#mood-note:focus {
+  border-color: var(--sage-light);
 }
 
 .small-button {
@@ -398,51 +418,54 @@ textarea {
   align-items: center;
   justify-content: center;
 
-  margin-top: 12px;
-  padding: 11px 16px;
+  margin-top: 14px;
+  padding: 12px 18px;
 
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 4px;
 
   background: var(--cream);
   color: var(--forest);
 
   cursor: pointer;
 
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.small-button:hover {
+  background: var(--sage-light);
 }
 
 .mood-saved-note {
   display: none;
+  margin-top: 16px;
 
-  margin-top: 15px;
   color: var(--sage-light);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 
-/* ================================
-   MAIN CARDS
-================================ */
+/* ==========================================================================
+   MAIN DASHBOARD CARDS
+========================================================================== */
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 
-  margin-bottom: 120px;
+  margin-bottom: 115px;
 }
 
 .dashboard-card {
-  min-height: 390px;
-
-  padding: 30px;
+  min-height: 370px;
+  padding: 34px;
 
   position: relative;
 
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 6px;
 
   background: var(--cream);
 
@@ -455,8 +478,8 @@ textarea {
 }
 
 .dashboard-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 45px rgba(23, 61, 50, 0.07);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(23, 61, 50, 0.07);
 }
 
 .chat-card {
@@ -478,9 +501,7 @@ textarea {
 }
 
 .card-symbol {
-  font-family: var(--serif);
-  font-size: 29px;
-  color: var(--forest);
+  display: none !important;
 }
 
 .card-body {
@@ -491,9 +512,9 @@ textarea {
   margin: 0;
 
   color: var(--forest);
-  font-size: clamp(34px, 4vw, 50px);
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+  font-size: clamp(30px, 3.4vw, 43px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
   font-weight: 500;
 }
 
@@ -503,26 +524,26 @@ textarea {
 }
 
 .card-body p:not(.card-kicker) {
-  max-width: 390px;
-  margin: 22px 0 25px;
+  max-width: 430px;
+  margin: 20px 0;
 
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 .card-link {
   display: inline-flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
 
   color: var(--forest);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .card-link span {
-  font-size: 16px;
+  font-size: 18px;
   transition: transform 0.2s ease;
 }
 
@@ -534,19 +555,38 @@ textarea {
   border: 0;
   padding: 0;
   background: transparent;
+  text-align: left;
 }
 
 
-/* ================================
+/* Dynamic card content */
+#continue-chat-content,
+#dashboard-activities-content {
+  margin: 0 0 18px;
+}
+
+#continue-chat-content:empty,
+#dashboard-activities-content:empty {
+  display: none;
+}
+
+#continue-chat-content p,
+#dashboard-activities-content p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+
+/* ==========================================================================
    INSIGHTS
-================================ */
+========================================================================== */
 
 .insights-section {
-  margin-bottom: 120px;
+  margin-bottom: 115px;
 }
 
 .section-heading {
-  margin-bottom: 45px;
+  margin-bottom: 40px;
 
   display: flex;
   align-items: flex-end;
@@ -555,11 +595,11 @@ textarea {
 }
 
 .section-heading h2 {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
 
   color: var(--forest);
-  font-size: clamp(42px, 5vw, 65px);
-  line-height: 0.96;
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.08;
   letter-spacing: -0.055em;
   font-weight: 500;
 }
@@ -569,36 +609,40 @@ textarea {
   font-weight: 500;
 }
 
+.section-heading .welcome-text {
+  font-size: 15px;
+  margin-top: 14px;
+}
+
 .stats-grid {
   display: grid;
-  grid-template-columns: 0.7fr 0.7fr 1.6fr;
-  gap: 15px;
+  grid-template-columns: 0.8fr 0.8fr 1.7fr;
+  gap: 16px;
 }
 
 .stat-card,
 .chart-card {
-  min-height: 230px;
-
-  padding: 25px;
+  min-height: 235px;
+  padding: 27px;
 
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 5px;
 
   background: var(--cream);
 }
 
 .stat-label {
   color: var(--brown);
-  font-size: 8px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .stat-card strong {
   display: block;
-  margin-top: 35px;
+  margin-top: 32px;
 
   color: var(--forest);
-  font-size: 58px;
+  font-size: 52px;
   line-height: 1;
   letter-spacing: -0.06em;
   font-weight: 500;
@@ -606,10 +650,11 @@ textarea {
 
 .stat-description {
   display: block;
-  margin-top: 15px;
+  margin-top: 16px;
 
   color: var(--muted);
-  font-size: 10px;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .chart-card {
@@ -619,36 +664,44 @@ textarea {
 .chart-heading {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
 
   color: var(--forest);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .chart-heading span:last-child {
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .chart-container {
-  height: 160px;
-  margin-top: 15px;
+  height: 155px;
+  margin-top: 18px;
+}
+
+.chart-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 
-/* ================================
+/* ==========================================================================
    JOURNAL
-================================ */
+========================================================================== */
 
 .journal-section {
-  margin-bottom: 120px;
+  margin-bottom: 115px;
 }
 
 .journal-preview {
   min-height: 220px;
 
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 5px;
 
   background: var(--cream);
 
@@ -657,18 +710,16 @@ textarea {
 
 .empty-journal {
   min-height: 220px;
-  padding: 30px;
+  padding: 32px;
 
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 25px;
+  gap: 26px;
 }
 
 .journal-icon {
-  color: var(--sage);
-  font-family: var(--serif);
-  font-size: 60px;
+  display: none;
 }
 
 .empty-journal h3 {
@@ -676,33 +727,52 @@ textarea {
 
   color: var(--forest);
   font-size: 25px;
-  font-weight: 500;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 
 .empty-journal p:not(.card-kicker) {
-  max-width: 500px;
-  margin: 10px 0 0;
+  max-width: 520px;
+  margin: 12px 0 0;
 
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 .empty-journal .small-button {
   margin: 0;
 }
 
+.journal-card {
+  display: block;
+  padding: 30px;
+}
 
-/* ================================
+.journal-card-meta {
+  margin-bottom: 15px;
+  color: var(--brown);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.journal-card-preview {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
    DISCOVER
-================================ */
+========================================================================== */
 
 .discover-section {
   margin-bottom: 40px;
   padding: 55px;
 
-  border-radius: 5px;
+  border-radius: 6px;
 
   background: var(--forest);
   color: var(--cream);
@@ -721,11 +791,11 @@ textarea {
 }
 
 .discover-section h2 {
-  margin: 10px 0 20px;
+  margin: 12px 0 20px;
 
-  font-size: clamp(40px, 5vw, 65px);
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  font-size: clamp(36px, 4.5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
   font-weight: 500;
 }
 
@@ -735,26 +805,26 @@ textarea {
 }
 
 .discover-section p:not(.card-kicker) {
-  max-width: 520px;
+  max-width: 540px;
   margin: 0;
 
-  color: rgba(245, 240, 231, 0.68);
-  font-size: 12px;
-  line-height: 1.7;
+  color: rgba(245, 240, 231, 0.8);
+  font-size: 15px;
+  line-height: 1.8;
 }
 
 .discover-button {
   flex: 0 0 auto;
 
-  padding: 15px 22px;
+  padding: 16px 23px;
 
   border-radius: 100px;
 
   background: var(--cream);
   color: var(--forest);
 
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 
   transition: transform 0.2s ease;
 }
@@ -764,27 +834,39 @@ textarea {
 }
 
 
-/* ================================
-   MOBILE NAV
-================================ */
+/* ==========================================================================
+   MOBILE NAVIGATION
+========================================================================== */
 
 .mobile-nav {
   display: none;
 }
 
 
-/* ================================
-   RESPONSIVE
-================================ */
+/* ==========================================================================
+   ACCESSIBILITY
+========================================================================== */
+
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 4px;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE — TABLET
+========================================================================== */
 
 @media (max-width: 1000px) {
 
   .desktop-nav {
-    gap: 15px;
+    gap: 17px;
   }
 
   .desktop-nav a {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .dashboard-main {
@@ -801,10 +883,14 @@ textarea {
 }
 
 
+/* ==========================================================================
+   RESPONSIVE — MOBILE
+========================================================================== */
+
 @media (max-width: 760px) {
 
   .dashboard-nav {
-    height: 68px;
+    min-height: 68px;
     padding: 0 6vw;
   }
 
@@ -814,16 +900,21 @@ textarea {
 
   .dashboard-main {
     width: 88%;
-    padding: 55px 0 100px;
+    padding: 50px 0 110px;
   }
 
   .welcome-section {
     display: block;
-    margin-bottom: 45px;
+    margin-bottom: 42px;
   }
 
   .welcome-section h1 {
-    font-size: 52px;
+    font-size: 48px;
+    line-height: 1.08;
+  }
+
+  .welcome-text {
+    font-size: 15px;
   }
 
   .date-card {
@@ -832,24 +923,21 @@ textarea {
   }
 
   .mood-card {
-    padding: 25px;
+    padding: 26px;
+  }
+
+  .card-heading h2 {
+    font-size: 25px;
   }
 
   .mood-selector {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
 
   .mood-option {
-    min-height: 85px;
-  }
-
-  .mood-emoji {
-    font-size: 21px;
-  }
-
-  .mood-option span:last-child {
-    font-size: 8px;
+    min-height: 68px;
+    font-size: 14px;
   }
 
   .dashboard-grid {
@@ -858,7 +946,12 @@ textarea {
   }
 
   .dashboard-card {
-    min-height: 340px;
+    min-height: 330px;
+    padding: 27px;
+  }
+
+  .card-body h2 {
+    font-size: 34px;
   }
 
   .section-heading {
@@ -866,46 +959,55 @@ textarea {
     flex-direction: column;
   }
 
+  .section-heading h2 {
+    font-size: 40px;
+  }
+
   .stats-grid {
     grid-template-columns: 1fr 1fr;
   }
 
-  .empty-journal {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .chart-card {
+    grid-column: 1 / -1;
   }
 
-  .journal-icon {
-    display: none;
+  .empty-journal {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .discover-section {
-    padding: 35px 25px;
+    padding: 35px 26px;
   }
 
   .discover-inner {
     flex-direction: column;
     align-items: flex-start;
+    gap: 28px;
+  }
+
+  .discover-section h2 {
+    font-size: 39px;
   }
 
   .mobile-nav {
     position: fixed;
     left: 4%;
     right: 4%;
-    bottom: 15px;
+    bottom: 12px;
     z-index: 200;
 
-    padding: 10px 8px;
+    padding: 12px 8px;
 
     display: grid;
     grid-template-columns: repeat(5, 1fr);
 
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 17px;
 
-    background: rgba(251, 248, 242, 0.94);
+    background: rgba(251, 248, 242, 0.97);
 
-    box-shadow: 0 15px 40px rgba(23, 61, 50, 0.12);
+    box-shadow: 0 12px 35px rgba(23, 61, 50, 0.12);
 
     backdrop-filter: blur(15px);
   }
@@ -914,16 +1016,15 @@ textarea {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
 
     color: var(--muted);
-
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 600;
   }
 
   .mobile-nav a span {
-    font-size: 17px;
+    font-size: 19px;
   }
 
   .mobile-nav a.active {
@@ -932,19 +1033,34 @@ textarea {
 }
 
 
+/* ==========================================================================
+   RESPONSIVE — SMALL PHONES
+========================================================================== */
+
 @media (max-width: 480px) {
 
   .welcome-section h1 {
-    font-size: 44px;
+    font-size: 40px;
+  }
+
+  .mood-card {
+    padding: 22px 18px;
+  }
+
+  .card-heading {
+    flex-direction: column;
+  }
+
+  .soft-label {
+    white-space: normal;
   }
 
   .mood-selector {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .mood-option:nth-child(4),
-  .mood-option:nth-child(5) {
-    grid-column: span 1;
+  .mood-option:last-child {
+    grid-column: 1 / -1;
   }
 
   .stats-grid {
@@ -957,5 +1073,17 @@ textarea {
 
   .stat-card {
     min-height: 170px;
+  }
+
+  .section-heading h2 {
+    font-size: 35px;
+  }
+
+  .discover-section h2 {
+    font-size: 34px;
+  }
+
+  .mobile-nav a {
+    font-size: 11px;
   }
 }

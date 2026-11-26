@@ -1,0 +1,497 @@
+
+/* =========================================================
+   CLEARING — SUPPORT PAGE
+   Journal-matched Cream + Forest Green Theme
+   Full-width layout
+   ========================================================= */
+
+/* ---------- Page layout ---------- */
+
+body#support-page {
+    background: #f5f0e6;
+    color: #173d32;
+}
+
+body#support-page .main-content,
+body#support-page .page-body {
+    background: #f5f0e6;
+    color: #173d32;
+}
+
+body#support-page .main-content {
+    min-width: 0;
+    width: calc(100% - 230px);
+}
+
+body#support-page .page-body {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 34px 40px 55px;
+    box-sizing: border-box;
+}
+
+body#support-page .page-body > * {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body#support-page .topbar {
+    background: #f5f0e6;
+    border-bottom: none;
+}
+
+/* ---------- Sidebar ---------- */
+
+body#support-page .sidebar {
+    background: #f5f0e6;
+    border-right: 1px solid #deded1;
+}
+
+body#support-page .sidebar-brand .brand,
+body#support-page .sidebar-user-name {
+    color: #173d32;
+}
+
+body#support-page .sidebar-link {
+    color: #526c63;
+    border-radius: 8px;
+}
+
+body#support-page .sidebar-link:hover,
+body#support-page .sidebar-link.active {
+    background: #dce3d7;
+    color: #173d32;
+}
+
+body#support-page .sidebar-user-email {
+    color: #71877e;
+}
+
+body#support-page .sidebar-footer {
+    border-top-color: #deded1;
+}
+
+/* ---------- Page heading ---------- */
+
+body#support-page .page-header {
+    margin-bottom: 28px;
+}
+
+body#support-page .page-header h1 {
+    color: #173d32;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin: 0 0 9px;
+}
+
+body#support-page .page-header p {
+    color: #60796f;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ---------- Common cards ---------- */
+
+body#support-page .card {
+    background: #fffdf9;
+    border: 1px solid #e2e0d5;
+    border-radius: 17px;
+    box-shadow: 0 8px 24px rgba(35, 53, 46, 0.045);
+}
+
+/* ---------- Introduction hero ---------- */
+
+body#support-page .support-intro {
+    padding: 30px;
+    margin-bottom: 24px;
+}
+
+body#support-page .support-intro h2 {
+    color: #173d32;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    line-height: 1.3;
+    margin: 0 0 10px;
+}
+
+body#support-page .support-intro p {
+    color: #71877e;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0;
+}
+
+/* ---------- Location search ---------- */
+
+body#support-page .location-card {
+    padding: 27px;
+    margin-bottom: 34px;
+}
+
+body#support-page .location-card .card-header {
+    margin-bottom: 8px;
+}
+
+body#support-page .location-card h3 {
+    color: #173d32;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0;
+}
+
+body#support-page #location-status {
+    color: #71877e;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0 20px;
+}
+
+/* ---------- PIN code search ---------- */
+
+body#support-page .pincode-search {
+    margin-top: 15px;
+}
+
+body#support-page .pincode-search label {
+    display: block;
+    color: #173d32;
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+body#support-page .pincode-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body#support-page #pincode-input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #d9ded2;
+    border-radius: 10px;
+    background: #fffdf9;
+    color: #173d32;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body#support-page #pincode-input::placeholder {
+    color: #9aaba2;
+}
+
+body#support-page #pincode-input:focus {
+    border-color: #527c69;
+    box-shadow: 0 0 0 3px rgba(82, 124, 105, 0.12);
+}
+
+/* ---------- Buttons ---------- */
+
+body#support-page .btn.btn-primary,
+body#support-page #location-btn,
+body#support-page #pincode-search-btn {
+    min-height: 46px;
+    padding: 11px 23px;
+    border: none;
+    border-radius: 30px;
+    background: #173d32;
+    color: #fffdf9;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+body#support-page .btn.btn-primary:hover,
+body#support-page #location-btn:hover,
+body#support-page #pincode-search-btn:hover {
+    background: #285b49;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(23, 61, 50, 0.12);
+}
+
+body#support-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---------- OR divider ---------- */
+
+body#support-page .location-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 21px 0;
+    color: #71877e;
+}
+
+body#support-page .location-divider::before,
+body#support-page .location-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #deded1;
+}
+
+body#support-page .location-divider span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---------- Permission note ---------- */
+
+body#support-page .support-note {
+    color: #8a9c93;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 0;
+}
+
+/* ---------- Support categories ---------- */
+
+body#support-page .support-categories {
+    margin-top: 30px;
+}
+
+body#support-page .support-categories > h2 {
+    color: #173d32;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    margin: 0 0 19px;
+}
+
+body#support-page .support-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* ---------- Category cards ---------- */
+
+body#support-page .support-category {
+    width: 100%;
+    min-height: 155px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    background: #fffdf9;
+    border: 1px solid #e2e0d5;
+    border-radius: 15px;
+    transition: all 0.2s ease;
+}
+
+body#support-page .support-category:hover {
+    background: #f0f1e8;
+    border-color: #c6d2c3;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(35, 53, 46, 0.07);
+}
+
+body#support-page .support-category h3 {
+    color: #173d32;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+body#support-page .support-category p {
+    color: #84958c;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ---------- Search results ---------- */
+
+body#support-page .results-card {
+    padding: 25px;
+    margin-top: 30px;
+}
+
+body#support-page #results-section[hidden] {
+    display: none !important;
+}
+
+body#support-page #results-heading {
+    color: #173d32;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0 0 18px;
+}
+
+body#support-page #service-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+body#support-page #service-results > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Individual result cards ---------- */
+
+body#support-page .support-result,
+body#support-page .support-result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 19px;
+    background: #fffdf9;
+    border: 1px solid #e2e0d5;
+    border-radius: 13px;
+}
+
+body#support-page .support-result h3,
+body#support-page .support-result-card h3 {
+    color: #173d32;
+    font-family: Georgia, "Times New Roman", serif;
+    margin: 0;
+}
+
+body#support-page .support-result p,
+body#support-page .support-result-card p {
+    color: #71877e;
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+body#support-page .support-result a,
+body#support-page .support-result-card a {
+    color: #285b49;
+    font-weight: 650;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+body#support-page .support-result a:hover,
+body#support-page .support-result-card a:hover {
+    text-decoration: underline;
+}
+
+body#support-page .support-result .support-map-link {
+    color: #a56b32;
+}
+
+body#support-page .support-attribution {
+    color: #899a91;
+    font-size: 12px;
+}
+
+/* ---------- Remember section ---------- */
+
+body#support-page .support-disclaimer {
+    margin-top: 30px;
+    padding: 24px 27px;
+    background: #fffdf9;
+}
+
+body#support-page .support-disclaimer h2,
+body#support-page .support-disclaimer h3 {
+    color: #173d32;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+body#support-page .support-disclaimer p {
+    color: #71877e;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ---------- Accessibility ---------- */
+
+body#support-page button:focus-visible,
+body#support-page input:focus-visible,
+body#support-page a:focus-visible {
+    outline: 3px solid #9bb49e;
+    outline-offset: 3px;
+}
+
+/* ---------- Bottom navigation ---------- */
+
+@media (max-width: 768px) {
+    body#support-page .bottom-nav {
+        background: #f5f0e6;
+        border-top: 1px solid #deded1;
+    }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1050px) {
+    body#support-page .page-body {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    body#support-page .support-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+    body#support-page .page-body {
+        padding: 22px 17px 40px;
+    }
+
+    body#support-page .page-header h1 {
+        font-size: 30px;
+    }
+
+    body#support-page .support-intro,
+    body#support-page .location-card,
+    body#support-page .support-disclaimer,
+    body#support-page .results-card {
+        padding: 20px;
+    }
+
+    body#support-page .support-intro h2 {
+        font-size: 24px;
+    }
+
+    body#support-page .support-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    body#support-page .support-category {
+        min-height: 120px;
+    }
+
+    body#support-page .pincode-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body#support-page #pincode-input,
+    body#support-page #pincode-search-btn,
+    body#support-page #location-btn {
+        width: 100%;
+    }
+
+    body#support-page #service-results {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="Find nearby mental health hospitals, psychiatrists, psychologists and therapists with Clearing."
+  />
+
+  <title>Mental Health Support — Clearing</title>
+
+  <!-- Application styles -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Support page theme -->
+  <link rel="stylesheet" href="css/support.css" />
+</head>
+
+<body id="support-page">
+
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-content">
+
+      <!-- Top navigation -->
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page-body">
+
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+          <h1>Mental Health Support</h1>
+          <p>
+            Finding the right support is a positive step towards your well-being.
+          </p>
+        </section>
+
+
+        <!-- INTRODUCTION HERO -->
+        <section class="support-intro card">
+
+          <div>
+            <h2>You don't have to manage everything alone.</h2>
+
+            <p>
+              Find nearby hospitals, psychiatrists, psychologists
+              and therapists. Explore professional support options
+              and take a positive step towards your well-being.
+            </p>
+          </div>
+
+        </section>
+
+
+        <!-- LOCATION SEARCH -->
+        <section class="card location-card">
+
+          <div class="card-header">
+            <h3 id="location-heading">Find support near you</h3>
+          </div>
+
+          <p id="location-status">
+            Enter your PIN code or use your current location
+            to discover nearby mental health services.
+          </p>
+
+
+          <!-- PIN CODE SEARCH -->
+          <div class="pincode-search">
+
+            <label for="pincode-input">
+              Enter your PIN code
+            </label>
+
+            <div class="pincode-controls">
+
+              <input
+                type="text"
+                id="pincode-input"
+                placeholder="e.g. 201310"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="postal-code"
+                aria-label="Enter your six-digit PIN code"
+              />
+
+              <button
+                class="btn btn-primary"
+                id="pincode-search-btn"
+                type="button"
+              >
+                Search
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- DIVIDER -->
+          <div class="location-divider">
+            <span>OR</span>
+          </div>
+
+
+          <!-- CURRENT LOCATION -->
+          <button
+            class="btn btn-primary"
+            id="location-btn"
+            type="button"
+          >
+            Use My Current Location
+          </button>
+
+
+          <p class="support-note">
+            Your location is accessed only with your permission.
+            You can also search using your PIN code.
+          </p>
+
+        </section>
+
+
+        <!-- SUPPORT CATEGORIES -->
+        <section class="support-categories">
+
+          <h2>Explore professional support</h2>
+
+          <div class="support-grid">
+
+            <!-- Hospitals -->
+            <button
+              class="support-category card"
+              data-category="hospital"
+              type="button"
+            >
+              <h3>Hospitals</h3>
+
+              <p>
+                Nearby hospitals and medical centres
+                offering healthcare services.
+              </p>
+            </button>
+
+
+            <!-- Psychiatrists -->
+            <button
+              class="support-category card"
+              data-category="psychiatrist"
+              type="button"
+            >
+              <h3>Psychiatrists</h3>
+
+              <p>
+                Medical professionals specialising
+                in mental health and psychiatric care.
+              </p>
+            </button>
+
+
+            <!-- Psychologists -->
+            <button
+              class="support-category card"
+              data-category="psychologist"
+              type="button"
+            >
+              <h3>Psychologists</h3>
+
+              <p>
+                Professional psychological support
+                and mental health assessments.
+              </p>
+            </button>
+
+
+            <!-- Therapists -->
+            <button
+              class="support-category card"
+              data-category="therapist"
+              type="button"
+            >
+              <h3>Therapists</h3>
+
+              <p>
+                Therapy, counselling and emotional
+                support services.
+              </p>
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- SEARCH RESULTS -->
+        <section
+          class="card results-card"
+          id="results-section"
+          hidden
+        >
+
+          <div class="card-header">
+            <h3 id="results-heading">
+              Nearby services
+            </h3>
+          </div>
+
+          <div id="service-results">
+
+            <p>
+              Choose a category to find nearby services.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+        <section class="card support-disclaimer">
+
+          <h3>Remember</h3>
+
+          <p>
+            Seeking support is a positive step towards taking care
+            of your mental health. Clearing is a supportive reflection
+            tool, not a medical device. It does not replace professional
+            mental health care or emergency services.
+          </p>
+
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+
+  <!-- Mobile navigation -->
+  <nav
+    class="bottom-nav"
+    id="bottom-nav"
+  ></nav>
+
+
+  <!-- Application scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Support functionality -->
+  <script src="js/support.js"></script>
+
+</body>
+</html>

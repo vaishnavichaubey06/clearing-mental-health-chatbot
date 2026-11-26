@@ -14,21 +14,35 @@ const Utils = (() => {
   function qsa(selector, scope = document) {
     return Array.from(scope.querySelectorAll(selector));
   }
-  function el(tag, attrs = {}, children = []) {
-    const node = document.createElement(tag);
-    Object.entries(attrs).forEach(([key, value]) => {
-      if (key === "class") node.className = value;
-      else if (key === "html") node.innerHTML = value;
-      else if (key.startsWith("on") && typeof value === "function") {
-        node.addEventListener(key.slice(2).toLowerCase(), value);
-      } else node.setAttribute(key, value);
-    });
-    (Array.isArray(children) ? children : [children]).forEach((child) => {
-      if (child == null) return;
-      node.append(child.nodeType ? child : document.createTextNode(child));
-    });
-    return node;
-  }
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+
+  Object.entries(attrs).forEach(([key, value]) => {
+    if (key === "class") {
+      node.className = value;
+    } else if (key === "html") {
+      node.innerHTML = value;
+    } else if (key.startsWith("on") && typeof value === "function") {
+      node.addEventListener(key.slice(2).toLowerCase(), value);
+    } else if (typeof value === "boolean" && key in node) {
+      node[key] = value;
+    } else if (value === null || value === undefined) {
+      node.removeAttribute(key);
+    } else {
+      node.setAttribute(key, value);
+    }
+  });
+
+  (Array.isArray(children) ? children : [children]).forEach((child) => {
+    if (child == null) return;
+    node.append(child.nodeType ? child : document.createTextNode(child));
+  });
+
+  return node;
+}
+
+
 
   /* ---------- Local storage (mock persistence layer only) ---------- */
   const STORAGE_PREFIX = "clearing:";
@@ -48,6 +62,13 @@ const Utils = (() => {
       console.error("storageSet failed", err);
     }
   }
+  function storageRemove(key) {
+  try {
+    localStorage.removeItem(STORAGE_PREFIX + key);
+  } catch (err) {
+    console.error("storageRemove failed", err);
+  }
+}
 
   /* ---------- Dates ---------- */
   function isoDate(date = new Date()) {
@@ -139,7 +160,7 @@ const Utils = (() => {
 
   return {
     qs, qsa, el,
-    storageGet, storageSet,
+    storageGet, storageSet, storageRemove,
     isoDate, friendlyDate, friendlyTime, relativeDay, greetingForNow, daysAgo,
     toast,
     isEmail, setFieldError,

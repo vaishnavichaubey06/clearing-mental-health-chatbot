@@ -53,3 +53,37 @@ backend/models/emotion_model_*/
 # Backup files
 *.bak
 *_backup.html
+
+# Additional virtual environments
+.venv312/
+**/.venv312/
+
+# Hugging Face cache and incomplete downloads
+**/.cache/
+**/*.incomplete
+**/*.lock
+
+# Database backups
+*.db.backup
+*.sqlite.backup
+
+# Backup and temporary files
+*.backup
+
+# Locally stored ML model files
+backend/models/**/
+
+# Hugging Face cache
+**/.cache/
+
+# Model weight files
+*.safetensors
+pytorch_model.bin
+# Exclude obsolete doctor-directory research files
+backend/data/
+backend/scripts/extract_kailash_preview.py
+backend/scripts/import_india_mental_health_directory.py
+backend/scripts/inspect_kailash.py
+backend/scripts/migrate_indian_professional_fields.py
+backend/app/schemas/professional_verification.py
+backend/app/api/yoga.py.backup

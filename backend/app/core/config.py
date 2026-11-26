@@ -23,13 +23,17 @@ class Settings(BaseSettings):
     # Frontend access
     cors_origins: str = (
         "http://localhost:5500,"
-        "http://127.0.0.1:5500"
+        "http://127.0.0.1:5500,"
+        "http://localhost:3002,"
+        "http://127.0.0.1:3002"
+
     )
 
     # Authentication — preserve existing settings
     secret_key: str = Field(min_length=32)
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 1440
+    geoapify_api_key: str = ""
 
     # AI / LLM provider
     llm_base_url: str = ""

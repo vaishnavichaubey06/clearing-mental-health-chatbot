@@ -224,3 +224,486 @@
   font-size: var(--text-sm);
   color: var(--warm);
 }
+
+/* =========================================================
+   CLEARING CHAT — FINAL DESKTOP LAYOUT FIX
+   ========================================================= */
+
+.app-shell:has(.chat-layout) {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-shell:has(.chat-layout) .sidebar {
+  width: 250px;
+  min-width: 250px;
+  max-width: 250px;
+  flex: 0 0 250px;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.app-shell:has(.chat-layout) .main-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: calc(100% - 250px);
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Conversation history and chat area */
+.app-shell:has(.chat-layout) .chat-layout {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Conversation history sidebar */
+.app-shell:has(.chat-layout) .chat-history {
+  width: 290px;
+  min-width: 290px;
+  max-width: 290px;
+  flex: 0 0 290px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f5f0e7;
+  border-right: 1px solid rgba(23, 61, 50, 0.15);
+}
+
+.app-shell:has(.chat-layout) .chat-history-header {
+  flex-shrink: 0;
+  padding: 16px;
+}
+
+.app-shell:has(.chat-layout) .chat-history-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  gap: 8px;
+}
+
+/* Individual conversation cards */
+.app-shell:has(.chat-layout) .chat-history-item {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #fbf8f2;
+  color: #23352e;
+  text-align: left;
+  overflow: hidden;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-title {
+  display: block;
+  color: #173d32;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-preview {
+  display: block;
+  margin-top: 4px;
+  color: #53675d;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-date {
+  display: block;
+  margin-top: 5px;
+  color: #718078;
+  font-size: 11px;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item:hover {
+  background: #e8e9df;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item.active {
+  background: #dce2d5;
+  border-color: rgba(23, 61, 50, 0.2);
+}
+
+/* Main conversation panel */
+.app-shell:has(.chat-layout) .chat-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #fbf8f2;
+}
+
+/* Chat heading */
+.app-shell:has(.chat-layout) .chat-topbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 17px 24px;
+  background: #fbf8f2;
+  border-bottom: 1px solid rgba(23, 61, 50, 0.14);
+}
+
+.app-shell:has(.chat-layout) .chat-topbar-left,
+.app-shell:has(.chat-layout) .chat-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app-shell:has(.chat-layout) .chat-topbar h3 {
+  margin: 0;
+  color: #173d32;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.app-shell:has(.chat-layout) .chat-topbar label {
+  color: #53675d;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.app-shell:has(.chat-layout) #emotion-visibility-toggle {
+  width: 17px;
+  height: 17px;
+  accent-color: #173d32;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.app-shell:has(.chat-layout) #delete-conversation-btn {
+  color: #53675d;
+  white-space: nowrap;
+}
+
+/* Messages area */
+.app-shell:has(.chat-layout) .chat-messages {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 25px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 18px;
+  background: #fbf8f2;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble-row.ai {
+  justify-content: flex-start;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble-row.user {
+  justify-content: flex-end;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble {
+  width: fit-content;
+  max-width: min(680px, 82%);
+  min-width: 72px;
+  padding: 14px 17px;
+  border-radius: 14px;
+  color: #23352e;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble-row.ai .chat-bubble {
+  background: #f5f0e7;
+  border: 1px solid #e0ddd2;
+  color: #23352e;
+}
+
+.app-shell:has(.chat-layout) .chat-bubble-row.user .chat-bubble {
+  background: #dce5d9;
+  border: 1px solid #c8d5c5;
+  color: #173d32;
+}
+
+.app-shell:has(.chat-layout) .chat-timestamp {
+  color: #68776e;
+  font-size: 11px;
+}
+
+/* Message input and disclaimer */
+.app-shell:has(.chat-layout) .chat-composer {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 15px 24px 18px;
+  background: #fbf8f2;
+  border-top: 1px solid rgba(23, 61, 50, 0.14);
+}
+
+.app-shell:has(.chat-layout) #chat-form {
+  width: 100%;
+  margin: 0;
+}
+
+.app-shell:has(.chat-layout) .chat-input-row {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px 8px 16px;
+  background: #fffdf8;
+  border: 1px solid #d8dfd2;
+  border-radius: 16px;
+}
+
+.app-shell:has(.chat-layout) .chat-textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  color: #23352e;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.app-shell:has(.chat-layout) .chat-textarea::placeholder {
+  color: #718078;
+  opacity: 1;
+}
+
+.app-shell:has(.chat-layout) .chat-send-btn {
+  background: #173d32;
+  color: #fbf8f2;
+}
+
+.app-shell:has(.chat-layout) .chat-send-btn:disabled {
+  background: #d8dfd2;
+  color: #53675d;
+}
+
+/* Full-width disclaimer */
+.app-shell:has(.chat-layout) .chat-disclaimer {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 12px 0 0;
+  padding: 0 5px;
+  color: #53675d;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Empty conversation screen */
+.app-shell:has(.chat-layout) .chat-empty {
+  width: 100%;
+  min-width: 0;
+  color: #23352e;
+}
+
+.app-shell:has(.chat-layout) .chat-empty h2 {
+  color: #173d32;
+  font-size: 27px;
+}
+
+.app-shell:has(.chat-layout) .chat-empty p {
+  color: #53675d;
+  font-size: 14px;
+}
+
+.app-shell:has(.chat-layout) .suggested-prompt {
+  color: #294c3e;
+  background: #f5f0e7;
+  border-color: #d8dfd2;
+  font-size: 13px;
+}
+
+.app-shell:has(.chat-layout) .suggested-prompt:hover {
+  color: #173d32;
+  background: #e8e9df;
+}
+
+/* Conversation history scrollbar */
+.app-shell:has(.chat-layout) .chat-history-list::-webkit-scrollbar,
+.app-shell:has(.chat-layout) .chat-messages::-webkit-scrollbar {
+  width: 7px;
+}
+
+.app-shell:has(.chat-layout) .chat-history-list::-webkit-scrollbar-thumb,
+.app-shell:has(.chat-layout) .chat-messages::-webkit-scrollbar-thumb {
+  background: #c5cec1;
+  border-radius: 10px;
+}
+
+/* =================================================
+   CHAT SIDEBAR — FIX USER EMAIL VISIBILITY
+   ================================================= */
+
+.app-shell:has(.chat-layout) .sidebar-footer {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.app-shell:has(.chat-layout) .sidebar-user {
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.app-shell:has(.chat-layout) .sidebar-user > div,
+.app-shell:has(.chat-layout) .sidebar-user-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-shell:has(.chat-layout) .sidebar-user-name {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.app-shell:has(.chat-layout) .sidebar-user-email {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #53675d;
+}
+
+/* Conversation history title visibility */
+.app-shell:has(.chat-layout) .chat-history-list > * {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-shell:has(.chat-layout) .chat-history-list button,
+.app-shell:has(.chat-layout) .chat-history-list a {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-shell:has(.chat-layout) .chat-history-list button *,
+.app-shell:has(.chat-layout) .chat-history-list a * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.app-shell:has(.chat-layout) .chat-history-list {
+  padding-right: 12px;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-title {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  font-size: 13px;
+}
+
+/* FIX: Conversation history text clipping */
+
+.app-shell:has(.chat-layout) .chat-history-list {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  height: auto;
+  padding: 10px 12px;
+  margin: 0;
+  overflow: visible;
+  line-height: normal;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-title {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 18px;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: unset;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 13px;
+  color: #173d32;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  margin-top: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+  font-size: 11px;
+}
+
+.app-shell:has(.chat-layout) .chat-history-item-date {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.4;
+  font-size: 10px;
+}

@@ -1,52 +1,688 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Small Steps — Clearing</title>
+
 <link rel="stylesheet" href="css/variables.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/layout.css" />
 <link rel="stylesheet" href="css/responsive.css" />
+
+<style>
+  /* ================================
+     YOGA LAYOUT
+  ================================= */
+
+  #yoga-practice-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 24px;
+  }
+  /* 20-second yoga similarity tracking */
+.yoga-tracking-panel {
+  margin-top: 22px;
+  padding: 20px;
+  background: #f6f9f7;
+  border: 1px solid #cbdcd3;
+  border-radius: 14px;
+  color: #183b32;
+}
+
+.yoga-tracking-panel h3 {
+  font-size: 21px;
+  color: #174b3b;
+}
+
+.yoga-tracking-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#yoga-similarity-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+#yoga-similarity-table th,
+#yoga-similarity-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #dce8e1;
+}
+
+#yoga-similarity-table th {
+  background: #e8f1eb;
+  color: #174b3b;
+  font-weight: 700;
+}
+
+#yoga-similarity-table td {
+  color: #304f45;
+}
+
+.yoga-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.yoga-summary-grid > div {
+  background: #e8f1eb;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.yoga-summary-grid span,
+.yoga-summary-grid strong {
+  display: block;
+}
+
+.yoga-summary-grid span {
+  font-size: 14px;
+  color: #405d55;
+}
+
+.yoga-summary-grid strong {
+  margin-top: 6px;
+  font-size: 25px;
+  color: #176b4a;
+}
+
+@media (max-width: 600px) {
+  .yoga-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  #yoga-camera-container,
+  #yoga-reference-panel {
+    min-width: 0;
+  }
+
+  #yoga-annotated-frame {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 14px;
+    display: block;
+  }
+
+  #yoga-reference-panel {
+    background: #f7faf8;
+    padding: 22px;
+    border: 1px solid #cbdcd3;
+    border-radius: 16px;
+  }
+
+  #yoga-reference-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px;
+    border: 1px solid #dce8e1;
+  }
+
+  /* ================================
+     GENERAL YOGA TYPOGRAPHY
+  ================================= */
+
+  #yoga-section {
+    color: #183b32;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  #yoga-section h3 {
+    color: #153d32;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  #yoga-section p {
+    color: #405d55;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  #yoga-pose-select {
+    min-height: 48px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #183b32;
+    padding: 10px 14px;
+  }
+
+  #yoga-reference-instructions {
+    color: #304f45;
+    font-size: 17px;
+    line-height: 1.85;
+    margin-top: 12px;
+  }
+
+  #yoga-joint-angles p {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+
+
+  #yoga-status {
+    color: #285b48;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* ================================
+     YOGA TIMER
+  ================================= */
+
+  #yoga-timer {
+    background: #edf5f0;
+    border: 1px solid #c8ded1;
+    padding: 24px;
+    border-radius: 16px;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  #yoga-timer h3 {
+    font-size: 25px;
+    color: #174b3b;
+    font-weight: 750;
+    margin-top: 0;
+  }
+
+  #yoga-timer p {
+    color: #405d55;
+    font-size: 17px;
+  }
+
+  #yoga-timer-minutes {
+    width: 95px;
+    min-height: 48px;
+    font-size: 19px;
+    font-weight: 700;
+    border: 1px solid #9bb9a8;
+    border-radius: 9px;
+    color: #315b4c;
+    background: #fff;
+    text-align: center;
+  }
+
+  #yoga-timer-display {
+    font-size: clamp(44px, 7vw, 58px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #174b3b;
+    margin: 24px 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #yoga-timer-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  /* Clear and prominent posture correction */
+
+.yoga-correction-panel {
+  margin-top: 24px;
+  padding: 24px;
+  background: #eaf5ee;
+  border: 2px solid #75aa8b;
+  border-left: 7px solid #287a52;
+  border-radius: 14px;
+}
+
+.yoga-correction-panel h3 {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  color: #174b36 !important;
+  margin-bottom: 14px;
+}
+
+#yoga-feedback {
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  line-height: 1.8 !important;
+  color: #174b36 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0;
+}
+
+  #yoga-timer-buttons button {
+    min-width: 105px;
+    min-height: 46px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  #yoga-timer-buttons button:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+
+  #yoga-timer-buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  #yoga-timer-status {
+    color: #285b48;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 16px;
+  }
+
+  /* ================================
+     LIVE YOGA FEEDBACK
+  ================================= */
+
+  #yoga-similarity {
+    color: #176b4a !important;
+    font-size: 46px !important;
+    font-weight: 800 !important;
+  }
+
+  #yoga-feedback {
+    background: #edf5f0;
+    border-left: 4px solid #4b9270;
+    padding: 14px;
+    border-radius: 8px;
+    color: #234c3e !important;
+    font-size: 17px !important;
+  }
+
+  #yoga-joint-angles {
+    background: #f6f9f7;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #dce8e1;
+  }
+
+  #yoga-joint-angles p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #294b40;
+  }
+
+  /* ================================
+     SMALL STEPS
+  ================================= */
+
+  #today-activities,
+  #completed-activities {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ================================
+     RESPONSIVE DESIGN
+  ================================= */
+
+  @media (max-width: 800px) {
+    #yoga-practice-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #yoga-section {
+      font-size: 16px;
+    }
+
+    #yoga-section h3 {
+      font-size: 21px;
+    }
+
+    #yoga-reference-panel {
+      padding: 15px;
+    }
+
+    #yoga-timer {
+      padding: 18px;
+    }
+
+    #yoga-timer-buttons button {
+      min-width: 90px;
+      flex: 1;
+    }
+
+    #yoga-timer-display {
+      font-size: 44px;
+    }
+  }
+</style>
 </head>
+
 <body>
 
 <div class="app-shell">
+
   <aside class="sidebar" id="sidebar"></aside>
 
   <div class="main-content">
+
     <header class="topbar" id="topbar"></header>
 
     <div class="page-body">
+
       <div class="page-header">
         <h1>Small Steps</h1>
-        <p>Gentle, low-pressure actions to support yourself today — not a task list to conquer.</p>
+        <p>
+          Gentle, low-pressure actions to support yourself today —
+          not a task list to conquer.
+        </p>
       </div>
 
-      <section class="card" style="margin-bottom: var(--space-5);">
-        <div class="card-header"><h3>Add a Small Step</h3></div>
-        <div style="display:flex; gap: var(--space-3); flex-wrap:wrap;">
-          <input class="input" id="new-activity-input" placeholder="e.g. Take a short walk" style="flex:1; min-width:200px;" list="activity-suggestions" />
+      <!-- SMALL STEPS INPUT -->
+
+      <section class="card" style="margin-bottom:var(--space-5);">
+
+        <div class="card-header">
+          <h3>Add a Small Step</h3>
+        </div>
+
+        <div style="display:flex; gap:var(--space-3); flex-wrap:wrap;">
+
+          <input
+            class="input"
+            id="new-activity-input"
+            placeholder="e.g. Take a short walk"
+            style="flex:1; min-width:200px;"
+            list="activity-suggestions"
+          />
+
           <datalist id="activity-suggestions"></datalist>
+
           <label class="checkbox-row" style="white-space:nowrap;">
-            <input type="checkbox" id="new-activity-recurring" /> Repeat daily
+            <input type="checkbox" id="new-activity-recurring" />
+            Repeat daily
           </label>
-          <button class="btn btn-primary" id="add-activity-btn">+ Add activity</button>
+
+          <button class="btn btn-primary" id="add-activity-btn">
+            + Add activity
+          </button>
+
         </div>
       </section>
 
+      <!-- ACTIVITY LISTS -->
+
       <div class="split-layout">
+
         <section class="card">
-          <div class="card-header"><h3>Today</h3></div>
+          <div class="card-header">
+            <h3>Today</h3>
+          </div>
           <div id="today-activities"></div>
         </section>
 
         <section class="card">
-          <div class="card-header"><h3>Completed</h3></div>
+          <div class="card-header">
+            <h3>Completed</h3>
+          </div>
           <div id="completed-activities"></div>
         </section>
+
       </div>
+
+      <!-- YOGA SECTION -->
+
+      <section class="card" id="yoga-section"
+               style="margin-top:var(--space-5);">
+
+        <div class="card-header">
+          <h3>Yoga & Mindful Movement</h3>
+        </div>
+
+        <p>
+          Follow gentle yoga sessions with real-time posture guidance
+          and supportive feedback.
+        </p>
+
+        <!-- POSE SELECTION -->
+
+        <div style="display:flex; gap:var(--space-3);
+                    flex-wrap:wrap; align-items:end;">
+
+          <div style="flex:1; min-width:220px;">
+
+            <label for="yoga-pose-select">
+              Choose a yoga pose
+            </label>
+
+            <select class="input" id="yoga-pose-select">
+              <option value="Triangle">Triangle</option>
+              <option value="Tree">Tree</option>
+              <option value="T">T Pose</option>
+              <option value="Crescent_lunge">Crescent Lunge</option>
+              <option value="Warrior">Warrior</option>
+              <option value="Warrior 3">Warrior 3</option>
+              <option value="Mountain">Mountain</option>
+              <option value="Bridge">Bridge</option>
+              <option value="Cat-Cow">Cat-Cow</option>
+              <option value="Cobra">Cobra</option>
+              <option value="Seated">Seated Forward Bend</option>
+              <option value="Standing">Standing Forward Fold</option>
+              <option value="Downward Dog">Downward Dog</option>
+              <option value="Lotus">Lotus</option>
+              <option value="Pigeon">Pigeon</option>
+              <option value="Legs-Up-The-Wall">Legs-Up-The-Wall</option>
+            </select>
+
+          </div>
+
+          <button class="btn btn-primary" id="yoga-start-btn">
+            Start Yoga Session
+          </button>
+
+          <button class="btn" id="yoga-stop-btn" disabled>
+            Stop Session
+          </button>
+
+        </div>
+
+        <!-- SESSION STATUS -->
+
+        <div id="yoga-status"
+             role="status"
+             style="margin-top:var(--space-3);">
+          Your yoga session has not started.
+        </div>
+
+        <!-- YOGA PRACTICE LAYOUT -->
+
+        <div id="yoga-practice-layout">
+
+          <!-- LIVE CAMERA AND ANALYSIS -->
+
+          <div id="yoga-camera-container"
+               style="display:none; margin-top:var(--space-4);">
+
+            <video
+              id="yoga-camera"
+              autoplay
+              playsinline
+              muted
+              style="display:none;"
+            ></video>
+
+            <img
+              id="yoga-annotated-frame"
+              alt="Live yoga pose skeleton"
+            />
+
+            <canvas
+              id="yoga-canvas"
+              style="display:none;"
+            ></canvas>
+
+            <div style="margin-top:var(--space-3);">
+
+              <h3>Pose Similarity</h3>
+
+              <p id="yoga-similarity">
+                0%
+              </p>
+
+              <div class="yoga-correction-panel">
+  <h3>How to Improve Your Posture</h3>
+
+  <p id="yoga-feedback" aria-live="polite">
+    Start your yoga session to receive posture guidance.
+  </p>
+</div>
+
+
+              <section id="yoga-similarity-tracking" class="yoga-tracking-panel">
+  <h3>20-Second Similarity Tracking</h3>
+  <p>Pose similarity is recorded every 20 seconds while the timer is running.</p>
+
+  <div class="yoga-tracking-table-wrap">
+    <table id="yoga-similarity-table">
+      <thead>
+        <tr>
+          <th>Elapsed Time</th>
+          <th>Pose Similarity</th>
+          <th>Reading Status</th>
+        </tr>
+      </thead>
+      <tbody id="yoga-similarity-table-body">
+        <tr>
+          <td colspan="3">No readings yet. Start your timer to begin.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="yoga-final-summary" hidden>
+    <h3>Final Yoga Session Summary</h3>
+    <div class="yoga-summary-grid">
+      <div><span>Average Similarity</span><strong id="yoga-average-similarity">--</strong></div>
+      <div><span>Highest Similarity</span><strong id="yoga-highest-similarity">--</strong></div>
+      <div><span>Lowest Similarity</span><strong id="yoga-lowest-similarity">--</strong></div>
+      <div><span>Valid Samples</span><strong id="yoga-sample-count">0</strong></div>
+    </div>
+  </div>
+</section>
+
+            </div>
+
+          </div>
+
+          <!-- REFERENCE POSE AND TIMER -->
+
+          <div id="yoga-reference-panel">
+
+            <h3>Reference Pose</h3>
+
+            <img
+              id="yoga-reference-image"
+              src="http://127.0.0.1:8000/yoga-poses/Tree_pose.jpg"
+              alt="Tree Pose reference"
+            />
+
+            <!-- YOGA SESSION TIMER -->
+
+            <div id="yoga-timer">
+
+              <h3>Yoga Session Timer</h3>
+
+              <p>
+                Set how long you want to practise.
+              </p>
+
+              <div style="display:flex;
+                          justify-content:center;
+                          align-items:center;
+                          gap:10px;">
+
+                <label for="yoga-timer-minutes">Minutes:</label>
+
+                <input
+                  type="number"
+                  id="yoga-timer-minutes"
+                  min="1"
+                  max="180"
+                  value="5"
+                />
+
+              </div>
+
+              <div id="yoga-timer-display">
+                05:00
+              </div>
+
+              <div id="yoga-timer-buttons">
+
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  id="yoga-timer-start">
+                  Start
+                </button>
+
+                <button
+                  class="btn"
+                  type="button"
+                  id="yoga-timer-pause"
+                  disabled>
+                  Pause
+                </button>
+
+                <button
+                  class="btn"
+                  type="button"
+                  id="yoga-timer-reset">
+                  Reset
+                </button>
+
+              </div>
+
+              <p id="yoga-timer-status" role="status">
+                Ready when you are.
+              </p>
+
+            </div>
+
+            <!-- REFERENCE INSTRUCTIONS -->
+
+            <h3 id="yoga-reference-name">
+              Tree Pose
+            </h3>
+
+            <p id="yoga-reference-instructions">
+              Stand straight and shift your weight onto one foot.
+              Place your other foot against your inner calf or thigh.
+              Bring your palms together and maintain your balance.
+              Breathe slowly and steadily.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
     </div>
   </div>
 </div>
@@ -58,5 +694,7 @@
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
 <script src="js/activities.js"></script>
+<script src="js/yoga.js"></script>
+
 </body>
 </html>

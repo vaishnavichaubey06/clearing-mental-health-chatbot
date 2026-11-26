@@ -42,3 +42,31 @@ def get_current_user(
         )
 
     return user
+
+
+def require_reviewer(
+    current_user: User = Depends(get_current_user),
+) -> User:
+    """Allow reviewers and administrators."""
+
+    if current_user.role not in {"reviewer", "admin"}:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Reviewer permission required.",
+        )
+
+    return current_user
+
+
+def require_admin(
+    current_user: User = Depends(get_current_user),
+) -> User:
+    """Allow administrators only."""
+
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator permission required.",
+        )
+
+    return current_user
