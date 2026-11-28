@@ -31,11 +31,35 @@ LOW_MOTIVATION_THRESHOLD = 3
 
 LOW_MOOD_IDS = {"low", "verylow"}
 
-DISTRESS_EMOTIONS = {
+# High-distress labels (includes all acute distress labels in V4_25_Emotion_Model
+# plus defensive aliases such as grief/despair for any external records).
+HIGH_DISTRESS_EMOTIONS = {
     "sadness",
     "fear",
     "anger",
+    "remorse",
+    "nervousness",
+    "grief",
+    "despair",
 }
+
+MODERATE_DISTRESS_EMOTIONS = {
+    "disappointment",
+    "disgust",
+    "embarrassment",
+    "annoyance",
+    "disapproval",
+    "confusion",
+}
+
+DISTRESS_EMOTIONS = HIGH_DISTRESS_EMOTIONS | {
+    "disappointment",
+    "disgust",
+}
+
+HIGH_DISTRESS_CONFIDENCE_THRESHOLD = 0.70
+FALLBACK_HIGH_DISTRESS_PROBABILITY = 0.45
+MODERATE_DISTRESS_ESCALATION_THRESHOLD = 0.50
 
 NEGATIVE_SENTIMENT_THRESHOLD = 60.0
 
@@ -314,28 +338,62 @@ def _analyse_emotions(emotion_data):
         for emotion in DISTRESS_EMOTIONS
     )
 
+    high_distress_count = sum(
+        distribution.get(emotion, 0)
+        for emotion in HIGH_DISTRESS_EMOTIONS
+    )
+
     distress_ratio = _ratio(
         distress_count,
         total,
     )
 
+    high_distress_ratio = _ratio(
+        high_distress_count,
+        total,
+    )
+
+    safety_flags = []
+
     if (
-        distress_ratio is not None
-        and distress_ratio >= 0.6
+        (distress_ratio is not None and distress_ratio >= 0.6)
+        or (high_distress_ratio is not None and high_distress_ratio >= 0.4)
     ):
         signals.append(
             "distress_emotions_frequently_detected"
         )
 
-        percentage = round(
-            distress_ratio * 100
+        if high_distress_ratio is not None and high_distress_ratio >= 0.4:
+            safety_flags.append("elevated_distress_emotion_pattern")
+
+        for emotion_name in sorted(HIGH_DISTRESS_EMOTIONS):
+            count = distribution.get(emotion_name, 0)
+            if count >= 2 and (_ratio(count, total) or 0) >= 0.25:
+                safety_flags.append(
+                    f"frequent_high_distress_emotion:{emotion_name}"
+                )
+
+        observed_distress = [
+            emotion_name
+            for emotion_name, count in sorted(
+                distribution.items(),
+                key=lambda item: -item[1],
+            )
+            if emotion_name in DISTRESS_EMOTIONS and count > 0
+        ][:3]
+        emotion_list = ", ".join(observed_distress) or "distress-related emotions"
+
+        effective_ratio = max(
+            distress_ratio or 0.0,
+            high_distress_ratio or 0.0,
         )
+        percentage = round(effective_ratio * 100)
 
         findings.append(
             _create_finding(
                 "Detected emotion pattern",
                 (
-                    f"Sadness, fear or anger appeared "
+                    f"Distress-related emotions ({emotion_list}) appeared "
                     f"in approximately {percentage}% "
                     f"of your stored emotion records."
                 ),
@@ -347,6 +405,135 @@ def _analyse_emotions(emotion_data):
         "adequate_data": True,
         "signals": signals,
         "findings": findings,
+        "safety_flags": safety_flags,
+    }
+
+
+def assess_emotion_distress(emotion_result: dict) -> dict:
+    """
+    Map a single V4_25_Emotion_Model prediction (or compatible emotion dict)
+    to per-message risk/distress escalation flags.
+    """
+    if not isinstance(emotion_result, dict):
+        return {
+            "risk_level": "low",
+            "elevated": False,
+            "risk_flags": [],
+            "high_distress_emotions": [],
+            "moderate_distress_emotions": [],
+            "distress_score": 0.0,
+            "is_diagnostic": False,
+        }
+
+    low_confidence = bool(emotion_result.get("low_confidence", False))
+    probabilities = emotion_result.get("probabilities") or {}
+    detected_items = emotion_result.get("detected")
+
+    # Normalize detected list; support single-label mocks when "detected" is absent.
+    if isinstance(detected_items, list) and detected_items:
+        active_items = [
+            {
+                "emotion": item.get("emotion"),
+                "probability": float(item.get("probability", 0.0)),
+            }
+            for item in detected_items
+            if isinstance(item, dict) and isinstance(item.get("emotion"), str)
+        ]
+    else:
+        primary_emotion = emotion_result.get("emotion")
+        primary_conf = emotion_result.get("confidence", 0.0)
+        active_items = (
+            [
+                {
+                    "emotion": primary_emotion,
+                    "probability": float(primary_conf),
+                }
+            ]
+            if isinstance(primary_emotion, str)
+            and isinstance(primary_conf, (int, float))
+            else []
+        )
+
+    high_distress_found: dict[str, float] = {}
+    moderate_distress_found: dict[str, float] = {}
+
+    for item in active_items:
+        label = item["emotion"]
+        prob = item["probability"]
+        if label in HIGH_DISTRESS_EMOTIONS:
+            if not low_confidence or prob >= FALLBACK_HIGH_DISTRESS_PROBABILITY:
+                high_distress_found[label] = max(
+                    high_distress_found.get(label, 0.0), prob
+                )
+        elif label in MODERATE_DISTRESS_EMOTIONS and not low_confidence:
+            moderate_distress_found[label] = max(
+                moderate_distress_found.get(label, 0.0), prob
+            )
+
+    # Also check raw probabilities map for high-distress labels >= 0.50
+    if isinstance(probabilities, dict):
+        for label in HIGH_DISTRESS_EMOTIONS:
+            raw_prob = _number(probabilities.get(label))
+            if raw_prob is not None and raw_prob >= 0.50:
+                high_distress_found[label] = max(
+                    high_distress_found.get(label, 0.0), raw_prob
+                )
+
+    high_distress_emotions = sorted(
+        high_distress_found,
+        key=lambda k: -high_distress_found[k],
+    )
+    moderate_distress_emotions = sorted(
+        moderate_distress_found,
+        key=lambda k: -moderate_distress_found[k],
+    )
+
+    max_high_prob = max(high_distress_found.values(), default=0.0)
+    max_mod_prob = max(moderate_distress_found.values(), default=0.0)
+    max_distress_prob = max(max_high_prob, max_mod_prob)
+
+    risk_flags = [
+        f"high_distress_emotion:{label}"
+        for label in high_distress_emotions
+    ]
+
+    if high_distress_emotions:
+        risk_flags.append("elevated_distress_risk")
+
+    if len(high_distress_emotions) + len(moderate_distress_emotions) >= 2:
+        risk_flags.append("multiple_distress_emotions_detected")
+
+    if max_high_prob >= HIGH_DISTRESS_CONFIDENCE_THRESHOLD:
+        risk_flags.append("high_confidence_distress_signal")
+    elif (
+        not high_distress_emotions
+        and max_mod_prob >= MODERATE_DISTRESS_ESCALATION_THRESHOLD
+    ):
+        risk_flags.append("moderate_distress_signal")
+
+    if (
+        len(high_distress_emotions) >= 2
+        or max_high_prob >= HIGH_DISTRESS_CONFIDENCE_THRESHOLD
+    ):
+        risk_level = "high"
+    elif (
+        len(high_distress_emotions) >= 1
+        or max_mod_prob >= 0.65
+    ):
+        risk_level = "elevated"
+    elif moderate_distress_emotions:
+        risk_level = "moderate"
+    else:
+        risk_level = "low"
+
+    return {
+        "risk_level": risk_level,
+        "elevated": risk_level in {"elevated", "high"},
+        "risk_flags": risk_flags,
+        "high_distress_emotions": high_distress_emotions,
+        "moderate_distress_emotions": moderate_distress_emotions,
+        "distress_score": round(float(max_distress_prob), 4),
+        "is_diagnostic": False,
     }
 
 
@@ -705,15 +892,14 @@ def analyse_assessment(assessment_data):
 
         "recommendations": recommendations,
 
-        # No dedicated safety assessment is implemented.
-
-        "safety_flags": [],
+        # Supportive screening flags derived from distress-emotion patterns.
+        "safety_flags": emotion_result.get("safety_flags", []),
 
         "safety_note": (
             "This assessment does not perform a dedicated "
             "self-harm or emergency safety assessment. "
-            "An empty safety_flags list must not be "
-            "interpreted as confirmation of safety."
+            "Safety flags reflect automated emotion-pattern indicators "
+            "and must not be interpreted as a clinical assessment."
         ),
 
         "limitations": assessment_data.get(

@@ -7,7 +7,12 @@ from app.api.deps import get_current_user
 from app.core.config import get_settings
 from app.db.session import get_db
 from app.models.user import User
-from app.schemas.chat import ChatRequest, ChatResponse, EmotionDisplay
+from app.schemas.chat import (
+    ChatRequest,
+    ChatResponse,
+    ChatRiskSummary,
+    EmotionDisplay,
+)
 from app.services.chat_service import ConversationNotFound, send_message
 
 router = APIRouter(tags=["chat"])
@@ -21,7 +26,7 @@ def chat(
     llm: LLMClient = Depends(get_llm_client),
 ):
     try:
-        conversation, reply, emotion = send_message(
+        conversation, reply, emotion, risk = send_message(
             db=db,
             user_id=user.id,
             text=payload.message,
@@ -42,4 +47,5 @@ def chat(
         response=reply,
         conversation_id=conversation.id,
         emotion=EmotionDisplay(**emotion) if emotion else None,
+        risk=ChatRiskSummary(**risk) if risk else None,
     )

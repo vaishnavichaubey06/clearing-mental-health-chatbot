@@ -1,5 +1,6 @@
 
 from contextlib import asynccontextmanager
+import logging
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -26,17 +27,26 @@ from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.db.base import Base
 from app.db.session import engine
+from app.services.emotion_service import load_emotion_model
 
 # Import all models so SQLAlchemy registers their tables.
 import app.models
 
 
+logger = logging.getLogger(__name__)
 settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
+    try:
+        load_emotion_model()
+    except Exception as exc:
+        logger.warning(
+            "Emotion ensemble preload skipped or unavailable at startup: %s",
+            exc,
+        )
     yield
 
 

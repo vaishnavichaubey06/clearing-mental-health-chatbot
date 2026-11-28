@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.services.emotion_service import analyze_emotion
+from app.services.risk_analysis_service import assess_emotion_distress
 
 router = APIRouter(prefix="/emotion", tags=["Emotion"])
 
@@ -14,7 +15,9 @@ class EmotionRequest(BaseModel):
 @router.post("/analyze")
 def analyze_emotion_endpoint(payload: EmotionRequest):
     try:
-        return analyze_emotion(payload.text)
+        result = analyze_emotion(payload.text)
+        result["risk"] = assess_emotion_distress(result)
+        return result
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:

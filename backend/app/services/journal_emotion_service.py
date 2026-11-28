@@ -9,18 +9,13 @@ from sqlalchemy.orm import Session
 from app.models.emotion_log import EmotionLog
 from app.models.journal import JournalEntry
 from app.models.user import User
-from app.services.emotion_service import analyze_emotion
+from app.services.emotion_service import (
+    EMOTION_MODEL_NAME,
+    VALID_EMOTIONS,
+    analyze_emotion,
+)
 
 logger = logging.getLogger(__name__)
-
-VALID_EMOTIONS = {
-    "sadness",
-    "joy",
-    "love",
-    "anger",
-    "fear",
-    "surprise",
-}
 
 
 def analyse_journal_emotion(
@@ -75,7 +70,7 @@ def analyse_journal_emotion(
 
         emotion = result.get("emotion")
         confidence = result.get("confidence")
-        model_name = result.get("model", "emotion_model_v2")
+        model_name = result.get("model", EMOTION_MODEL_NAME)
 
         if (
             emotion not in VALID_EMOTIONS

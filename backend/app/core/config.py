@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     # Chat history
     chat_history_limit: int = 12
 
+    # Local emotion ensemble directory (defaults to ./V4_25_Emotion_Model)
+    emotion_model_dir: str = ""
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [
