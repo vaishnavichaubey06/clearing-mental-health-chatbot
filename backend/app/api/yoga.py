@@ -1,12 +1,12 @@
 
 import base64
+import importlib
 import json
 import logging
 import time
 from datetime import datetime, timezone
 
 import cv2
-import mediapipe as mp
 import numpy as np
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
@@ -20,23 +20,6 @@ from app.models.user import User
 from app.models.yoga_session import YogaSession
 from app.models.yoga_similarity_log import YogaSimilarityLog
 
-from app.yoga.logic.T_pose import TPoseAngleChecker
-from app.yoga.logic.traingle_pose import TrianglePoseAngleChecker
-from app.yoga.logic.Tree_pose import TreePoseAngleChecker
-from app.yoga.logic.Crescent_lunge_pose import CrescentLungeAngleChecker
-from app.yoga.logic.warrior_pose import WarriorPoseAngleChecker
-from app.yoga.logic.warrior_3_pose import Warrior3PoseAngleChecker
-from app.yoga.logic.mountain_pose import MountainPoseAngleChecker
-from app.yoga.logic.bridge_pose import BridgePoseAngleChecker
-from app.yoga.logic.cat_pose import CatCowPoseAngleChecker
-from app.yoga.logic.cobra_pose import CobraPoseAngleChecker
-from app.yoga.logic.downward_dog_pose import DownwardDogPoseAngleChecker
-from app.yoga.logic.legs_wall_pose import LegsUpTheWallPoseAngleChecker
-from app.yoga.logic.lotus_pose import PadmasanDistanceAngleChecker
-from app.yoga.logic.pigeon_pose import PigeonPoseAngleChecker
-from app.yoga.logic.seated_forward_bent import SeatedForwardBendAngleChecker
-from app.yoga.logic.standing_forward_bent_pose import StandingForwardFoldAngleChecker
-
 
 logger = logging.getLogger(__name__)
 
@@ -46,24 +29,25 @@ MAX_FRAME_SIZE = 5 * 1024 * 1024
 SIMILARITY_SAMPLE_INTERVAL = 20
 
 
-# A fresh checker is created for every session.
-POSE_CHECKERS = {
-    "Triangle": TrianglePoseAngleChecker,
-    "Tree": TreePoseAngleChecker,
-    "T": TPoseAngleChecker,
-    "Crescent_lunge": CrescentLungeAngleChecker,
-    "Warrior": WarriorPoseAngleChecker,
-    "Warrior 3": Warrior3PoseAngleChecker,
-    "Mountain": MountainPoseAngleChecker,
-    "Bridge": BridgePoseAngleChecker,
-    "Cat-Cow": CatCowPoseAngleChecker,
-    "Cobra": CobraPoseAngleChecker,
-    "Seated": SeatedForwardBendAngleChecker,
-    "Standing": StandingForwardFoldAngleChecker,
-    "Downward Dog": DownwardDogPoseAngleChecker,
-    "Lotus": PadmasanDistanceAngleChecker,
-    "Pigeon": PigeonPoseAngleChecker,
-    "Legs-Up-The-Wall": LegsUpTheWallPoseAngleChecker,
+# Lazy-loaded pose checker targets (pose_type -> (module_path, class_name))
+# so importing the API router does not require mediapipe at startup.
+POSE_CHECKERS: dict[str, tuple[str, str]] = {
+    "Triangle": ("app.yoga.logic.traingle_pose", "TrianglePoseAngleChecker"),
+    "Tree": ("app.yoga.logic.Tree_pose", "TreePoseAngleChecker"),
+    "T": ("app.yoga.logic.T_pose", "TPoseAngleChecker"),
+    "Crescent_lunge": ("app.yoga.logic.Crescent_lunge_pose", "CrescentLungeAngleChecker"),
+    "Warrior": ("app.yoga.logic.warrior_pose", "WarriorPoseAngleChecker"),
+    "Warrior 3": ("app.yoga.logic.warrior_3_pose", "Warrior3PoseAngleChecker"),
+    "Mountain": ("app.yoga.logic.mountain_pose", "MountainPoseAngleChecker"),
+    "Bridge": ("app.yoga.logic.bridge_pose", "BridgePoseAngleChecker"),
+    "Cat-Cow": ("app.yoga.logic.cat_pose", "CatCowPoseAngleChecker"),
+    "Cobra": ("app.yoga.logic.cobra_pose", "CobraPoseAngleChecker"),
+    "Seated": ("app.yoga.logic.seated_forward_bent", "SeatedForwardBendAngleChecker"),
+    "Standing": ("app.yoga.logic.standing_forward_bent_pose", "StandingForwardFoldAngleChecker"),
+    "Downward Dog": ("app.yoga.logic.downward_dog_pose", "DownwardDogPoseAngleChecker"),
+    "Lotus": ("app.yoga.logic.lotus_pose", "PadmasanDistanceAngleChecker"),
+    "Pigeon": ("app.yoga.logic.pigeon_pose", "PigeonPoseAngleChecker"),
+    "Legs-Up-The-Wall": ("app.yoga.logic.legs_wall_pose", "LegsUpTheWallPoseAngleChecker"),
 }
 
 
@@ -90,11 +74,14 @@ def authenticate_user(token: str) -> bool:
 def create_pose_checker(pose_type: str):
     """Create a fresh checker for the requested pose."""
 
-    checker_class = POSE_CHECKERS.get(pose_type)
+    checker_spec = POSE_CHECKERS.get(pose_type)
 
-    if checker_class is None:
+    if checker_spec is None:
         raise ValueError("Unsupported yoga pose.")
 
+    module_path, class_name = checker_spec
+    module = importlib.import_module(module_path)
+    checker_class = getattr(module, class_name)
     return checker_class()
 
 
@@ -102,6 +89,7 @@ def annotate_frame(frame, landmarks, checker):
     """Draw detected MediaPipe landmarks on the frame."""
 
     if landmarks is not None:
+        import mediapipe as mp
 
         drawing_utils = mp.solutions.drawing_utils
 

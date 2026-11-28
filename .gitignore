@@ -44,6 +44,8 @@ Thumbs.db
 .vscode/
 
 # Local emotion model files
+V4_25_Emotion_Model/
+**/V4_25_Emotion_Model/
 backend/db/emotion_model_*/
 
 

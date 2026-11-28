@@ -1,5 +1,5 @@
 
-"""The chat flow: check ownership, build bounded context, ask the LLM, save the exchange."""
+"""The chat flow: check ownership, score user emotion & distress, build bounded context, ask the LLM, save the exchange."""
 
 from sqlalchemy.orm import Session
 
@@ -7,21 +7,16 @@ from app.ai.llm import LLMClient
 from app.ai.prompts import SYSTEM_PROMPT
 from app.models.conversation import Conversation, Message
 from app.services import conversation_service
-from app.services.emotion_service import analyze_emotion
+from app.services.emotion_service import (
+    EMOTION_MODEL_NAME,
+    VALID_EMOTIONS,
+    analyze_emotion,
+)
+from app.services.risk_analysis_service import assess_emotion_distress
 
 
 class ConversationNotFound(Exception):
     pass
-
-
-VALID_EMOTIONS = {
-    "sadness",
-    "joy",
-    "love",
-    "anger",
-    "fear",
-    "surprise",
-}
 
 
 def build_llm_messages(
@@ -53,7 +48,7 @@ def send_message(
     history_limit: int,
     show_emotion: bool = True,
     analyze_for_wellbeing: bool = False,
-) -> tuple[Conversation, str, dict | None]:
+) -> tuple[Conversation, str, dict | None, dict | None]:
 
     conversation = None
 
@@ -76,70 +71,99 @@ def send_message(
     emotion_result = None
     emotion_display = None
     emotion_log_data = None
+    risk_summary = None
 
-    # Run the emotion model only when at least one relevant
-    # user preference permits this processing.
-    should_analyze_emotion = (
-        show_emotion or analyze_for_wellbeing
-    )
+    # Score every incoming user message with V4_25_Emotion_Model so both
+    # emotion display (when enabled) and distress/risk escalation run reliably.
+    try:
+        emotion_result = analyze_emotion(text)
 
-    if should_analyze_emotion:
-        try:
-            emotion_result = analyze_emotion(text)
+        emotion = emotion_result.get("emotion")
+        confidence = emotion_result.get("confidence")
 
-            emotion = emotion_result.get("emotion")
-            confidence = emotion_result.get("confidence")
+        valid_emotion = (
+            isinstance(emotion, str)
+            and emotion in VALID_EMOTIONS
+            and isinstance(confidence, (int, float))
+            and 0.0 <= confidence <= 1.0
+        )
 
-            valid_emotion = (
-                isinstance(emotion, str)
-                and emotion in VALID_EMOTIONS
-                and isinstance(confidence, (int, float))
-                and 0.0 <= confidence <= 1.0
-            )
+        if valid_emotion:
+            risk_summary = assess_emotion_distress(emotion_result)
 
-            if valid_emotion:
+            # Provide the tentative emotion estimate to the LLM when
+            # chatbot emotion detection is enabled and confidence is strong
+            # (or an emotion cleared its calibrated threshold).
+            detected_labels = emotion_result.get("detected") or []
+            low_confidence = bool(emotion_result.get("low_confidence", False))
 
-                # Only provide the emotion hint to the LLM
-                # when chatbot emotion detection is enabled.
-                if show_emotion and confidence >= 0.70:
-                    messages.append({
-                        "role": "system",
-                        "content": (
-                            "Optional emotion-model estimate for the latest "
-                            f"user message: {emotion} "
-                            f"(confidence {confidence:.0%}). This estimate "
-                            "may be wrong. Treat it only as a tentative "
-                            "clue; prioritize the user's actual words and "
-                            "conversation history. Do not tell the user "
-                            "that they feel this emotion as a fact, and "
-                            "do not use this estimate for diagnosis."
-                        ),
-                    })
+            if show_emotion and (
+                confidence >= 0.70 or (detected_labels and not low_confidence)
+            ):
+                messages.append({
+                    "role": "system",
+                    "content": (
+                        "Optional emotion-model estimate for the latest "
+                        f"user message: {emotion} "
+                        f"(confidence {confidence:.0%}). This estimate "
+                        "may be wrong. Treat it only as a tentative "
+                        "clue; prioritize the user's actual words and "
+                        "conversation history. Do not tell the user "
+                        "that they feel this emotion as a fact, and "
+                        "do not use this estimate for diagnosis."
+                    ),
+                })
 
-                # Display emotion only when the chat setting is enabled.
-                if show_emotion:
-                    emotion_display = {
-                        "label": emotion,
-                        "confidence": round(float(confidence), 4),
-                    }
+            # Inject gentle supportive escalation guidance when high-distress
+            # emotions trigger elevated risk flags.
+            if risk_summary.get("elevated"):
+                distress_labels = ", ".join(
+                    risk_summary.get("high_distress_emotions")
+                    or [emotion]
+                )
+                messages.append({
+                    "role": "system",
+                    "content": (
+                        "Distress-escalation signal detected in the latest "
+                        f"user message ({distress_labels}; risk_level="
+                        f"{risk_summary['risk_level']}). Respond with extra "
+                        "warmth, validation, and calm grounding. If the user "
+                        "seems overwhelmed or unsafe, gently mention reaching "
+                        "out to a trusted person, counselor, or crisis "
+                        "support line, without diagnosing or assuming crisis."
+                    ),
+                })
 
-                # Save a historical prediction when either the user
-                # enabled chat emotion detection or explicitly consented
-                # to background wellbeing analysis.
+            # Display emotion only when the chat setting is enabled.
+            if show_emotion:
+                emotion_display = {
+                    "label": emotion,
+                    "confidence": round(float(confidence), 4),
+                    "detected": detected_labels,
+                    "top3": emotion_result.get("top3", []),
+                    "low_confidence": low_confidence,
+                    "distress_level": risk_summary["risk_level"],
+                    "risk_flags": risk_summary["risk_flags"],
+                }
+
+            # Save a historical prediction when either the user enabled
+            # chat emotion detection or consented to wellbeing analysis.
+            if show_emotion or analyze_for_wellbeing:
                 emotion_log_data = {
                     "emotion": emotion,
                     "confidence": float(confidence),
                     "model_name": emotion_result.get(
                         "model",
-                        "emotion_model_v2",
+                        EMOTION_MODEL_NAME,
                     ),
                 }
 
-        except Exception:
-            # Emotion analysis must never break normal chatbot operation.
-            emotion_result = None
-            emotion_display = None
-            emotion_log_data = None
+    except Exception:
+        # Emotion analysis must never break normal chatbot operation.
+        emotion_result = None
+        emotion_display = None
+        emotion_log_data = None
+        risk_summary = None
 
     # Generate the chatbot response.
     reply = llm.reply(messages)
@@ -154,4 +178,4 @@ def send_message(
         emotion_log_data=emotion_log_data,
     )
 
-    return conversation, reply, emotion_display
+    return conversation, reply, emotion_display, risk_summary

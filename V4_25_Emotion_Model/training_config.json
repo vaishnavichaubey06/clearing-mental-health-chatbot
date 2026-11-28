@@ -1,0 +1,13 @@
+{
+ "backbone": "roberta-base",
+ "max_length": 64,
+ "labels": 25,
+ "seeds": [
+  42,
+  1,
+  2
+ ],
+ "stage_A": "EmoPillars utterances, lr 3e-5, 2 epochs, batch 64",
+ "stage_B": "GoEmotions, lr 2e-5, 4 epochs, batch 32",
+ "common": "warmup_ratio 0.1, weight_decay 0.01, BCE-with-logits, best checkpoint by validation macro-F1 at threshold 0.3, fp16 when available"
+}

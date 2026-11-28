@@ -1,0 +1,55 @@
+{
+ "datasets": {
+  "GoEmotions": "human-annotated Reddit comments, official train/val/test splits",
+  "EmoPillars": "LLM-generated (synthetic) utterances; the 'utterance' field is used; used for pretraining only; check the dataset card for license terms"
+ },
+ "leakage_control": "EmoPillars texts overlapping GoEmotions val/test (normalized text) removed",
+ "labels_used": [
+  "admiration",
+  "amusement",
+  "anger",
+  "annoyance",
+  "approval",
+  "caring",
+  "confusion",
+  "curiosity",
+  "desire",
+  "disappointment",
+  "disapproval",
+  "disgust",
+  "embarrassment",
+  "excitement",
+  "fear",
+  "gratitude",
+  "joy",
+  "love",
+  "nervousness",
+  "neutral",
+  "optimism",
+  "realization",
+  "remorse",
+  "sadness",
+  "surprise"
+ ],
+ "goemotions_dropped_labels": [
+  "grief",
+  "pride",
+  "relief"
+ ],
+ "mapping": "DIRECT name-identity only, taken from official GoEmotions label order; EmoPillars labels taken from official ids",
+ "unsupported_requested_labels": [
+  "anxiety",
+  "stress",
+  "loneliness",
+  "guilt",
+  "shame",
+  "frustration",
+  "boredom",
+  "insecurity",
+  "affection",
+  "compassion",
+  "empathy",
+  "anticipation"
+ ],
+ "known_history": "An earlier run used a mis-ordered label list and is invalid; all exported results come from the corrected labels."
+}

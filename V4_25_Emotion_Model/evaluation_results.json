@@ -1,0 +1,13 @@
+{
+  "test_set": "GoEmotions human-annotated test split (25 target emotions)",
+  "ensemble_test_optimized": {
+    "exact_match_accuracy": 0.4746,
+    "label_wise_accuracy": 0.9609,
+    "micro_f1": 0.5811,
+    "macro_f1": 0.5502
+  },
+  "inference_settings": {
+    "max_length": 128,
+    "post_processing": "Per-emotion calibrated thresholds, neutral suppression when primary emotion is active, top-2 active emotion cap"
+  }
+}

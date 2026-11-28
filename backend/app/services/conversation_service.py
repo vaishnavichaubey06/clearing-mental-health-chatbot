@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.models.conversation import Conversation, Message
 from app.models.emotion_log import EmotionLog
 from app.models.user import _now
+from app.services.emotion_service import EMOTION_MODEL_NAME
 
 logger = logging.getLogger(__name__)
 
@@ -107,7 +108,7 @@ def save_exchange(
         try:
             model_name = emotion_log_data.get(
                 "model_name",
-                "emotion_model_v2",
+                EMOTION_MODEL_NAME,
             )
 
             emotion_log = EmotionLog(

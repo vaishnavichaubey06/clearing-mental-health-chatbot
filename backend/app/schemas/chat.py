@@ -56,12 +56,28 @@ class ChatRequest(BaseModel):
 class EmotionDisplay(BaseModel):
     label: str
     confidence: float
+    detected: list[dict] = Field(default_factory=list)
+    top3: list[dict] = Field(default_factory=list)
+    low_confidence: bool = False
+    distress_level: str = "low"
+    risk_flags: list[str] = Field(default_factory=list)
+
+
+class ChatRiskSummary(BaseModel):
+    risk_level: str
+    elevated: bool
+    risk_flags: list[str] = Field(default_factory=list)
+    high_distress_emotions: list[str] = Field(default_factory=list)
+    moderate_distress_emotions: list[str] = Field(default_factory=list)
+    distress_score: float = 0.0
+    is_diagnostic: bool = False
 
 
 class ChatResponse(BaseModel):
     response: str
     conversation_id: str
     emotion: EmotionDisplay | None = None
+    risk: ChatRiskSummary | None = None
 
 
 def message_to_out(m: Message) -> MessageOut:
