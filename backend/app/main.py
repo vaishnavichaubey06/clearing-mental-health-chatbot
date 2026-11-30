@@ -14,6 +14,7 @@ from app.api import (
     yoga,
     settings as user_settings,
     health,
+    insights,
     support,
     moods,
     journal,
@@ -109,3 +110,4 @@ app.include_router(journal.router, prefix="/api")
 app.include_router(activities.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")
 app.include_router(assessments.router, prefix="/api")
+app.include_router(insights.router, prefix="/api")

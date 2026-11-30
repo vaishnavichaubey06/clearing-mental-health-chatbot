@@ -37,6 +37,24 @@ class YogaSession(Base):
         nullable=False,
     )
 
+    practice_mode: Mapped[str] = mapped_column(
+        String(20),
+        default="manual",
+        nullable=False,
+    )
+
+    planned_duration_seconds: Mapped[int] = mapped_column(
+        Integer,
+        default=0,
+        nullable=False,
+    )
+
+    paused_duration_seconds: Mapped[int] = mapped_column(
+        Integer,
+        default=0,
+        nullable=False,
+    )
+
     started_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=_now,

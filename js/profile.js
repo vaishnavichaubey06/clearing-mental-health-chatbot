@@ -10,10 +10,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   Utils.qs("#profile-email").value = user.email;
   Utils.qs("#notif-daily").checked = Boolean(user.notifications?.dailyCheckIn);
   Utils.qs("#notif-weekly").checked = Boolean(user.notifications?.weeklySummary);
+  const wellbeingToggle = Utils.qs("#wellbeing-analysis-toggle");
+
+try {
+  const setting = await Api.getWellbeingAnalysisSetting();
+  wellbeingToggle.checked = setting.wellbeing_analysis_enabled === true;
+} catch (err) {
+  wellbeingToggle.checked = false;
+  wellbeingToggle.disabled = true;
+  Utils.toast("Could not load wellbeing analysis preference.", "error");
+}
 
   Utils.qs("#profile-form").addEventListener("submit", handleSaveProfile);
   Utils.qs("#notif-daily").addEventListener("change", handleNotificationChange);
   Utils.qs("#notif-weekly").addEventListener("change", handleNotificationChange);
+  wellbeingToggle.addEventListener("change", handleWellbeingAnalysisChange);
 
   Utils.qs("#delete-data-btn").addEventListener("click", () => {
     Utils.qs("#delete-modal-overlay").style.display = "flex";
@@ -55,6 +66,25 @@ async function handleNotificationChange() {
     },
   });
   Utils.toast("Preferences saved.");
+}
+
+async function handleWellbeingAnalysisChange() {
+  const toggle = Utils.qs("#wellbeing-analysis-toggle");
+  const requestedValue = toggle.checked;
+
+  toggle.disabled = true;
+
+  try {
+    const result = await Api.updateWellbeingAnalysisSetting(requestedValue);
+
+    toggle.checked = result.wellbeing_analysis_enabled === true;
+    Utils.toast("Wellbeing analysis preference saved.");
+  } catch (err) {
+    toggle.checked = !requestedValue;
+    Utils.toast(err.message || "Could not save preference.", "error");
+  } finally {
+    toggle.disabled = false;
+  }
 }
 
 async function handleDeleteData() {

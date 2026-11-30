@@ -1088,3 +1088,14 @@
     align-items: flex-start;
   }
 }
+.yoga-report-pdf-only {
+    display: none;
+}
+
+@media print {
+    .yoga-report-pdf-only {
+        display: block !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+}

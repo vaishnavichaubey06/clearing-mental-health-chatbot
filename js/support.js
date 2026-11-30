@@ -102,12 +102,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (!category) return;
 
-      const query = encodeURIComponent(
-        `${category} near ${supportLocation.latitude},${supportLocation.longitude}`
-      );
-
       const mapsUrl =
-        `https://www.google.com/maps/search/?api=1&query=${query}`;
+  `https://www.google.com/maps/search/${encodeURIComponent(category)}/@${supportLocation.latitude},${supportLocation.longitude},14z`;
 
       window.open(mapsUrl, "_blank", "noopener,noreferrer");
     });

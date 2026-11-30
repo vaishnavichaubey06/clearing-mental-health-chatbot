@@ -48,9 +48,11 @@ class User(Base):
     )
 
     theme: Mapped[str] = mapped_column(
-        String(16),
-        default="dark",
-    )
+    String(20),
+    default="light",
+    server_default="light",
+    nullable=False,
+)
 
     daily_check_in: Mapped[bool] = mapped_column(
         Boolean,

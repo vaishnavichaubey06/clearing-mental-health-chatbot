@@ -3324,3 +3324,462 @@ body.journal-page .sidebar-link.active {
     font-size: 15px;
   }
 }
+
+/* ==========================================================
+   CLEARING PROFILE — READABILITY AND CONTRAST IMPROVEMENTS
+   ========================================================== */
+
+/* Clearing brand */
+.app-shell:has(#profile-form) .sidebar-brand .brand {
+    color: #173d32 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar navigation */
+.app-shell:has(#profile-form) .sidebar-link {
+    color: #263b34 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+.app-shell:has(#profile-form) .sidebar-link svg {
+    color: #263b34 !important;
+}
+
+.app-shell:has(#profile-form) .sidebar-link:hover,
+.app-shell:has(#profile-form) .sidebar-link.active {
+    color: #173d32 !important;
+    background: #d8dfd2 !important;
+}
+
+/* Sidebar account details */
+.app-shell:has(#profile-form) .sidebar-user-name {
+    color: #173d32 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+.app-shell:has(#profile-form) .sidebar-user-email {
+    color: #465b52 !important;
+    font-size: 12px !important;
+}
+
+/* Profile section headings and descriptions */
+.app-shell:has(#profile-form) .card h3 {
+    color: #173d32 !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+}
+
+.app-shell:has(#profile-form) .card p,
+.app-shell:has(#profile-form) .card label {
+    color: #34483f !important;
+    font-size: 15px !important;
+}
+
+/* Profile action buttons */
+.app-shell:has(#profile-form) .card button {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    padding: 11px 20px !important;
+    min-height: 42px;
+    opacity: 1 !important;
+}
+
+/* Primary buttons */
+.app-shell:has(#profile-form) .card button:not(.danger):not(.btn-danger) {
+    background: #173d32 !important;
+    color: #ffffff !important;
+    border: 1px solid #173d32 !important;
+}
+
+/* Delete data button */
+.app-shell:has(#profile-form) .card button.danger,
+.app-shell:has(#profile-form) .card button.btn-danger {
+    background: #a33d35 !important;
+    color: #ffffff !important;
+    border: 1px solid #a33d35 !important;
+}
+
+/* ==========================================================
+   CLEARING — CONSISTENT SIDEBAR AND READABILITY
+   ========================================================== */
+
+/* Sidebar background across all application pages */
+.app-shell .sidebar,
+.app-shell:has(.chat-layout) .sidebar,
+.app-shell:has(#profile-form) .sidebar,
+body:has(#journal-body) .sidebar {
+    background: #14251F !important;
+    border-right: 1px solid #34483F !important;
+}
+
+/* Clearing brand */
+.app-shell .sidebar .brand,
+.app-shell:has(.chat-layout) .sidebar .brand,
+.app-shell:has(#profile-form) .sidebar .brand,
+body:has(#journal-body) .sidebar .brand {
+    color: #FFFFFF !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+}
+
+/* Navigation links */
+.app-shell .sidebar .sidebar-link,
+.app-shell:has(.chat-layout) .sidebar .sidebar-link,
+.app-shell:has(#profile-form) .sidebar .sidebar-link,
+body:has(#journal-body) .sidebar .sidebar-link {
+    color: #F1F5F2 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    padding: 11px 12px !important;
+}
+
+/* Navigation icons */
+.app-shell .sidebar .sidebar-link svg {
+    color: #E1EAE4 !important;
+}
+
+/* Hover state */
+.app-shell .sidebar .sidebar-link:hover {
+    background: #294438 !important;
+    color: #FFFFFF !important;
+}
+
+/* Active navigation item */
+.app-shell .sidebar .sidebar-link.active,
+.app-shell .sidebar a.active {
+    background: #D8DFD2 !important;
+    color: #173D32 !important;
+}
+
+.app-shell .sidebar .sidebar-link.active svg {
+    color: #173D32 !important;
+}
+
+/* User information */
+.app-shell .sidebar .sidebar-user-name {
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+.app-shell .sidebar .sidebar-user-email {
+    color: #D0DDD5 !important;
+    font-size: 12px !important;
+}
+
+/* Sidebar footer */
+.app-shell .sidebar .sidebar-footer {
+    border-color: #52645B !important;
+}
+
+.app-shell .sidebar .sidebar-footer a {
+    color: #D0DDD5 !important;
+    font-size: 13px !important;
+}
+
+/* Buttons: improve readability without changing layout */
+.app-shell .main-content button {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* Form controls */
+.app-shell .main-content input,
+.app-shell .main-content textarea,
+.app-shell .main-content select {
+    font-size: 15px !important;
+}
+
+/* Profile page-specific sidebar correction */
+.app-shell:has(#profile-form) .sidebar a,
+.app-shell:has(#profile-form) .sidebar .sidebar-user-name {
+    color: #FFFFFF !important;
+}
+
+.app-shell:has(#profile-form) .sidebar a.active {
+    color: #173D32 !important;
+}
+
+/* Journal page-specific sidebar correction */
+body:has(#journal-body) .sidebar a {
+    color: #F1F5F2 !important;
+}
+
+body:has(#journal-body) .sidebar a.active {
+    color: #173D32 !important;
+}
+
+/* ==========================================================
+   CLEARING — FINAL GLOBAL UI CONSISTENCY FIX
+   Sidebar, branding, navigation and typography
+   ========================================================== */
+
+/* 1. GLOBAL SIDEBAR */
+#sidebar,
+.app-shell #sidebar,
+.app-shell > .sidebar {
+    background: #14251F !important;
+    background-color: #14251F !important;
+    border-right: 1px solid #34483F !important;
+    color: #FFFFFF !important;
+}
+
+/* 2. CLEARING BRAND */
+#sidebar .brand,
+#sidebar .sidebar-brand,
+#sidebar .sidebar-brand .brand,
+#sidebar .brand span,
+#sidebar .logo-text {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+}
+
+/* Preserve the green logo */
+#sidebar .brand-mark,
+#sidebar .logo-mark,
+#sidebar .logo-icon {
+    opacity: 1 !important;
+}
+
+/* 3. ALL SIDEBAR NAVIGATION LINKS */
+#sidebar a,
+#sidebar .sidebar-link,
+#sidebar .nav-link,
+#sidebar .nav-item,
+#sidebar button {
+    color: #F1F5F2 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+/* Navigation icons */
+#sidebar svg,
+#sidebar a svg,
+#sidebar .sidebar-link svg {
+    color: #E1EAE4 !important;
+    opacity: 1 !important;
+}
+
+/* 4. HOVER EFFECT */
+#sidebar a:hover,
+#sidebar .sidebar-link:hover,
+#sidebar .nav-link:hover {
+    background: #294438 !important;
+    color: #FFFFFF !important;
+}
+
+/* 5. ACTIVE PAGE */
+#sidebar a.active,
+#sidebar .active,
+#sidebar .sidebar-link.active,
+#sidebar .nav-link.active,
+#sidebar [aria-current="page"] {
+    background: #D8DFD2 !important;
+    color: #173D32 !important;
+    opacity: 1 !important;
+}
+
+#sidebar a.active svg,
+#sidebar .active svg,
+#sidebar [aria-current="page"] svg {
+    color: #173D32 !important;
+}
+
+/* 6. SIDEBAR USER PROFILE */
+#sidebar .sidebar-user,
+#sidebar .sidebar-footer,
+#sidebar .sidebar-profile,
+#sidebar .user-profile {
+    color: #FFFFFF !important;
+    border-color: #52645B !important;
+}
+
+#sidebar .sidebar-user-name,
+#sidebar .sidebar-profile-name {
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+#sidebar .sidebar-user-email,
+#sidebar .sidebar-profile-email {
+    color: #D0DDD5 !important;
+    font-size: 12px !important;
+}
+
+#sidebar .sidebar-footer a,
+#sidebar .sidebar-footer p,
+#sidebar .sidebar-footer span {
+    color: #D0DDD5 !important;
+    opacity: 1 !important;
+}
+
+/* 7. GENERAL PAGE TYPOGRAPHY
+   Chat conversation history is intentionally excluded. */
+
+.app-shell .page-body {
+    font-size: 16px;
+}
+
+.app-shell .page-body h1 {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.app-shell .page-body h2 {
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.app-shell .page-body h3 {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.app-shell .page-body p {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* Form labels and controls */
+.app-shell .page-body label {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.app-shell .page-body input,
+.app-shell .page-body select,
+.app-shell .page-body textarea {
+    font-size: 15px;
+}
+
+/* Buttons */
+.app-shell .page-body button {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* 8. CHAT-SPECIFIC PROTECTION
+   Do not enlarge conversation history or message cards. */
+
+.app-shell:has(.chat-layout) .chat-layout,
+.app-shell:has(.chat-layout) .chat-layout p,
+.app-shell:has(.chat-layout) .conversation-item {
+    font-size: inherit;
+}
+
+/* ==========================================================
+   CLEARING — PAGE-SPECIFIC SIDEBAR FINAL OVERRIDE
+   ========================================================== */
+
+/* Apply dark sidebar to every page, including special pages */
+.app-shell .sidebar,
+.app-shell:has(#pattern-chart) .sidebar,
+.app-shell:has(#add-activity-btn) .sidebar,
+.app-shell:has(#profile-form) .sidebar,
+.app-shell:has(.chat-layout) .sidebar,
+body.journal-page .sidebar {
+    background: #14251F !important;
+    background-color: #14251F !important;
+    border-right: 1px solid #34483F !important;
+}
+
+/* Brand visibility */
+.app-shell:has(#pattern-chart) .sidebar .brand,
+.app-shell:has(#add-activity-btn) .sidebar .brand,
+.app-shell:has(#profile-form) .sidebar .brand,
+.app-shell .sidebar .sidebar-brand .brand {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+}
+
+/* Navigation text */
+.app-shell:has(#pattern-chart) .sidebar .sidebar-link,
+.app-shell:has(#add-activity-btn) .sidebar .sidebar-link,
+.app-shell:has(#profile-form) .sidebar .sidebar-link,
+.app-shell:has(.chat-layout) .sidebar .sidebar-link,
+body.journal-page .sidebar .sidebar-link {
+    color: #F1F5F2 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+/* Make ALL navigation icons visible, including Profile */
+.app-shell .sidebar .sidebar-link svg,
+.app-shell:has(#pattern-chart) .sidebar .sidebar-link svg,
+.app-shell:has(#add-activity-btn) .sidebar .sidebar-link svg,
+.app-shell:has(#profile-form) .sidebar .sidebar-link svg,
+.app-shell:has(.chat-layout) .sidebar .sidebar-link svg,
+body.journal-page .sidebar .sidebar-link svg {
+    color: #F1F5F2 !important;
+    stroke: #F1F5F2 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Active navigation item */
+.app-shell:has(#pattern-chart) .sidebar .sidebar-link.active,
+.app-shell:has(#add-activity-btn) .sidebar .sidebar-link.active,
+.app-shell:has(#profile-form) .sidebar .sidebar-link.active,
+.app-shell:has(.chat-layout) .sidebar .sidebar-link.active,
+body.journal-page .sidebar .sidebar-link.active {
+    background: #D8DFD2 !important;
+    color: #173D32 !important;
+}
+
+/* Active icon */
+.app-shell .sidebar .sidebar-link.active svg {
+    color: #173D32 !important;
+    stroke: #173D32 !important;
+}
+
+/* Sidebar user details */
+.app-shell .sidebar .sidebar-user-name {
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+}
+
+.app-shell .sidebar .sidebar-user-email {
+    color: #D0DDD5 !important;
+    font-size: 12px !important;
+}
+
+/* Sidebar footer */
+.app-shell .sidebar .sidebar-footer {
+    border-color: #52645B !important;
+}
+
+.app-shell .sidebar .sidebar-footer a,
+.app-shell .sidebar .sidebar-footer button {
+    color: #D0DDD5 !important;
+}
+
+/* Readability improvements without affecting chat history */
+.app-shell .page-body h1 {
+    font-size: 36px !important;
+}
+
+.app-shell .page-body h2 {
+    font-size: 27px !important;
+}
+
+.app-shell .page-body h3 {
+    font-size: 20px !important;
+}
+
+.app-shell .page-body p,
+.app-shell .page-body label {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+}

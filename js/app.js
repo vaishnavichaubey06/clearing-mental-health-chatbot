@@ -7,7 +7,8 @@
 
 const App = (() => {
 
-  /* Single source of truth for navigation â€” sidebar, bottom nav, and
+  /* Single source of truth f
+  or navigation â€” sidebar, bottom nav, and
      active-state highlighting are all generated from this list so a new
      page only needs to be added here once. */
   const NAV_ITEMS = [

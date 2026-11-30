@@ -1,5 +1,6 @@
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
@@ -10,6 +11,7 @@ from app.schemas.auth import (
     AuthResponse,
     LoginRequest,
     MeResponse,
+    ProfileUpdateRequest,
     SignupRequest,
     user_to_out,
 )
@@ -78,4 +80,41 @@ def login(
 def get_me(
     current_user: User = Depends(get_current_user),
 ):
+    return MeResponse(user=user_to_out(current_user))
+
+@router.patch("/me", response_model=MeResponse)
+def update_me(
+    payload: ProfileUpdateRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if payload.name is not None:
+        current_user.name = payload.name
+
+    if payload.email is not None:
+        existing_user = db.scalar(
+            select(User).where(
+                User.email == str(payload.email),
+                User.id != current_user.id,
+            )
+        )
+
+        if existing_user:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="An account with this email already exists.",
+            )
+
+        current_user.email = str(payload.email)
+
+    if payload.notifications is not None:
+        if payload.notifications.dailyCheckIn is not None:
+            current_user.daily_check_in = payload.notifications.dailyCheckIn
+
+        if payload.notifications.weeklySummary is not None:
+            current_user.weekly_summary = payload.notifications.weeklySummary
+
+    db.commit()
+    db.refresh(current_user)
+
     return MeResponse(user=user_to_out(current_user))

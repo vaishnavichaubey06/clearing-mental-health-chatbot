@@ -25,7 +25,7 @@
       </div>
 
       <div class="profile-grid">
-        
+
 <div class="profile-avatar-block">
     <div class="profile-photo-wrap">
         <div class="avatar profile-photo" id="profile-avatar" data-user-initial
@@ -82,11 +82,28 @@
             <span class="badge">Dark theme active</span>
           </section>
 
-          <section class="card">
-            <div class="card-header"><h3>Privacy &amp; data</h3></div>
-            <p>Your conversations, mood history, and journal entries are private to your account.</p>
-            <button class="btn btn-danger" id="delete-data-btn">Delete my data</button>
-          </section>
+
+<section class="card">
+  <div class="card-header"><h3>Privacy &amp; data</h3></div>
+
+  <p>Your conversations, mood history, and journal entries are private to your account.</p>
+
+  <div class="field" style="margin: var(--space-4) 0;">
+    <label class="checkbox-row">
+      <input type="checkbox" id="wellbeing-analysis-toggle" />
+      Allow wellbeing text analysis
+    </label>
+
+    <p style="font-size: var(--text-sm); margin-top: var(--space-2);">
+      Allow Clearing to analyse your journal entries and chat messages
+      for sentiment patterns and personalised wellbeing insights.
+      You can change this preference at any time.
+    </p>
+  </div>
+
+  <button class="btn btn-danger" id="delete-data-btn">Delete my data</button>
+</section>
+
 
           <section class="card">
             <div class="card-header"><h3>Session</h3></div>

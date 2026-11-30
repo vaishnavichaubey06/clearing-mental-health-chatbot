@@ -150,23 +150,16 @@ const Api = (() => {
 
     return result.user;
   }
+async function updateProfile(patch) {
+  const result = await apiRequest("/api/auth/me", {
+    method: "PATCH",
+    body: JSON.stringify(patch)
+  });
 
-  async function updateProfile(patch) {
-    if (USE_MOCK_DATA) {
-      const user = {
-        ...Utils.storageGet("user"),
-        ...patch
-      };
+  Utils.storageSet("user", result.user);
 
-      Utils.storageSet("user", user);
-      return mockDelay(user);
-    }
-
-    return apiRequest("/api/me", {
-      method: "PATCH",
-      body: JSON.stringify(patch)
-    });
-  }
+  return result.user;
+}
 
   /* ============================== CHAT ============================== */
 
@@ -310,6 +303,21 @@ const Api = (() => {
     });
   }
 
+
+async function getWellbeingAnalysisSetting() {
+  return apiRequest("/api/settings/wellbeing-analysis");
+}
+
+async function updateWellbeingAnalysisSetting(enabled) {
+  return apiRequest("/api/settings/wellbeing-analysis", {
+    method: "PATCH",
+    body: JSON.stringify({
+      wellbeing_analysis_enabled: enabled
+    })
+  });
+}
+
+
   /* ============================== SUPPORT ============================== */
 
   async function getNearbySupport(category, location) {
@@ -338,7 +346,6 @@ const Api = (() => {
 
     return apiRequest(`/api/support/location?${params.toString()}`);
   }
-
 
   /* ============================== EMOTION ANALYSIS ============================== */
 
@@ -533,8 +540,6 @@ const Api = (() => {
     );
   }
 
-
-
   /* ============================== ACTIVITIES ============================== */
 
   async function getActivities() {
@@ -609,7 +614,6 @@ const Api = (() => {
     );
   }
 
-
   /* ============================== WELLBEING REPORTS ============================== */
 
   async function getWellbeingReport(startDate, endDate) {
@@ -680,44 +684,105 @@ const Api = (() => {
     return true;
   }
 
+  /* ============================== YOGA ============================== */
 
-
-  /* ============================== INSIGHTS ============================== */
-
-  async function getInsights() {
-    if (USE_MOCK_DATA) {
-      const moods = Utils.storageGet("moods", []);
-      const journalEntries = Utils.storageGet("journalEntries", []);
-      const activities = Utils.storageGet("activities", []);
-
-      const last7 = moods.filter(
-        m => m.date >= Utils.daysAgo(6)
-      );
-
-      const distribution = Utils.MOODS.reduce((acc, mood) => {
-        acc[mood.id] = moods.filter(
-          entry => entry.moodId === mood.id
-        ).length;
-
-        return acc;
-      }, {});
-
-      return mockDelay({
-        checkInsLast7Days: last7.length,
-        totalMoodEntries: moods.length,
-        distribution,
-        journalEntriesLast7Days: journalEntries.filter(
-          e => e.date >= Utils.daysAgo(6)
-        ).length,
-        activitiesCompletedLast7Days: activities.filter(
-          a => a.completed && a.date >= Utils.daysAgo(6)
-        ).length,
-        moodTimeline: moods.slice(-14)
-      });
+  // Creates a real backend Yoga session and saves its pre-assessment.
+  // The backend returns the session ID and weighted exercise durations.
+  async function createYogaSession({
+    practiceMode,
+    totalDurationSeconds,
+    exercises,
+    preAssessment
+  }) {
+    if (!["automated", "manual"].includes(practiceMode)) {
+      throw new Error("Please select a valid Yoga practice mode.");
     }
 
-    return apiRequest("/api/insights");
+    if (
+      !Number.isInteger(totalDurationSeconds) ||
+      totalDurationSeconds < 60
+    ) {
+      throw new Error("Yoga session duration must be at least 1 minute.");
+    }
+
+    if (!Array.isArray(exercises) || exercises.length === 0) {
+      throw new Error("Please select at least one Yoga exercise.");
+    }
+
+    if (!preAssessment || typeof preAssessment !== "object") {
+      throw new Error("Please complete the pre-session assessment.");
+    }
+
+    return apiRequest("/api/yoga/sessions", {
+      method: "POST",
+      body: JSON.stringify({
+        practice_mode: practiceMode,
+        total_duration_seconds: totalDurationSeconds,
+        exercises,
+        pre_assessment: {
+          stress_score: Number(preAssessment.stress_score),
+          anxiety_score: Number(preAssessment.anxiety_score),
+          energy_score: Number(preAssessment.energy_score),
+          sleep_score: Number(preAssessment.sleep_score),
+          motivation_score: Number(preAssessment.motivation_score),
+          mood_score: Number(preAssessment.mood_score)
+        }
+      })
+    });
   }
+
+  // Retrieves one Yoga session belonging to the authenticated user.
+  async function getYogaSession(sessionId) {
+    if (!sessionId) {
+      throw new Error("Yoga session ID is required.");
+    }
+
+    return apiRequest(
+      `/api/yoga/sessions/${encodeURIComponent(sessionId)}`
+    );
+  }
+
+  // Saves the post-session assessment to the existing Yoga session.
+  async function saveYogaPostAssessment(sessionId, assessment) {
+    if (!sessionId) {
+      throw new Error("Yoga session ID is required.");
+    }
+
+    if (!assessment || typeof assessment !== "object") {
+      throw new Error("Please complete the post-session assessment.");
+    }
+
+    return apiRequest(
+      `/api/yoga/sessions/${encodeURIComponent(sessionId)}/post-assessment`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          stress_score: Number(assessment.stress_score),
+          anxiety_score: Number(assessment.anxiety_score),
+          energy_score: Number(assessment.energy_score),
+          sleep_score: Number(assessment.sleep_score),
+          motivation_score: Number(assessment.motivation_score),
+          mood_score: Number(assessment.mood_score)
+        })
+      }
+    );
+  }
+
+  // Retrieves the stored pre/post assessment comparison.
+  async function getYogaComparison(sessionId) {
+    if (!sessionId) {
+      throw new Error("Yoga session ID is required.");
+    }
+
+    return apiRequest(
+      `/api/yoga/sessions/${encodeURIComponent(sessionId)}/comparison`
+    );
+  }
+
+  /* ============================== INSIGHTS ============================== */
+async function getInsights() {
+  return apiRequest("/api/insights");
+}
 
   /* ============================== PUBLIC API ============================== */
 
@@ -739,9 +804,11 @@ const Api = (() => {
     getEmotionVisibility,
     updateEmotionVisibility,
 
+    getWellbeingAnalysisSetting,
+    updateWellbeingAnalysisSetting,
+
     getNearbySupport,
     resolveSupportPincode,
-
 
     migrateLegacyMoodHistory,
     getMoodHistory,
@@ -758,13 +825,18 @@ const Api = (() => {
     addActivity,
     toggleActivity,
     deleteActivity,
+
     getWellbeingReport,
-downloadWellbeingReportPdf,
-createRiskAssessment,
-getRiskAssessmentHistory,
-getRiskAssessment,
+    downloadWellbeingReportPdf,
 
+    createRiskAssessment,
+    getRiskAssessmentHistory,
+    getRiskAssessment,
 
+    createYogaSession,
+    getYogaSession,
+    saveYogaPostAssessment,
+    getYogaComparison,
 
     getInsights
   };

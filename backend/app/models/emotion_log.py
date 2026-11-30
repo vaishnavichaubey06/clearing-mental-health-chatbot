@@ -6,8 +6,10 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     String,
-    UniqueConstraint,
+    Text,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -24,15 +26,6 @@ def _now() -> datetime:
 
 class EmotionLog(Base):
     __tablename__ = "emotion_logs"
-
-    __table_args__ = (
-        UniqueConstraint(
-            "source_type",
-            "source_id",
-            "model_name",
-            name="uq_emotion_source_model",
-        ),
-    )
 
     id: Mapped[str] = mapped_column(
         String(36),
@@ -55,7 +48,7 @@ class EmotionLog(Base):
     )
 
     source_type: Mapped[str] = mapped_column(
-        String(20),
+        Text,
         nullable=False,
         default="chat",
         server_default="chat",
@@ -89,3 +82,13 @@ class EmotionLog(Base):
         nullable=False,
         index=True,
     )
+
+
+Index(
+    "uq_emotion_source_model",
+    EmotionLog.source_type,
+    EmotionLog.source_id,
+    EmotionLog.model_name,
+    unique=True,
+    sqlite_where=text("source_id IS NOT NULL"),
+)

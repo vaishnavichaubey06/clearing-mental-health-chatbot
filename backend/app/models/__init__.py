@@ -9,6 +9,9 @@ from app.models.yoga_session import YogaSession
 from app.models.yoga_similarity_log import YogaSimilarityLog
 from app.models.wellbeing_assessment import WellbeingAssessment
 from app.models.risk_analysis import RiskAnalysis
+from app.models.yoga_session_exercise import YogaSessionExercise
+from app.models.yoga_pre_assessment import YogaPreAssessment
+from app.models.yoga_post_assessment import YogaPostAssessment
 __all__ = [
     "User",
     "Conversation",

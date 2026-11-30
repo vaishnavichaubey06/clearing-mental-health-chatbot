@@ -20,7 +20,7 @@ def test_confident_emotion_is_added_to_llm_context(db, monkeypatch):
     llm = Mock()
     llm.reply.return_value = "Let's take this one step at a time."
 
-    conversation, reply = chat_service.send_message(
+    conversation, reply, emotion_display = chat_service.send_message(
         db=db,
         user_id="test-user",
         text="I'm scared about my exams.",
@@ -59,7 +59,7 @@ def test_emotion_failure_does_not_break_chat(db, monkeypatch):
     llm = Mock()
     llm.reply.return_value = "I'm here to listen."
 
-    conversation, reply = chat_service.send_message(
+    conversation, reply, emotion_display = chat_service.send_message(
         db=db,
         user_id="test-user",
         text="I had a difficult day.",

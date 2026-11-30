@@ -1,8 +1,5 @@
-
 from pydantic import BaseModel, EmailStr, Field, field_validator
-
 from app.models.user import User
-
 
 class SignupRequest(BaseModel):
     name: str = Field(min_length=1, max_length=120)
@@ -31,6 +28,31 @@ class LoginRequest(BaseModel):
     @classmethod
     def _lower_email(cls, value: str) -> str:
         return value.strip().lower()
+class NotificationPrefsUpdate(BaseModel):
+    dailyCheckIn: bool | None = None
+    weeklySummary: bool | None = None
+
+
+class ProfileUpdateRequest(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    email: EmailStr | None = None
+    notifications: NotificationPrefsUpdate | None = None
+
+    @field_validator("name")
+    @classmethod
+    def _strip_name(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+
+        value = value.strip()
+        if not value:
+            raise ValueError("Name is required.")
+        return value
+
+    @field_validator("email")
+    @classmethod
+    def _lower_email(cls, value: str | None) -> str | None:
+        return value.strip().lower() if value else value
 
 
 class NotificationPrefs(BaseModel):
@@ -70,3 +92,28 @@ def user_to_out(user: User) -> UserOut:
         ),
         createdAt=user.created_at.date().isoformat(),
     )
+class NotificationPrefsUpdate(BaseModel):
+    dailyCheckIn: bool | None = None
+    weeklySummary: bool | None = None
+
+
+class ProfileUpdateRequest(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    email: EmailStr | None = None
+    notifications: NotificationPrefsUpdate | None = None
+
+    @field_validator("name")
+    @classmethod
+    def _strip_name(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+
+        value = value.strip()
+        if not value:
+            raise ValueError("Name is required.")
+        return value
+
+    @field_validator("email")
+    @classmethod
+    def _lower_email(cls, value: EmailStr | None) -> EmailStr | None:
+        return value.strip().lower() if value else value
