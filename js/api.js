@@ -356,6 +356,13 @@ async function updateWellbeingAnalysisSetting(enabled) {
     });
   }
 
+
+
+    async function getJournalEmotions() {
+    const result = await apiRequest("/api/emotion/journal");
+    return result.emotions || [];
+  }
+
   /* ============================== MOOD ============================== */
 
   async function migrateLegacyMoodHistory() {
@@ -801,6 +808,7 @@ async function getInsights() {
     sendMessage,
 
     analyzeEmotion,
+    getJournalEmotions,
     getEmotionVisibility,
     updateEmotionVisibility,
 

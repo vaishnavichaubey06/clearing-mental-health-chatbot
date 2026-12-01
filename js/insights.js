@@ -1605,6 +1605,205 @@ function renderRiskAssessment(response) {
   );
 
 
+// Stored risk history.
+const riskHistory = response.signals?.risk_history || {};
+const riskDistribution = riskHistory.risk_distribution || {};
+const sourceDistribution = riskHistory.source_distribution || {};
+
+const riskHistoryElement = document.getElementById(
+  "assessment-risk-history"
+);
+
+if (riskHistoryElement) {
+  riskHistoryElement.textContent =
+    `Total records: ${riskHistory.total_records || 0} | ` +
+    `Chat: ${sourceDistribution.chat || 0} | ` +
+    `Journal: ${sourceDistribution.journal || 0} | ` +
+    `High-risk: ${riskDistribution.high || 0} | ` +
+    `Elevated-indicator records: ${riskHistory.elevated_records || 0} | ` +
+    `Moderate-risk: ${riskDistribution.moderate || 0} | ` +
+    `Low-risk: ${riskDistribution.low || 0}`;
+}
+
+
+// Detected signals - human-readable descriptions.
+const signalDescriptions = {
+  distress_emotions_frequently_detected:
+    "Distress-related emotions were detected frequently in recorded interactions.",
+
+  stored_high_distress_risk:
+    "High-risk indicators were found in stored chat and journal analyses.",
+
+  stored_elevated_distress_risk:
+    "Elevated distress indicators were found in stored records."
+};
+
+const detectedSignals = (risk.detected_signals || []).map(
+  signal => signalDescriptions[signal] || signal.replaceAll("_", " ")
+);
+
+appendAssessmentItems(
+  document.getElementById("assessment-detected-signals"),
+  detectedSignals,
+  "No specific signals were identified."
+);
+
+
+
+
+// Safety indicators - grouped human-readable descriptions.
+const safetyFlagDescriptions = {
+  elevated_distress_emotion_pattern:
+    "A recurring pattern of distress-related emotions was identified.",
+
+  "frequent_high_distress_emotion:anger":
+    "Anger appeared frequently among high-distress emotions.",
+
+  "frequent_high_distress_emotion:sadness":
+    "Sadness appeared frequently among high-distress emotions.",
+
+  "high_distress_emotion:nervousness":
+    "Nervousness was identified as a high-distress emotion.",
+
+  elevated_distress_risk:
+    "Elevated distress indicators were recorded.",
+
+  high_confidence_distress_signal:
+    "One or more distress-related emotion signals had high model confidence.",
+
+  "high_distress_emotion:sadness":
+    "Sadness was identified as a high-distress emotion.",
+
+  "high_distress_emotion:fear":
+    "Fear was identified as a high-distress emotion.",
+
+  multiple_distress_emotions_detected:
+    "Multiple distress-related emotions were detected together."
+};
+
+const safetyFlags = risk.safety_flags || [];
+
+const safetyGroups = [
+  {
+    title: "Emotion Patterns",
+    flags: [
+      "elevated_distress_emotion_pattern",
+      "multiple_distress_emotions_detected"
+    ]
+  },
+  {
+    title: "Individual Distress Indicators",
+    flags: [
+      "frequent_high_distress_emotion:anger",
+      "frequent_high_distress_emotion:sadness",
+      "high_distress_emotion:nervousness",
+      "high_distress_emotion:sadness",
+      "high_distress_emotion:fear"
+    ]
+  },
+  {
+    title: "Risk Indicators",
+    flags: [
+      "elevated_distress_risk"
+    ]
+  },
+  {
+    title: "Model Confidence",
+    flags: [
+      "high_confidence_distress_signal"
+    ]
+  }
+];
+
+const safetyContainer = document.getElementById(
+  "assessment-safety-flags"
+);
+
+if (safetyContainer) {
+  safetyContainer.replaceChildren();
+
+  const heading = document.createElement("div");
+  heading.className = "safety-indicator-groups";
+
+  safetyGroups.forEach(group => {
+    const matchedFlags = group.flags.filter(
+      flag => safetyFlags.includes(flag)
+    );
+
+    if (matchedFlags.length === 0) return;
+
+    const section = document.createElement("div");
+    section.className = "safety-indicator-group";
+
+    const title = document.createElement("h6");
+    title.textContent = group.title;
+    section.appendChild(title);
+
+    const list = document.createElement("ul");
+
+    matchedFlags.forEach(flag => {
+      const item = document.createElement("li");
+      item.textContent =
+        safetyFlagDescriptions[flag] || flag.replaceAll("_", " ");
+      list.appendChild(item);
+    });
+
+    section.appendChild(list);
+    heading.appendChild(section);
+  });
+
+  safetyContainer.appendChild(heading);
+
+  if (safetyFlags.length === 0) {
+    safetyContainer.textContent =
+      "No safety indicators were recorded.";
+  }
+}
+
+
+
+// Data source coverage - clear labels and accurate record counts.
+const sourceCoverage =
+  risk.source_coverage || response.source_coverage || {};
+
+const sourceLabels = {
+  mood: "Mood check-ins",
+  emotion: "Emotion analysis",
+  journal: "Journal entries",
+  chat: "Chat messages",
+  sentiment: "Sentiment analyses",
+  risk_history: "Stored risk history"
+};
+
+const coverageItems = Object.entries(sourceCoverage).map(
+  ([source, details]) => {
+    const label = sourceLabels[source] || source.replaceAll("_", " ");
+
+    const available = details.available
+      ? "Available"
+      : "Not available";
+
+    const recordCount =
+      details.records ?? details.records_analyzed ?? 0;
+
+    return `${label}: ${available} (${recordCount} records)`;
+  }
+);
+
+appendAssessmentItems(
+  document.getElementById("assessment-source-coverage"),
+  coverageItems,
+  "No source coverage information available."
+);
+
+  appendAssessmentItems(
+    document.getElementById("assessment-source-coverage"),
+    coverageItems,
+    "No source coverage information available."
+  );
+
+
+
   // Visual breakdown.
 
   renderVisualBreakdown(

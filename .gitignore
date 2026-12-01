@@ -87,3 +87,9 @@ backend/scripts/inspect_kailash.py
 backend/scripts/migrate_indian_professional_fields.py
 backend/app/schemas/professional_verification.py
 backend/app/api/yoga.py.backup
+
+
+# Unused legacy emotion model - keep locally, exclude from GitHub
+/backend/models/emotion_model_v2/
+# Embarko deployment configuration
+/embarko.json

@@ -1,3 +1,4 @@
+
 from datetime import datetime, timezone
 
 from pydantic import BaseModel, Field, field_validator
@@ -14,11 +15,42 @@ def _iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+# --------------------------------------------------
+# Emotion and Risk Schemas
+# --------------------------------------------------
+
+class DetectedEmotion(BaseModel):
+    label: str
+    confidence: float
+
+
+class RiskDisplay(BaseModel):
+    risk_level: str
+    elevated: bool
+    risk_flags: list[str] = Field(default_factory=list)
+    high_distress_emotions: list[str] = Field(default_factory=list)
+    moderate_distress_emotions: list[str] = Field(default_factory=list)
+    distress_score: float
+    is_diagnostic: bool = False
+
+
+class EmotionDisplay(BaseModel):
+    label: str
+    confidence: float
+    detected_emotions: list[DetectedEmotion] = Field(default_factory=list)
+    risk: RiskDisplay | None = None
+
+
+# --------------------------------------------------
+# Conversation Schemas
+# --------------------------------------------------
+
 class MessageOut(BaseModel):
     id: str
-    role: str  # "user" or "ai" (the frontend's word for the assistant)
+    role: str
     text: str
     createdAt: str
+    emotion: EmotionDisplay | None = None
 
 
 class ConversationOut(BaseModel):
@@ -40,6 +72,10 @@ class SuccessResponse(BaseModel):
     success: bool = True
 
 
+# --------------------------------------------------
+# Chat Request and Response Schemas
+# --------------------------------------------------
+
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=MAX_MESSAGE_CHARS)
     conversation_id: str | None = None
@@ -53,30 +89,43 @@ class ChatRequest(BaseModel):
         return v
 
 
-class EmotionDisplay(BaseModel):
-    label: str
-    confidence: float
-
-
 class ChatResponse(BaseModel):
     response: str
     conversation_id: str
     emotion: EmotionDisplay | None = None
 
 
-def message_to_out(m: Message) -> MessageOut:
+# --------------------------------------------------
+# Response Conversion Functions
+# --------------------------------------------------
+
+def message_to_out(
+    m: Message,
+    message_analyses: dict[str, dict] | None = None,
+) -> MessageOut:
+
+    analysis = (message_analyses or {}).get(m.id)
+
     return MessageOut(
         id=m.id,
         role="ai" if m.role == "assistant" else "user",
         text=m.content,
         createdAt=_iso(m.created_at),
+        emotion=EmotionDisplay(**analysis) if analysis else None,
     )
 
 
-def conversation_to_out(c: Conversation) -> ConversationOut:
+def conversation_to_out(
+    c: Conversation,
+    message_analyses: dict[str, dict] | None = None,
+) -> ConversationOut:
+
     return ConversationOut(
         id=c.id,
         title=c.title,
         updatedAt=_iso(c.updated_at),
-        messages=[message_to_out(m) for m in c.messages],
+        messages=[
+            message_to_out(m, message_analyses)
+            for m in c.messages
+        ],
     )

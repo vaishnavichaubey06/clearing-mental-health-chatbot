@@ -29,11 +29,14 @@ router = APIRouter(
 # ASSESSMENT RESPONSE SERIALIZER
 # ==========================================================================
 
-def _assessment_response(assessment, risk):
+
+def _assessment_response(assessment, risk, analysis_data=None):
     """
     Convert assessment and risk analysis database records
     into a consistent API response.
     """
+
+    analysis_data = analysis_data or {}
 
     return {
         "id": assessment.id,
@@ -51,9 +54,18 @@ def _assessment_response(assessment, risk):
 
         "recommendations": assessment.recommendations,
 
-        # Chart-ready data saved with this assessment.
         "visual_breakdown": (
             assessment.visual_breakdown or {}
+        ),
+
+        "source_coverage": (
+            assessment.source_coverage or {}
+        ),
+
+        "signals": analysis_data.get("signals", {}),
+
+        "detected_signals": analysis_data.get(
+            "detected_signals", []
         ),
 
         "risk_analysis": {
@@ -61,6 +73,12 @@ def _assessment_response(assessment, risk):
             "risk_level": risk.risk_level,
             "contributing_factors": risk.contributing_factors,
             "safety_flags": risk.safety_flags,
+            "detected_signals": analysis_data.get(
+                "detected_signals", []
+            ),
+            "source_coverage": (
+                assessment.source_coverage or {}
+            ),
             "explanation": risk.explanation,
             "created_at": risk.created_at,
         },
@@ -69,6 +87,7 @@ def _assessment_response(assessment, risk):
 
         "is_diagnostic": False,
     }
+
 
 
 # ==========================================================================
@@ -187,10 +206,13 @@ def create_assessment(
         # --------------------------------------------------------------
 
         return _assessment_response(
-            assessment,
-            risk,
-        )
-
+    assessment,
+    risk,
+    analysis_data={
+        **analysis,
+        "signals": assessment_data.get("signals", {}),
+    },
+)
     except HTTPException:
         db.rollback()
         raise

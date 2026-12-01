@@ -22,11 +22,23 @@ def _owned_or_404(db: Session, user: User, conversation_id: str):
     return conversation
 
 
+
 @router.get("/conversations", response_model=ConversationListResponse)
-def list_conversations(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return ConversationListResponse(
-        conversations=[conversation_to_out(c) for c in svc.list_for_user(db, user.id)]
-    )
+def list_conversations(
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    conversations = []
+
+    for conversation in svc.list_for_user(db, user.id):
+        analyses = svc.get_message_analyses(db, conversation)
+
+        conversations.append(
+            conversation_to_out(conversation, analyses)
+        )
+
+    return ConversationListResponse(conversations=conversations)
+
 
 
 @router.post("/conversations", response_model=ConversationResponse, status_code=201)
@@ -34,11 +46,21 @@ def create_conversation(db: Session = Depends(get_db), user: User = Depends(get_
     return ConversationResponse(conversation=conversation_to_out(svc.create_empty(db, user.id)))
 
 
+
 @router.get("/conversations/{conversation_id}", response_model=ConversationResponse)
 def get_conversation(
-    conversation_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)
+    conversation_id: str,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
 ):
-    return ConversationResponse(conversation=conversation_to_out(_owned_or_404(db, user, conversation_id)))
+    conversation = _owned_or_404(db, user, conversation_id)
+
+    analyses = svc.get_message_analyses(db, conversation)
+
+    return ConversationResponse(
+        conversation=conversation_to_out(conversation, analyses)
+    )
+
 
 
 @router.delete("/conversations/{conversation_id}", response_model=SuccessResponse)

@@ -279,26 +279,201 @@ function appendMessageBubble(message, emotion = null) {
   return row;
 }
 
-function createEmotionElement(emotion) {
-  const confidence = Number(emotion.confidence);
 
-  return Utils.el(
-    "div",
-    {
-      class: "emotion-result",
-      style: `
-        margin-top: 7px;
-        font-size: 12px;
-        color: var(--text-secondary);
-        padding: 5px 9px;
-        border-radius: 8px;
-        background: var(--surface-secondary);
-        display: inline-block;
-      `,
-    },
-    `Detected emotion: ${emotion.label} · ${(confidence * 100).toFixed(1)}%`
+
+
+function createEmotionElement(emotion) {
+  const detectedEmotions = Array.isArray(emotion.detected_emotions)
+    ? emotion.detected_emotions
+    : [{
+        label: emotion.label,
+        confidence: emotion.confidence,
+      }];
+
+  const validEmotions = detectedEmotions.filter((item) =>
+    item &&
+    typeof item.label === "string" &&
+    Number.isFinite(Number(item.confidence)) &&
+    Number(item.confidence) >= 0 &&
+    Number(item.confidence) <= 1
   );
+
+  const container = Utils.el("div", {
+    class: "emotion-result",
+    style: `
+      margin-top: 9px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-secondary);
+      color: var(--text-primary);
+      display: inline-flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 100%;
+      min-width: 220px;
+      border: 1px solid var(--border-subtle);
+    `,
+  });
+
+  if (!validEmotions.length) return container;
+
+  const headingStyle = `
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.5;
+  `;
+
+  const bodyStyle = `
+    font-size: 15px;
+    color: var(--text-primary);
+    line-height: 1.6;
+  `;
+
+  container.appendChild(
+    Utils.el("div", { style: headingStyle }, "Detected Emotions")
+  );
+
+  validEmotions.forEach((item) => {
+    const confidence = Number(item.confidence);
+    const percentage = (confidence * 100).toFixed(1);
+
+    const emotionRow = Utils.el("div", {
+      style: `
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      `,
+    });
+
+    const details = Utils.el("div", {
+      style: `
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        color: var(--text-primary);
+      `,
+    });
+
+    details.appendChild(
+      Utils.el("span", {
+        style: `
+          color: var(--text-primary);
+          font-weight: 650;
+          text-transform: capitalize;
+        `,
+      }, item.label)
+    );
+
+    details.appendChild(
+      Utils.el("span", {
+        style: `
+          color: var(--text-primary);
+          font-weight: 600;
+          white-space: nowrap;
+        `,
+      }, `${percentage}%`)
+    );
+
+    const track = Utils.el("div", {
+      style: `
+        height: 7px;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--border-subtle);
+      `,
+    });
+
+    const fill = Utils.el("div", {
+      style: `
+        height: 100%;
+        width: ${percentage}%;
+        border-radius: 999px;
+        background: var(--accent);
+      `,
+    });
+
+    track.appendChild(fill);
+    emotionRow.appendChild(details);
+    emotionRow.appendChild(track);
+    container.appendChild(emotionRow);
+  });
+
+  const risk = emotion.risk;
+
+  if (
+    risk &&
+    ["low", "moderate", "elevated", "high"].includes(risk.risk_level)
+  ) {
+    const riskSection = Utils.el("div", {
+      style: `
+        border-top: 1px solid var(--border-subtle);
+        padding-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      `,
+    });
+
+    riskSection.appendChild(
+      Utils.el("div", { style: headingStyle }, "Distress Indicator")
+    );
+
+    const riskLevel = risk.risk_level;
+
+    riskSection.appendChild(
+      Utils.el("div", {
+        style: `
+          font-size: 16px;
+          font-weight: 700;
+          color: var(--text-primary);
+          text-transform: capitalize;
+        `,
+      }, `${riskLevel} Risk`)
+    );
+
+    const distressEmotions = [
+      ...(Array.isArray(risk.high_distress_emotions)
+        ? risk.high_distress_emotions
+        : []),
+      ...(Array.isArray(risk.moderate_distress_emotions)
+        ? risk.moderate_distress_emotions
+        : []),
+    ];
+
+    const uniqueDistressEmotions = [...new Set(distressEmotions)];
+
+    if (uniqueDistressEmotions.length) {
+      riskSection.appendChild(
+        Utils.el("div", {
+          style: bodyStyle,
+        }, `Associated emotions: ${uniqueDistressEmotions.join(", ")}`)
+      );
+    }
+
+    riskSection.appendChild(
+      Utils.el("p", {
+        style: `
+          margin: 2px 0 0;
+          font-size: 13px;
+          line-height: 1.6;
+          color: var(--text-primary);
+          opacity: 0.85;
+        `,
+      },
+      "This is an automated text-based distress indicator, not a clinical diagnosis or a measure of immediate danger.")
+    );
+
+    container.appendChild(riskSection);
+  }
+
+  return container;
 }
+
+
 
 /* ---------- Typing indicator ---------- */
 

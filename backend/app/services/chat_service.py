@@ -8,6 +8,7 @@ from app.ai.prompts import SYSTEM_PROMPT
 from app.models.conversation import Conversation, Message
 from app.services import conversation_service
 from app.services.emotion_service import analyze_emotion
+from app.services.risk_analysis_service import assess_emotion_distress
 
 
 class ConversationNotFound(Exception):
@@ -15,12 +16,11 @@ class ConversationNotFound(Exception):
 
 
 VALID_EMOTIONS = {
-    "sadness",
-    "joy",
-    "love",
-    "anger",
-    "fear",
-    "surprise",
+    "admiration", "amusement", "anger", "annoyance", "approval",
+    "caring", "confusion", "curiosity", "desire", "disappointment",
+    "disapproval", "disgust", "embarrassment", "excitement", "fear",
+    "gratitude", "joy", "love", "nervousness", "neutral", "optimism",
+    "realization", "remorse", "sadness", "surprise",
 }
 
 
@@ -76,9 +76,8 @@ def send_message(
     emotion_result = None
     emotion_display = None
     emotion_log_data = None
+    message_analysis_data = None
 
-    # Run the emotion model only when at least one relevant
-    # user preference permits this processing.
     should_analyze_emotion = (
         show_emotion or analyze_for_wellbeing
     )
@@ -99,8 +98,6 @@ def send_message(
 
             if valid_emotion:
 
-                # Only provide the emotion hint to the LLM
-                # when chatbot emotion detection is enabled.
                 if show_emotion and confidence >= 0.70:
                     messages.append({
                         "role": "system",
@@ -116,35 +113,116 @@ def send_message(
                         ),
                     })
 
-                # Display emotion only when the chat setting is enabled.
+                detected_emotions = emotion_result.get(
+                    "detected_emotions", []
+                )
+
+                valid_detected_emotions = []
+
+                if isinstance(detected_emotions, list):
+                    for item in detected_emotions:
+                        if not isinstance(item, dict):
+                            continue
+
+                        label = item.get("emotion")
+                        probability = item.get("probability")
+
+                        if (
+                            isinstance(label, str)
+                            and label in VALID_EMOTIONS
+                            and isinstance(probability, (int, float))
+                            and 0.0 <= probability <= 1.0
+                        ):
+                            valid_detected_emotions.append({
+                                "label": label,
+                                "confidence": round(
+                                    float(probability), 4
+                                ),
+                            })
+
+                if not valid_detected_emotions:
+                    valid_detected_emotions = [{
+                        "label": emotion,
+                        "confidence": round(float(confidence), 4),
+                    }]
+
+                risk_display = None
+
+                try:
+                    risk_input = {
+                        "emotion": emotion_result["emotion"],
+                        "confidence": emotion_result["confidence"],
+                        "detected": emotion_result.get(
+                            "detected_emotions", []
+                        ),
+                        "probabilities": emotion_result.get(
+                            "probabilities", {}
+                        ),
+                        "low_confidence": emotion_result.get(
+                            "low_confidence", True
+                        ),
+                    }
+
+                    risk_result = assess_emotion_distress(risk_input)
+
+                    if isinstance(risk_result, dict):
+                        risk_display = risk_result
+
+                except Exception:
+                    risk_display = None
+
                 if show_emotion:
                     emotion_display = {
                         "label": emotion,
                         "confidence": round(float(confidence), 4),
+                        "detected_emotions": valid_detected_emotions,
+                        "risk": risk_display,
                     }
 
-                # Save a historical prediction when either the user
-                # enabled chat emotion detection or explicitly consented
-                # to background wellbeing analysis.
+                model_name = emotion_result.get(
+                    "model",
+                    "emotion_model_25",
+                )
+
                 emotion_log_data = {
                     "emotion": emotion,
                     "confidence": float(confidence),
-                    "model_name": emotion_result.get(
-                        "model",
-                        "emotion_model_v2",
+                    "model_name": model_name,
+                }
+
+                # Prepare the additional analysis history.
+                # Primary emotion and confidence remain in emotion_logs.
+                message_analysis_data = {
+                    "detected_emotions": valid_detected_emotions,
+                    "risk_level": (
+                        risk_display.get("risk_level", "unavailable")
+                        if risk_display else "unavailable"
                     ),
+                    "elevated": (
+                        bool(risk_display.get("elevated", False))
+                        if risk_display else False
+                    ),
+                    "risk_flags": (
+                        risk_display.get("risk_flags", [])
+                        if risk_display else []
+                    ),
+                    "distress_score": (
+                        float(risk_display.get("distress_score", 0.0))
+                        if risk_display else 0.0
+                    ),
+                    "model_name": model_name,
                 }
 
         except Exception:
-            # Emotion analysis must never break normal chatbot operation.
             emotion_result = None
             emotion_display = None
             emotion_log_data = None
+            message_analysis_data = None
 
     # Generate the chatbot response.
     reply = llm.reply(messages)
 
-    # Save the conversation and, separately, its emotion history.
+    # Save conversation, emotion and analysis history.
     conversation = conversation_service.save_exchange(
         db=db,
         user_id=user_id,
@@ -152,6 +230,7 @@ def send_message(
         user_text=text,
         reply_text=reply,
         emotion_log_data=emotion_log_data,
+        message_analysis_data=message_analysis_data,
     )
 
     return conversation, reply, emotion_display

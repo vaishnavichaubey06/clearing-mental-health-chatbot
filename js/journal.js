@@ -4,6 +4,7 @@
    ========================================================================== */
 
 let journalEntriesCache = [];
+let journalEmotionsCache = [];
 let editingEntryId = null;
 let activeEntryId = null;
 
@@ -30,6 +31,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function loadEntries() {
   const entries = await Api.getJournalEntries();
   journalEntriesCache = Array.isArray(entries) ? entries : [];
+
+  try {
+    const emotions = await Api.getJournalEmotions();
+    journalEmotionsCache = Array.isArray(emotions) ? emotions : [];
+  } catch (error) {
+    console.warn("Unable to load journal emotions:", error);
+    journalEmotionsCache = [];
+  }
 }
 
 /* ---------- Mood selector ---------- */
@@ -289,6 +298,63 @@ function loadEntryIntoEditor(entry) {
   Utils.qs("#journal-body").focus();
 }
 
+
+/* ---------- Journal emotion display ---------- */
+
+function renderJournalEmotion(entryId) {
+  const modal = Utils.qs(".journal-reading-modal");
+
+  if (!modal) return;
+
+  let emotionElement = modal.querySelector("#entry-modal-emotion");
+
+  if (!emotionElement) {
+    emotionElement = Utils.el("div", {
+      id: "entry-modal-emotion",
+      class: "journal-entry-emotion"
+    });
+
+    const bodyElement = Utils.qs("#entry-modal-body");
+
+    bodyElement.insertAdjacentElement("beforebegin", emotionElement);
+  }
+
+  const emotionRecord = journalEmotionsCache.find(
+    record => String(record.entry_id) === String(entryId)
+  );
+
+  if (
+    !emotionRecord ||
+    !emotionRecord.emotion ||
+    !Number.isFinite(Number(emotionRecord.confidence))
+  ) {
+    emotionElement.style.display = "none";
+    return;
+  }
+
+  const emotionLabel =
+    emotionRecord.emotion.charAt(0).toUpperCase() +
+    emotionRecord.emotion.slice(1);
+
+  const confidence =
+    (Number(emotionRecord.confidence) * 100).toFixed(1);
+
+  emotionElement.textContent =
+    `AI Emotion Analysis: ${emotionLabel} (${confidence}% confidence)`;
+    emotionElement.style.display = "block";
+emotionElement.style.margin = "12px 0";
+emotionElement.style.padding = "12px 16px";
+emotionElement.style.borderRadius = "10px";
+emotionElement.style.background = "rgba(128, 128, 128, 0.12)";
+emotionElement.style.fontSize = "14px";
+emotionElement.style.fontWeight = "500";
+
+  emotionElement.style.display = "block";
+}
+
+
+
+
 /* ---------- Reading modal ---------- */
 
 function bindModal() {
@@ -346,6 +412,7 @@ function openEntryModal(entryId) {
   moodBadge.style.display = mood ? "inline-flex" : "none";
 
   Utils.qs("#entry-modal-body").textContent = entry.body || "";
+  renderJournalEmotion(entryId);
 
   const overlay = Utils.qs("#entry-modal-overlay");
   overlay.style.display = "flex";

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.models.conversation import Conversation, Message
 from app.models.emotion_log import EmotionLog
+from app.models.message_analysis import MessageAnalysis
 from app.models.journal import JournalEntry
 from app.models.mood import MoodEntry
 from app.models.user import User
@@ -59,6 +60,100 @@ def _empty_emotion_summary():
         "emotion_distribution": {},
         "average_confidence": None,
     }
+
+
+def _empty_risk_history_summary():
+    return {
+        "total_records": 0,
+        "source_distribution": {
+            "chat": 0,
+            "journal": 0
+        },
+        "risk_distribution": {
+            "low": 0,
+            "moderate": 0,
+            "elevated": 0,
+            "high": 0
+        },
+        "elevated_records": 0,
+        "risk_flag_distribution": {},
+        "average_distress_score": None,
+        "maximum_distress_score": None
+    }
+
+
+def _collect_stored_risk_history(db, user_id, start_date, end_date):
+    summary = _empty_risk_history_summary()
+    distress_scores = []
+
+    # Retrieve chat analyses belonging to this user.
+    chat_rows = (
+        db.query(MessageAnalysis, Message.created_at)
+        .join(Message, MessageAnalysis.message_id == Message.id)
+        .join(Conversation, Message.conversation_id == Conversation.id)
+        .filter(
+            MessageAnalysis.source_type == "chat",
+            Conversation.user_id == user_id
+        )
+        .all()
+    )
+
+    # Retrieve journal analyses belonging to this user.
+    journal_rows = (
+        db.query(MessageAnalysis, JournalEntry.date)
+        .join(
+            JournalEntry,
+            MessageAnalysis.source_id == JournalEntry.id
+        )
+        .filter(
+            MessageAnalysis.source_type == "journal",
+            JournalEntry.user_id == user_id
+        )
+        .all()
+    )
+
+    records = []
+
+    for analysis, record_date in chat_rows + journal_rows:
+        if not _within_period(record_date, start_date, end_date):
+            continue
+
+        records.append(analysis)
+
+    for analysis in records:
+        source = analysis.source_type
+        risk_level = (analysis.risk_level or "").lower()
+
+        summary["total_records"] += 1
+
+        if source in summary["source_distribution"]:
+            summary["source_distribution"][source] += 1
+
+        if risk_level in summary["risk_distribution"]:
+            summary["risk_distribution"][risk_level] += 1
+
+        if analysis.elevated:
+            summary["elevated_records"] += 1
+
+        for flag in (analysis.risk_flags or []):
+            summary["risk_flag_distribution"][flag] = (
+                summary["risk_flag_distribution"].get(flag, 0) + 1
+            )
+
+        if analysis.distress_score is not None:
+            distress_scores.append(float(analysis.distress_score))
+
+    if distress_scores:
+        summary["average_distress_score"] = round(
+            sum(distress_scores) / len(distress_scores), 4
+        )
+        summary["maximum_distress_score"] = round(
+            max(distress_scores), 4
+        )
+
+    return summary
+
+
 
 
 def _empty_sentiment_summary():
@@ -475,6 +570,21 @@ def collect_assessment_data(
             ),
         }
 
+
+        # -------------------------------------------------
+    # 3A. STORED RISK HISTORY
+    # -------------------------------------------------
+
+    risk_history = _empty_risk_history_summary()
+
+    if wellbeing_consent:
+        risk_history = _collect_stored_risk_history(
+            db,
+            user_id,
+            start_date,
+            end_date,
+        )    
+
     # -------------------------------------------------
     # 4. JOURNAL DATA
     # -------------------------------------------------
@@ -671,6 +781,11 @@ def collect_assessment_data(
                 sentiment_signal["overall"]["total_analyzed"]
             ),
         },
+        "risk_history": {
+    "available": risk_history["total_records"] > 0,
+    "records": risk_history["total_records"],
+    "consent_enabled": wellbeing_consent,
+},
     }
 
     # -------------------------------------------------
@@ -726,12 +841,13 @@ def collect_assessment_data(
             ),
         },
         "source_coverage": source_coverage,
-        "signals": {
+               "signals": {
             "mood": mood_signal,
             "emotion": emotion_signal,
             "journal": journal_signal,
             "chat": chat_signal,
             "sentiment": sentiment_signal,
+            "risk_history": risk_history,
         },
         "visual_breakdown": visual_breakdown,
         "limitations": limitations,

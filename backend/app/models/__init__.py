@@ -12,6 +12,7 @@ from app.models.risk_analysis import RiskAnalysis
 from app.models.yoga_session_exercise import YogaSessionExercise
 from app.models.yoga_pre_assessment import YogaPreAssessment
 from app.models.yoga_post_assessment import YogaPostAssessment
+from app.models.message_analysis import MessageAnalysis
 __all__ = [
     "User",
     "Conversation",

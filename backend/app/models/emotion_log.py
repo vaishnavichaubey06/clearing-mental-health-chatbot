@@ -72,7 +72,7 @@ class EmotionLog(Base):
 
     model_name: Mapped[str] = mapped_column(
         String(100),
-        default="emotion_model_v2",
+        default="emotion_model_25",
         nullable=False,
     )
 
