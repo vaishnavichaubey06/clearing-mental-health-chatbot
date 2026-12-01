@@ -2,78 +2,188 @@
 
 ## 1. Project Overview
 
-**Clearing** is an AI-powered mental health support and self-reflection platform designed to help users express their thoughts, monitor emotional patterns and access supportive wellbeing activities.
+**Clearing** is an AI-powered mental health support and self-reflection platform designed to help users express their thoughts, understand emotional patterns, and access supportive wellbeing activities.
 
-The system combines conversational AI, emotion classification, sentiment analysis and risk-analysis components with personal wellbeing features such as mood tracking, journaling, activity management and yoga recommendations.
+The system combines conversational AI, transformer-based emotion classification, sentiment analysis, rule-based distress-risk analysis, and personal wellbeing features. These include mood tracking, journaling, wellbeing assessments, activity management, yoga-related functionality, and reports.
 
-The application follows a frontend-backend architecture. The frontend is developed using HTML, CSS and JavaScript, while the backend uses Python and FastAPI. SQLAlchemy manages database interactions, and locally stored machine-learning models support emotion and sentiment analysis.
+Clearing follows a modular frontend-backend architecture. The frontend is developed using HTML, CSS, and JavaScript. The backend uses Python and FastAPI, with SQLAlchemy for database operations. Locally stored transformer models support emotion and sentiment analysis.
 
-Clearing is intended as a supportive digital wellbeing tool. It is not a medical device and does not provide clinical diagnoses or replace professional mental healthcare.
+The platform is designed as a supportive digital wellbeing tool. It is not a medical device and does not provide clinical diagnoses or replace professional mental healthcare.
 
 ## 2. Key Features
 
 ### 2.1 AI-Powered Chatbot
+
 - Conversational mental health support.
-- LLM-based response generation.
-- Conversation creation and history management.
-- Backend integration through dedicated chat and conversation services.
+- LLM integration through a dedicated backend AI module.
+- Prompt management for conversational responses.
+- Conversation creation, retrieval, and history management.
+- Message-level emotion and distress-risk analysis.
+- Persistent storage of message-analysis information.
 
 ### 2.2 Emotion Detection
-- Transformer-based emotion classification.
-- Current implementation supports six emotion categories:
-  - Sadness
-  - Joy
-  - Love
-  - Anger
-  - Fear
-  - Surprise
-- Returns a predicted emotion and confidence score.
-- Uses a locally stored model.
+
+Clearing uses a transformer-based emotion-classification system built around a **25-emotion RoBERTa ensemble**.
+
+The supported emotion categories are:
+
+1. Admiration
+2. Amusement
+3. Anger
+4. Annoyance
+5. Approval
+6. Caring
+7. Confusion
+8. Curiosity
+9. Desire
+10. Disappointment
+11. Disapproval
+12. Disgust
+13. Embarrassment
+14. Excitement
+15. Fear
+16. Gratitude
+17. Joy
+18. Love
+19. Nervousness
+20. Neutral
+21. Optimism
+22. Realization
+23. Remorse
+24. Sadness
+25. Surprise
+
+The implementation uses three model checkpoints (`m0`, `m1`, and `m2`). Their sigmoid probability outputs are combined through an ensemble approach. Per-label thresholds are applied to identify detected emotions, with a highest-probability fallback when necessary.
+
+The service can return the primary emotion, confidence, detected emotions, top predictions, and related probability information.
+
+The model's confidence score is not equivalent to classification accuracy.
 
 ### 2.3 Sentiment Analysis
-- Uses a transformer-based sentiment-analysis model.
-- Supports three sentiment categories: positive, neutral and negative.
-- Provides sentiment information for the wellbeing-analysis pipeline.
 
-### 2.4 Risk Analysis and Wellbeing Assessment
-- Dedicated risk-analysis service.
-- Wellbeing assessment data collection and analysis.
-- Integration with journal and chatbot-related information.
-- Persistent records through dedicated database models.
+Clearing uses the transformer checkpoint:
 
-These components provide supportive indicators and should not be interpreted as clinical diagnoses or validated clinical risk assessments.
+`cardiffnlp/twitter-roberta-base-sentiment-latest`
 
-### 2.5 Mood Tracking
-- Mood entry management.
+The sentiment component supports three categories:
+
+- Positive
+- Neutral
+- Negative
+
+The model is loaded from a local model directory. Sentiment information contributes to the wider wellbeing-analysis pipeline, including the analysis of available journal and chatbot text.
+
+### 2.4 Distress-Risk Analysis
+
+A dedicated risk-analysis service evaluates emotion-related distress indicators.
+
+The message-level analysis considers:
+
+- Detected high-distress emotions.
+- Detected moderate-distress emotions.
+- Emotion confidence and probability values.
+- Combinations of distress-related emotions.
+- Configured thresholds and risk rules.
+
+The service produces supportive indicators such as:
+
+- Risk level.
+- Elevated-risk indicator.
+- Risk flags.
+- Distress score.
+- High- and moderate-distress emotion information.
+
+The distress score is derived from emotion probabilities. It is **not a calibrated probability of self-harm or an emergency prediction**.
+
+The analysis is heuristic and non-clinical. It should not be interpreted as a validated clinical risk assessment.
+
+### 2.5 Persistent Message-Analysis History
+
+Emotion and distress-risk analysis results can be stored for later retrieval.
+
+The `MessageAnalysis` database model stores information such as:
+
+- Related message identifier.
+- Source type and source identifier.
+- Detected emotions.
+- Risk level and elevated-risk indicator.
+- Risk flags.
+- Distress score.
+- Model identifier.
+- Creation timestamp.
+
+This allows analysis information from supported sources, including chat and journal entries, to contribute to subsequent wellbeing assessments.
+
+### 2.6 Wellbeing Assessment
+
+The wellbeing assessment pipeline brings together available user wellbeing information.
+
+Depending on user consent and data availability, the assessment can consider:
+
+- Mood history.
+- Emotion-analysis history.
+- Journal entries and their analysis.
+- Chat messages and their analysis.
+- Sentiment-analysis results.
+- Stored message-level distress-risk history.
+
+The assessment service collects and aggregates available information, identifies patterns and contributing signals, and generates supportive recommendations.
+
+It also reports source coverage so that the availability of different data sources can be understood.
+
+Assessment classifications such as `insufficient_data`, `no_clear_concerning_pattern`, `signals_to_review`, and `elevated_signals` are application-defined indicators, not clinical diagnoses.
+
+### 2.7 Mood Tracking
+
+- Mood-entry management.
 - Retrieval and deletion of mood records.
-- Mood analytics.
+- Historical mood information.
+- Mood data used in wellbeing assessments.
 
-### 2.6 Journaling
-- Personal journal entry management.
-- Journal creation, retrieval, updating and deletion.
-- Integration with journal emotion-analysis functionality.
+### 2.8 Journaling
 
-### 2.7 Yoga and Wellbeing Activities
-- Yoga-related backend integration.
+- Journal-entry creation, retrieval, updating, and deletion.
+- Journal-related emotion analysis.
+- Consent-aware wellbeing-analysis processing.
+- Storage of supported journal analysis and distress indicators.
+- Journal history used by the wellbeing assessment pipeline.
+
+### 2.9 Yoga and Wellbeing Activities
+
+The project includes a separate yoga-related integration containing:
+
+- Yoga API functionality.
 - Individual pose-logic modules.
-- Yoga pose image resources.
-- Pose landmark data.
-- Yoga session and similarity-log database models.
+- Pose image resources.
+- Pose landmark information.
+- Yoga session database records.
+- Yoga similarity-log records.
 
-### 2.8 Reports and Insights
+The main application serves yoga pose resources through the `/yoga-poses` static resource mount.
+
+The available pose resources include bridge, cat, cobra, downward-facing dog, mountain, pigeon, tree, and warrior variations, among others.
+
+### 2.10 Reports and Insights
+
 - Wellbeing report generation.
 - PDF report service.
 - Historical wellbeing information.
+- Assessment findings and recommendations.
+- Visual summaries of available wellbeing data.
 
-### 2.9 Authentication and User Settings
+### 2.11 Authentication and User Settings
+
 - User registration and login.
 - Password hashing using Argon2.
 - JWT-based authentication.
 - Authenticated user information.
 - User preferences for emotion visibility and wellbeing analysis.
+- Consent-aware processing of wellbeing information.
 
-### 2.10 Support
+### 2.12 Support
+
 - Dedicated support API module.
+- Support-related functionality.
 - Support-location functionality.
 
 ## 3. System Architecture
@@ -81,56 +191,69 @@ These components provide supportive indicators and should not be interpreted as 
 Clearing uses a modular frontend-backend architecture.
 
 ```text
-                 USER
-                   |
-                   v
-          FRONTEND APPLICATION
-          HTML / CSS / JavaScript
-                   |
-                   v
-             API REQUESTS
-                   |
-                   v
-             FASTAPI BACKEND
-                   |
-        +----------+-----------+
-        |          |           |
-        v          v           v
-    API ROUTERS  SERVICES   AI MODULES
-        |          |           |
-        |          |           +---- LLM Integration
-        |          |           +---- Prompt Management
-        |          |
-        |          +--------------- Emotion Analysis
-        |          +--------------- Sentiment Analysis
-        |          +--------------- Risk Analysis
-        |          +--------------- Wellbeing Assessment
-        |          +--------------- Report Generation
-        |
-        v
-    SQLALCHEMY ORM
-        |
-        v
-      DATABASE
+                         USER
+                           |
+                           v
+                 FRONTEND APPLICATION
+                  HTML / CSS / JavaScript
+                           |
+                           v
+                      API REQUESTS
+                           |
+                           v
+                    FASTAPI BACKEND
+                           |
+              +------------+-------------+
+              |            |             |
+              v            v             v
+          API ROUTERS   SERVICES     AI MODULES
+              |            |             |
+              |            |             +--- LLM Integration
+              |            |             +--- Prompt Management
+              |            |
+              |            +---------------- Emotion Analysis
+              |            +---------------- Sentiment Analysis
+              |            +---------------- Distress-Risk Analysis
+              |            +---------------- Wellbeing Assessment
+              |            +---------------- Journal Analysis
+              |            +---------------- Report Generation
+              |
+              v
+        SQLALCHEMY ORM
+              |
+              v
+           DATABASE
 
-    Additional integration:
-    Yoga API + Pose Logic + Pose Assets
+       Additional integration:
+       Yoga API + Pose Logic + Pose Assets
 ```
 
-### Backend Architecture
+### 3.1 Frontend Architecture
 
-The backend is organized into separate modules:
+The frontend uses:
 
-- `api/`: HTTP endpoints and request handling.
-- `services/`: Application logic and analysis services.
-- `models/`: SQLAlchemy database models.
-- `schemas/`: Request and response validation.
-- `core/`: Configuration and exception handling.
-- `db/`: Database connection and base configuration.
-- `ai/`: LLM integration and prompt management.
-- `yoga/`: Yoga API, pose logic and pose resources.
+- HTML5 for page structure.
+- CSS3 for styling and responsive presentation.
+- JavaScript for application logic and API communication.
 
-The FastAPI application registers the API routers and initializes database tables through SQLAlchemy metadata during application startup.
+The frontend communicates with the backend through HTTP API requests.
+
+### 3.2 Backend Architecture
+
+The backend is divided into modular components:
+
+| Directory | Responsibility |
+|---|---|
+| `api/` | HTTP endpoints and request handling |
+| `services/` | Application logic, analysis, and processing |
+| `models/` | SQLAlchemy database models |
+| `schemas/` | Request and response validation |
+| `core/` | Configuration and shared application functionality |
+| `db/` | Database connection and base configuration |
+| `ai/` | LLM integration and prompt management |
+| `yoga/` | Yoga API, pose logic, and pose resources |
+
+FastAPI registers the API routers, while SQLAlchemy manages database interactions. Database schema changes are also maintained through the project's Alembic migration system.
 
 ## 4. Technology Stack
 
@@ -138,73 +261,140 @@ The FastAPI application registers the API routers and initializes database table
 |---|---|
 | Frontend | HTML5, CSS3, JavaScript |
 | Backend | Python, FastAPI |
-| ASGI Server | Uvicorn |
+| ASGI server | Uvicorn |
 | Database | SQLite |
 | ORM | SQLAlchemy |
+| Database migrations | Alembic |
 | Authentication | JWT, Argon2 |
-| Data Validation | Pydantic |
-| Emotion Classification | Transformer-based model |
-| Sentiment Analysis | Hugging Face Transformers |
-| LLM Integration | Configurable LLM service |
-| API Documentation | FastAPI / Swagger UI |
+| Data validation | Pydantic |
+| Emotion classification | RoBERTa-based ensemble |
+| Sentiment analysis | Hugging Face Transformers |
+| LLM integration | Configurable LLM service |
+| API documentation | FastAPI / Swagger UI |
 | Testing | Pytest, HTTPX |
 
-## 5. AI and Machine Learning Components
+## 5. AI and Machine-Learning Components
 
-### 5.1 Emotion Classification
+### 5.1 Emotion Classification Architecture
 
-The current emotion-classification implementation uses a locally stored transformer model.
+The emotion service uses a locally stored RoBERTa-based ensemble consisting of three checkpoints:
 
-The model predicts one of six emotion classes:
+- `m0`
+- `m1`
+- `m2`
 
-1. Sadness
-2. Joy
-3. Love
-4. Anger
-5. Fear
-6. Surprise
+Each checkpoint processes the input text and produces sigmoid-based emotion probabilities. The service combines the probability outputs and applies per-emotion thresholds to determine the detected emotion categories.
 
-The emotion service processes input text and returns the predicted class, confidence score and model information.
+The resulting analysis includes a primary emotion, confidence information, detected emotions, and top predictions.
 
-The model's confidence score represents the confidence associated with an individual prediction. It should not be confused with overall model accuracy.
+The active model directory is:
 
-### 5.2 Sentiment Analysis
+```text
+backend/
+└── models/
+    └── emotion_model_25/
+        ├── m0/
+        ├── m1/
+        ├── m2/
+        ├── tokenizer/
+        ├── labels.json
+        └── thresholds.json
+```
 
-The sentiment-analysis component uses the Hugging Face model:
+The exact files within each checkpoint are maintained in the local model directory.
+
+### 5.2 Sentiment Analysis Architecture
+
+The sentiment service uses the checkpoint:
 
 `cardiffnlp/twitter-roberta-base-sentiment-latest`
 
-It provides three sentiment categories:
+The service loads its tokenizer and sequence-classification model from the local sentiment-model directory.
 
-- Positive
-- Neutral
-- Negative
+The sentiment output provides positive, neutral, or negative classification information. These results are used as one of the inputs to the broader wellbeing assessment process.
 
-The service is designed to load the model from the local model directory.
+The sentiment model is stored separately from the emotion-classification ensemble.
 
-### 5.3 LLM Integration
+### 5.3 Distress-Risk Analysis Logic
+
+The message-level distress-risk service uses configured emotion groups and threshold-based rules.
+
+The implementation distinguishes between high-distress and moderate-distress emotion categories.
+
+The configured thresholds include:
+
+| Parameter | Value |
+|---|---:|
+| High-distress confidence threshold | 0.70 |
+| Fallback high-distress probability | 0.45 |
+| Moderate-distress escalation threshold | 0.50 |
+| Negative sentiment threshold | 60.0 |
+
+The message-level service evaluates detected emotion probabilities and applies its rules to produce a risk level, elevated indicator, risk flags, and distress score.
+
+The assessment-level risk analysis is a separate stage. It examines aggregated wellbeing information, including available stored risk history, rather than treating a single message result as a complete assessment.
+
+These thresholds are implementation parameters, not clinically validated cut-offs.
+
+### 5.4 LLM Integration
 
 The backend contains a dedicated AI module:
 
-- `app/ai/llm.py`
-- `app/ai/prompts.py`
+```text
+app/ai/
+├── llm.py
+└── prompts.py
+```
 
-These modules provide the LLM integration and prompt-management layer used by the conversational system.
+These modules provide the LLM integration and prompt-management layer for conversational responses.
 
-The actual LLM service and its configuration must be available for chatbot functionality.
+The actual LLM provider, model, credentials, and service configuration depend on the application's environment and configuration. They should be verified before documenting a specific LLM model name.
 
-### 5.4 Risk Analysis
+## 6. Persistent Risk History and Wellbeing Integration
 
-The project contains a dedicated risk-analysis service and database model.
+A key part of the current implementation is the connection between message-level analysis and the wider wellbeing assessment pipeline.
 
-Relevant implementation files include:
+### 6.1 Message-Analysis Storage
 
-- `app/services/risk_analysis_service.py`
-- `app/models/risk_analysis.py`
+The `MessageAnalysis` model stores analysis records associated with supported source types.
 
-The risk-analysis component forms part of the wider wellbeing-analysis pipeline. Its outputs should be treated as supportive indicators rather than clinical assessments.
+Stored information includes the detected emotion data, risk indicators, distress score, model identifier, and timestamps.
 
-## 6. Yoga Integration
+This makes it possible to retrieve previously generated analysis results instead of relying only on the current message.
+
+### 6.2 Chat Integration
+
+When supported chat messages are processed, the backend performs emotion and distress-risk analysis.
+
+The analysis results are stored alongside the relevant message information through the application's database models and conversation services.
+
+Conversation retrieval can include the associated analysis information so that the frontend can display the available emotion and risk indicators.
+
+### 6.3 Journal Integration
+
+Journal analysis is consent-aware. The journal analysis service checks the user's wellbeing-analysis preference before processing entries for this purpose.
+
+Supported journal analysis results are stored and can be retrieved as part of the user's wellbeing history.
+
+### 6.4 Wellbeing Assessment Integration
+
+The wellbeing assessment service collects stored chat and journal risk history when wellbeing consent is enabled.
+
+It aggregates information such as:
+
+- Total stored analysis records.
+- Distribution by source type.
+- Risk-level distribution.
+- Elevated-risk record count.
+- Frequency of risk flags.
+- Average distress score.
+- Maximum distress score.
+
+The assessment combines these results with other available wellbeing information to produce findings, detected signals, safety indicators, source coverage, and recommendations.
+
+The number of chat messages, journal entries, emotion records, sentiment analyses, and risk-history records represent different types of data. They should not be added together as if they were independent observations.
+
+## 7. Yoga Integration
 
 The yoga component is organized separately from the primary API and service modules.
 
@@ -217,40 +407,44 @@ It includes:
 - Yoga session records.
 - Yoga similarity logs.
 
-The main FastAPI application also serves pose assets through the `/yoga-poses` static resource mount.
+The main FastAPI application serves pose assets through the `/yoga-poses` static resource mount.
 
-The pose resources include bridge, cat, cobra, downward-facing dog, mountain, pigeon, tree and warrior variations, among others.
+The available pose resources include bridge, cat, cobra, downward-facing dog, mountain, pigeon, tree, and warrior variations, among others.
 
-## 7. Database Architecture
+The yoga functionality is an additional wellbeing component and is maintained separately from the main emotion and sentiment classification pipeline.
 
-SQLAlchemy is used as the ORM for database operations.
+## 8. Database Architecture
 
-The current model modules include:
+SQLAlchemy is used as the ORM for database operations, with SQLite as the configured database.
 
-| Model | Purpose |
+The application maintains models for user information, conversations, messages, emotional analysis, mood tracking, journal entries, activities, wellbeing assessments, and yoga-related records.
+
+Important model modules include:
+
+| Model / module | Purpose |
 |---|---|
 | `user.py` | User information |
 | `conversation.py` | Conversation records |
 | `emotion_log.py` | Emotion-related records |
+| `message_analysis.py` | Persistent message-analysis and distress-risk history |
 | `mood.py` | Mood tracking records |
 | `journal.py` | Journal entries |
 | `activity.py` | Activity records |
-| `risk_analysis.py` | Risk-analysis records |
-| `wellbeing_assessment.py` | Wellbeing assessments |
+| `wellbeing_assessment.py` | Wellbeing assessment records |
 | `yoga_session.py` | Yoga session records |
 | `yoga_similarity_log.py` | Yoga similarity records |
 
-Database tables are initialized through SQLAlchemy metadata when the FastAPI application starts.
+Database schema changes are maintained using Alembic migrations. The current integrated message-analysis functionality includes a migration for the `message_analyses` table.
 
-## 8. Backend API Modules
+## 9. Backend API Modules
 
-The backend registers the following API modules:
+The backend registers API modules for the application's major features.
 
 | API module | Responsibility |
 |---|---|
-| `auth.py` | Registration, login and user authentication |
+| `auth.py` | Registration, login, and user authentication |
 | `chat.py` | Chat requests and responses |
-| `conversations.py` | Conversation management |
+| `conversations.py` | Conversation management and history |
 | `emotion.py` | Emotion analysis |
 | `health.py` | Health-check endpoint |
 | `yoga.py` | Yoga integration |
@@ -262,9 +456,7 @@ The backend registers the following API modules:
 | `reports.py` | Wellbeing reports |
 | `assessments.py` | Wellbeing assessments |
 
-The API documentation is available through FastAPI's Swagger interface when the backend is running.
-
-### Emotion Analysis Endpoint
+### 9.1 Emotion Analysis Endpoint
 
 **Method:** POST
 
@@ -278,78 +470,86 @@ Example request:
 }
 ```
 
-The endpoint returns emotion-related information, including the predicted emotion, confidence score, model identifier and diagnostic-mode flag.
+The endpoint provides emotion-analysis information and associated distress-risk information according to the configured API response schema.
 
-## 9. Project Structure
+The response may include the primary emotion, confidence, detected emotions, model information, and risk-related indicators.
+
+The exact response structure should be checked against the current Pydantic response schema.
+
+## 10. Project Structure
+
+The following is a simplified representation of the repository:
 
 ```text
 clearing/
-|
-|-- backend/
-|   |-- app/
-|   |   |-- ai/
-|   |   |   |-- llm.py
-|   |   |   |-- prompts.py
-|   |   |
-|   |   |-- api/
-|   |   |   |-- activities.py
-|   |   |   |-- assessments.py
-|   |   |   |-- auth.py
-|   |   |   |-- chat.py
-|   |   |   |-- conversations.py
-|   |   |   |-- emotion.py
-|   |   |   |-- health.py
-|   |   |   |-- journal.py
-|   |   |   |-- moods.py
-|   |   |   |-- reports.py
-|   |   |   |-- settings.py
-|   |   |   |-- support.py
-|   |   |   |-- yoga.py
-|   |   |
-|   |   |-- core/
-|   |   |-- db/
-|   |  -- models/
-|   |  -- schemas/
-|   |  -- services/
-|   |  -- yoga/
-|   |       |-- api/
-|   |       |-- logic/
-|   |      -- Poses/
-|   |
-|   |-- tests/
-|   |-- requirements.txt
-|   |-- .env.example
-|   |
-|  -- README.md
-|
-|-- css/
-|-- js/
-|-- activities.html
-|-- chat.html
-|-- dashboard.html
-|-- insights.html
-|-- journal.html
-|-- mood.html
-|-- support.html
-|-- yoga.html
-|
-|-- index.html
-|-- README.md
+│
+├── backend/
+│   ├── app/
+│   │   ├── ai/
+│   │   │   ├── llm.py
+│   │   │   └── prompts.py
+│   │   │
+│   │   ├── api/
+│   │   │   ├── activities.py
+│   │   │   ├── assessments.py
+│   │   │   ├── auth.py
+│   │   │   ├── chat.py
+│   │   │   ├── conversations.py
+│   │   │   ├── emotion.py
+│   │   │   ├── health.py
+│   │   │   ├── journal.py
+│   │   │   ├── moods.py
+│   │   │   ├── reports.py
+│   │   │   ├── settings.py
+│   │   │   ├── support.py
+│   │   │   └── yoga.py
+│   │   │
+│   │   ├── core/
+│   │   ├── db/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── yoga/
+│   │       ├── api/
+│   │       ├── logic/
+│   │       └── Poses/
+│   │
+│   ├── alembic/
+│   │   └── versions/
+│   ├── tests/
+│   ├── models/                 # Locally supplied model files
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── README.md
+│
+├── css/
+├── js/
+│
+├── activities.html
+├── chat.html
+├── dashboard.html
+├── insights.html
+├── journal.html
+├── mood.html
+├── support.html
+├── yoga.html
+├── index.html
+└── README.md
 ```
 
-This is a simplified representation of the project structure. Additional frontend pages, configuration files, schemas, services and test resources are maintained in their respective directories.
+This structure is representative rather than exhaustive. Additional configuration files, services, schemas, static resources, and frontend assets are maintained in their respective directories.
 
-## 10. Installation and Configuration
+## 11. Installation and Configuration
 
-### Prerequisites
+### 11.1 Prerequisites
 
-- Python installed.
+- Python 3.12 or another version supported by the project's dependencies.
 - Git.
-- A compatible browser.
-- Access to the required locally stored machine-learning models.
-- An operational LLM service if chatbot responses depend on an external or separately hosted LLM.
+- A compatible web browser.
+- Access to the required local machine-learning model files.
+- An operational LLM service if the configured chatbot depends on an external or separately hosted LLM.
 
-### Step 1: Clone the Repository
+### 11.2 Clone the Repository
 
 ```powershell
 git clone https://github.com/vaishnavichaubey06/clearing-mental-health-chatbot.git
@@ -357,7 +557,7 @@ git clone https://github.com/vaishnavichaubey06/clearing-mental-health-chatbot.g
 cd clearing
 ```
 
-### Step 2: Create a Virtual Environment
+### 11.3 Create and Activate a Virtual Environment
 
 ```powershell
 cd backend
@@ -371,7 +571,7 @@ Activate the environment:
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Step 3: Install Backend Dependencies
+### 11.4 Install Backend Dependencies
 
 ```powershell
 python -m pip install --upgrade pip
@@ -379,48 +579,57 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**Machine-learning dependency note:** The current `requirements.txt` does not list all packages required by the locally loaded transformer models. Install compatible versions of PyTorch, Transformers, Tokenizers and Safetensors according to the project's tested Python environment before running emotion and sentiment analysis.
+The locally stored transformer models also require compatible versions of PyTorch, Transformers, Tokenizers, and Safetensors.
 
-### Step 4: Configure Environment Variables
+The exact compatible dependency versions should be taken from the project's tested environment and dependency configuration.
+
+### 11.5 Configure Environment Variables
 
 Create a local `.env` file using `.env.example` as a reference.
 
-Configure the required database, authentication, CORS and LLM settings according to the project's configuration.
+Configure the required database, authentication, CORS, and LLM settings according to the project's configuration.
 
-Never commit real API keys, passwords or authentication secrets.
+Do not commit real API keys, passwords, database credentials, or authentication secrets.
 
-## 11. Machine-Learning Model Setup
+## 12. Machine-Learning Model Setup
 
-The current application expects locally available model files.
+The application uses locally stored machine-learning model files.
 
-The model directories used by the existing implementation are:
+The expected model directories are:
 
 ```text
 backend/
-|
-|-- models/
-|   |-- emotion_model_v2/
-|   |   |-- emotion_model_v2/
-|   |       |-- config.json
-|   |       |-- model.safetensors
-|   |       |-- tokenizer.json
-|   |       |-- tokenizer_config.json
-|   |
-|  -- models/
-       |-- sentiment_model/
+└── models/
+    ├── emotion_model_25/
+    │   ├── m0/
+    │   ├── m1/
+    │   ├── m2/
+    │   ├── tokenizer/
+    │   ├── labels.json
+    │   └── thresholds.json
+    │
+    └── sentiment_model/
+        ├── config.json
+        ├── model weights
+        ├── tokenizer files
+        └── other required model files
 ```
 
-The sentiment model directory must contain the required model configuration, tokenizer files and model weights.
+The emotion service uses the `emotion_model_25` directory. The sentiment service uses the local `sentiment_model` directory.
 
-**Important:** Model weights are not included in the normal Git repository because of their large file sizes. They must be obtained separately and placed in the expected local directories before running the corresponding analysis services.
+**Important model-management note:**
 
-The current model-loading implementation uses local model files rather than requiring model downloads at application runtime.
+Large model-weight files are excluded from the normal Git repository to avoid uploading large binaries to GitHub.
 
-## 12. Running the Application
+Therefore, cloning the repository alone is not sufficient to run the local emotion and sentiment models. The required model files must be obtained separately and placed in the expected directories.
 
-### Start the Backend
+The model files should match the model-loading configuration used by the backend. The application should not be assumed to download all required weights automatically at runtime.
 
-Open a terminal:
+## 13. Running the Application
+
+### 13.1 Start the Backend
+
+Open a terminal in the project directory:
 
 ```powershell
 cd backend
@@ -430,11 +639,11 @@ cd backend
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-The API documentation can then be accessed at:
+FastAPI's Swagger documentation is available at:
 
 `http://127.0.0.1:8000/docs`
 
-### Start the Frontend
+### 13.2 Start the Frontend
 
 Open another terminal in the project root:
 
@@ -446,11 +655,11 @@ Open the frontend at:
 
 `http://127.0.0.1:3002`
 
-Ensure that the frontend API configuration, backend environment variables and required LLM service are configured correctly.
+Ensure that the frontend API configuration, backend environment variables, local model directories, database configuration, and required LLM service are set up correctly.
 
-## 13. Testing and Evaluation
+## 14. Testing and Evaluation
 
-The project includes a backend automated test suite using Pytest.
+The backend includes an automated test suite using Pytest.
 
 Run the tests from the backend directory:
 
@@ -458,52 +667,60 @@ Run the tests from the backend directory:
 python -m pytest -v
 ```
 
-A previously recorded local test run reported 17 passing tests in 0.99 seconds. This is a historical result and should not be interpreted as a fresh test result for the current repository version.
+A previously recorded test run for the integrated implementation reported:
+
+**17 passed, 2 warnings.**
+
+The result represents a local automated test run. It does not establish complete end-to-end correctness or clinical validity.
 
 Additional evaluation should include:
 
 - Authentication and authorization testing.
 - Chat API integration testing.
-- Emotion-classification testing.
-- Sentiment-analysis testing.
-- Risk-analysis validation.
+- Emotion-classification testing using labelled data.
+- Sentiment-analysis testing using labelled data.
+- Distress-risk rule testing.
 - Journal and mood-management testing.
+- Wellbeing assessment testing.
 - Yoga integration testing.
 - Report-generation testing.
 - Frontend-backend integration testing.
+- Deployment and model-loading verification.
 
-Quantitative model evaluation using labelled datasets is required before reporting overall emotion or sentiment model accuracy.
+Quantitative evaluation using suitable labelled datasets is necessary before reporting emotion or sentiment model accuracy, precision, recall, F1-score, or other performance metrics.
 
-## 14. Security and Privacy
+## 15. Security and Privacy
 
-Security considerations include:
+Security and privacy considerations include:
 
 - Password hashing using Argon2.
 - JWT-based authentication.
 - Environment-based configuration.
 - Exclusion of secrets from version control.
+- User-specific data access.
+- Consent-aware wellbeing-analysis processing.
 - Database and user-data protection.
-- Review of API authorization and access controls.
 
-Before deployment, additional security testing should be conducted for authentication, authorization, input validation, CORS configuration, data protection and error handling.
+Before production deployment, additional security testing should be performed for authentication, authorization, input validation, CORS configuration, data protection, dependency vulnerabilities, and error handling.
 
-Users should not submit sensitive personal information unless the application has appropriate safeguards.
+Users should avoid submitting sensitive personal information unless the application has appropriate safeguards.
 
-## 15. Limitations and Future Scope
+## 16. Limitations and Future Scope
 
 Potential future improvements include:
 
-1. Expanding the emotion-classification model beyond the current six emotion categories.
-2. Quantitative evaluation using labelled emotion and sentiment datasets.
-3. Further validation of risk-analysis functionality.
+1. Quantitative evaluation of the 25-emotion ensemble using labelled datasets.
+2. Quantitative evaluation of sentiment classification.
+3. Further validation and calibration of distress-risk rules.
 4. Improved conversational response quality.
-5. More comprehensive automated integration tests.
+5. More comprehensive automated integration and end-to-end tests.
 6. Additional privacy and security validation.
 7. Improved deployment and model-management procedures.
 8. Further enhancement of yoga recommendations and pose analysis.
+9. Evaluation of the system with appropriate usability and wellbeing measures.
 
-## 16. Disclaimer
+## 17. Disclaimer
 
 Clearing is designed as a supportive mental health reflection and wellbeing platform.
 
-It is not a substitute for professional mental healthcare, clinical assessment, diagnosis or emergency services. Its AI-generated responses and analysis results should not be treated as medical advice.
+It is not a substitute for professional mental healthcare, clinical assessment, diagnosis, or emergency services. Its AI-generated responses, emotion classifications, sentiment outputs, and distress-risk indicators should not be treated as medical advice or validated clinical predictions.
